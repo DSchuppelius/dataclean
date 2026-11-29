@@ -31,6 +31,9 @@ namespace DataClean.Services {
 
         private static readonly Regex Placeholder = new Regex(@"\{(\d+)\}", RegexOptions.CultureInvariant);
 
+        // Ein Satzende, dem ein neuer Satz (oder eine Klammer) folgt.
+        private static readonly Regex SentenceBreak = new Regex(@"(?<=[.!?]) (?=[A-ZÄÖÜ0-9(])", RegexOptions.CultureInvariant);
+
         private static Dictionary<string, string> exact = new Dictionary<string, string>(StringComparer.Ordinal);
         private static List<Template> templates = new List<Template>();
         private static readonly ConcurrentDictionary<string, string> Cache = new ConcurrentDictionary<string, string>(StringComparer.Ordinal);
@@ -157,6 +160,23 @@ namespace DataClean.Services {
                 }
                 return string.Join("\n", lines);
             }
+
+            if (depth < 4) {
+                // Mehrere Sätze hintereinander, etwa ein Ergebnis mit angehängtem Hinweis: Satz für Satz.
+                string[] sentences = SentenceBreak.Split(text);
+                if (sentences.Length > 1) {
+                    return string.Join(" ", sentences.Select(sentence => Translate(sentence, depth + 1)));
+                }
+
+                // Eine Aufzählung wie "Papierkorb leeren, DNS-Cache leeren" – aber nur, wenn jedes Glied
+                // einen Eintrag hat. Ein gewöhnlicher Satz mit Komma bleibt so unangetastet.
+                if (text.IndexOf(", ", StringComparison.Ordinal) > 0) {
+                    string[] parts = text.Split(new[] { ", " }, StringSplitOptions.None);
+                    if (parts.All(HasEntry)) {
+                        return string.Join(", ", parts.Select(part => Translate(part, depth + 1)));
+                    }
+                }
+            }
             return text;
         }
 
@@ -213,17 +233,45 @@ namespace DataClean.Services {
             return value.Replace("<br>", "\r\n");
         }
 
+        // Was der Code einer Beschriftung zuletzt gegeben hat – der deutsche Text. Angezeigt wird
+        // seine Übersetzung; mit ihm lässt sich die Sprache im offenen Fenster wechseln.
+        private sealed class Source {
+            public string German;
+        }
+
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<System.Windows.Forms.Control, Source> Sources
+            = new System.Runtime.CompilerServices.ConditionalWeakTable<System.Windows.Forms.Control, Source>();
+        private static readonly List<WeakReference<System.Windows.Forms.Control>> Bound = new List<WeakReference<System.Windows.Forms.Control>>();
+
+        [ThreadStatic]
+        private static bool applying;
+
+        /// <summary>Nach einem Sprachwechsel: für alles, was seinen Text nicht über <see cref="Bind"/> bekommt.</summary>
+        public static event EventHandler Changed;
+
         /// <summary>
         /// Übersetzt die Beschriftungen unter einem Fenster und hält sie übersetzt, wenn der Code
         /// sie später ändert. Eingabefelder bleiben unberührt – ihr Inhalt gehört dem Benutzer.
+        /// Gebunden wird auch bei deutscher Oberfläche, damit sie sich später umstellen lässt.
         /// </summary>
         public static void Bind(System.Windows.Forms.Control root) {
-            if (!English) {
+            if (Sources.TryGetValue(root, out Source known)) {
                 return;
             }
+            Sources.Add(root, new Source { German = root.Text });
+
             if (root is System.Windows.Forms.Label || root is System.Windows.Forms.ButtonBase) {
-                Apply(root);
-                root.TextChanged += (s, e) => Apply((System.Windows.Forms.Control)s);
+                lock (Bound) {
+                    Bound.Add(new WeakReference<System.Windows.Forms.Control>(root));
+                }
+                root.TextChanged += (s, e) => {
+                    var control = (System.Windows.Forms.Control)s;
+                    if (!applying && Sources.TryGetValue(control, out Source source)) {
+                        source.German = control.Text;
+                        Apply(control, source);
+                    }
+                };
+                Apply(root, Sources.GetOrCreateValue(root));
             }
             foreach (System.Windows.Forms.Control child in root.Controls) {
                 Bind(child);
@@ -235,10 +283,39 @@ namespace DataClean.Services {
             };
         }
 
-        private static void Apply(System.Windows.Forms.Control control) {
-            string translated = T(control.Text);
-            if (!string.Equals(translated, control.Text, StringComparison.Ordinal)) {
+        /// <summary>
+        /// Stellt alle gebundenen Beschriftungen auf die jetzt gewählte Sprache um und meldet den
+        /// Wechsel. Gehört auf den Thread der Oberfläche; gezeichnete Texte folgen beim Neuzeichnen.
+        /// </summary>
+        public static void Reapply() {
+            List<System.Windows.Forms.Control> alive = new List<System.Windows.Forms.Control>();
+            lock (Bound) {
+                Bound.RemoveAll(reference => !reference.TryGetTarget(out System.Windows.Forms.Control control) || control.IsDisposed);
+                foreach (WeakReference<System.Windows.Forms.Control> reference in Bound) {
+                    if (reference.TryGetTarget(out System.Windows.Forms.Control control)) {
+                        alive.Add(control);
+                    }
+                }
+            }
+            foreach (System.Windows.Forms.Control control in alive) {
+                if (Sources.TryGetValue(control, out Source source)) {
+                    Apply(control, source);
+                }
+            }
+            Changed?.Invoke(null, EventArgs.Empty);
+        }
+
+        private static void Apply(System.Windows.Forms.Control control, Source source) {
+            string translated = T(source.German);
+            if (string.Equals(translated, control.Text, StringComparison.Ordinal)) {
+                return;
+            }
+            // Das Setzen löst TextChanged aus; der übersetzte Text darf nicht als neuer deutscher gelten.
+            applying = true;
+            try {
                 control.Text = translated;
+            } finally {
+                applying = false;
             }
         }
     }

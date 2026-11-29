@@ -382,7 +382,6 @@ Dunkel ==> Dark
 Sprache: ==> Language:
 Verwerfen ==> Discard
 Gespeichert. Änderungen gelten ab dem nächsten Lauf. ==> Saved. Changes apply from the next run.
-Gespeichert. Die Sprache wechselt beim nächsten Start. ==> Saved. The language changes the next time the program starts.
 Die Änderungen wurden noch nicht gespeichert. ==> The changes have not been saved yet.
 Möchten Sie sie jetzt speichern? ==> Do you want to save them now?
 Bitte zuerst ein vorhandenes Profil auswählen. ==> Please select an existing profile first.
@@ -444,3 +443,25 @@ Im Infobereich melden ==> Notify in the tray
 Per E-Mail melden ==> Notify by e-mail
 Beim Start nach einer neuen Version suchen ==> Check for a new version at startup
 Version {0} ist verfügbar ==> Version {0} is available
+
+# --- Settings: protection ---
+Geschützte Ordner ==> Protected folders
+Nie bereinigen: ==> Never clean:
+Ausnahmen, die bereinigt werden dürfen: ==> Exceptions that may be cleaned:
+Ein Ordner pro Zeile. Geschützte Ordner und alles darunter werden nie bereinigt, außer den Ausnahmen. ==> One folder per line. Protected folders and everything below them are never cleaned, except the exceptions.
+
+# --- Composed texts ---
+# A step with progress and elapsed time, e.g. "DISM … · 12 % · 00:05".
+{0} · {1} ==> {0} · {1}
+# Registry areas with the number of findings.
+Autostart ({0}) ==> Startup ({0})
+Anwendungspfade ({0}) ==> Application paths ({0})
+Veraltete Software ({0}) ==> Obsolete software ({0})
+Anwendungen ({0}) ==> Applications ({0})
+Gemeinsame DLLs ({0}) ==> Shared DLLs ({0})
+Schriftarten ({0}) ==> Fonts ({0})
+Hilfedateien ({0}) ==> Help files ({0})
+Soundereignisse ({0}) ==> Sound events ({0})
+MUI-Cache ({0}) ==> MUI cache ({0})
+ActiveX und COM ({0}) ==> ActiveX and COM ({0})
+Typbibliotheken ({0}) ==> Type libraries ({0})

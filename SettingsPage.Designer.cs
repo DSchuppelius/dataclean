@@ -63,6 +63,16 @@
             this.lblLanguage = new System.Windows.Forms.Label();
             this.cmbLanguage = new DataClean.UI.ThemedComboBox();
             this.chkCheckForUpdates = new DataClean.UI.ThemedCheckBox();
+            this.chkEmptyTrash = new DataClean.UI.ThemedCheckBox();
+            this.chkFlushDnsCache = new DataClean.UI.ThemedCheckBox();
+            this.chkRemoveWindowsOld = new DataClean.UI.ThemedCheckBox();
+            this.chkClearEventLogs = new DataClean.UI.ThemedCheckBox();
+            this.grpProtect = new DataClean.UI.CardPanel();
+            this.lblProtected = new System.Windows.Forms.Label();
+            this.txtProtectedDirectories = new DataClean.UI.ThemedTextBox();
+            this.lblAllowed = new System.Windows.Forms.Label();
+            this.txtAllowedSubdirectories = new DataClean.UI.ThemedTextBox();
+            this.lblProtectHint = new System.Windows.Forms.Label();
             this.grpFolders = new DataClean.UI.CardPanel();
             this.txtCleanDirectories = new DataClean.UI.ThemedTextBox();
             this.lblFoldersHint = new System.Windows.Forms.Label();
@@ -104,6 +114,7 @@
             this.grpFolders.SuspendLayout();
             this.grpMail.SuspendLayout();
             this.grpHealth.SuspendLayout();
+            this.grpProtect.SuspendLayout();
             this.SuspendLayout();
             //
             // lblHeading
@@ -151,26 +162,29 @@
             this.settingsLayout.Controls.Add(this.grpCleanup, 0, 1);
             this.settingsLayout.Controls.Add(this.grpFolders, 0, 2);
             this.settingsLayout.Controls.Add(this.grpExclude, 1, 2);
-            this.settingsLayout.Controls.Add(this.grpReport, 0, 3);
-            this.settingsLayout.Controls.Add(this.grpMail, 1, 3);
-            this.settingsLayout.Controls.Add(this.grpSchedule, 0, 4);
-            this.settingsLayout.Controls.Add(this.grpGeneral, 0, 5);
-            this.settingsLayout.Controls.Add(this.grpHealth, 1, 5);
+            this.settingsLayout.Controls.Add(this.grpProtect, 0, 3);
+            this.settingsLayout.Controls.Add(this.grpReport, 0, 4);
+            this.settingsLayout.Controls.Add(this.grpMail, 1, 4);
+            this.settingsLayout.Controls.Add(this.grpSchedule, 0, 5);
+            this.settingsLayout.Controls.Add(this.grpGeneral, 0, 6);
+            this.settingsLayout.Controls.Add(this.grpHealth, 1, 6);
             this.settingsLayout.Dock = System.Windows.Forms.DockStyle.Top;
             this.settingsLayout.Location = new System.Drawing.Point(4, 0);
             this.settingsLayout.Margin = new System.Windows.Forms.Padding(0);
             this.settingsLayout.Name = "settingsLayout";
-            this.settingsLayout.RowCount = 6;
+            this.settingsLayout.RowCount = 7;
             this.settingsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 64F));
-            this.settingsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 178F));
+            this.settingsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 234F));
             this.settingsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 252F));
+            this.settingsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 204F));
             this.settingsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 152F));
             this.settingsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 152F));
             this.settingsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 164F));
             this.settingsLayout.SetColumnSpan(this.grpProfile, 2);
             this.settingsLayout.SetColumnSpan(this.grpCleanup, 2);
+            this.settingsLayout.SetColumnSpan(this.grpProtect, 2);
             this.settingsLayout.SetRowSpan(this.grpMail, 2);
-            this.settingsLayout.Size = new System.Drawing.Size(790, 962);
+            this.settingsLayout.Size = new System.Drawing.Size(790, 1222);
             this.settingsLayout.TabIndex = 0;
             //
             // grpProfile
@@ -238,11 +252,15 @@
             this.grpCleanup.Controls.Add(this.chkCleanOldLogs);
             this.grpCleanup.Controls.Add(this.numOldLogAgeDays);
             this.grpCleanup.Controls.Add(this.lblOldLogAgeDays);
+            this.grpCleanup.Controls.Add(this.chkEmptyTrash);
+            this.grpCleanup.Controls.Add(this.chkFlushDnsCache);
+            this.grpCleanup.Controls.Add(this.chkRemoveWindowsOld);
+            this.grpCleanup.Controls.Add(this.chkClearEventLogs);
             this.grpCleanup.Dock = System.Windows.Forms.DockStyle.Fill;
             this.grpCleanup.Location = new System.Drawing.Point(0, 64);
             this.grpCleanup.Margin = new System.Windows.Forms.Padding(0, 0, 0, 12);
             this.grpCleanup.Name = "grpCleanup";
-            this.grpCleanup.Size = new System.Drawing.Size(763, 166);
+            this.grpCleanup.Size = new System.Drawing.Size(763, 222);
             this.grpCleanup.TabIndex = 1;
             this.grpCleanup.Title = "Bereinigungsoptionen";
             //
@@ -370,6 +388,112 @@
             this.lblOldLogAgeDays.Size = new System.Drawing.Size(32, 15);
             this.lblOldLogAgeDays.TabIndex = 12;
             this.lblOldLogAgeDays.Text = "Tage";
+            //
+            // chkEmptyTrash
+            //
+            this.chkEmptyTrash.AutoSize = true;
+            this.chkEmptyTrash.Location = new System.Drawing.Point(20, 158);
+            this.chkEmptyTrash.Name = "chkEmptyTrash";
+            this.chkEmptyTrash.Size = new System.Drawing.Size(130, 22);
+            this.chkEmptyTrash.TabIndex = 13;
+            this.chkEmptyTrash.Text = "Papierkorb leeren";
+            //
+            // chkFlushDnsCache
+            //
+            this.chkFlushDnsCache.AutoSize = true;
+            this.chkFlushDnsCache.Location = new System.Drawing.Point(272, 158);
+            this.chkFlushDnsCache.Name = "chkFlushDnsCache";
+            this.chkFlushDnsCache.Size = new System.Drawing.Size(130, 22);
+            this.chkFlushDnsCache.TabIndex = 14;
+            this.chkFlushDnsCache.Text = "DNS-Cache leeren";
+            //
+            // chkRemoveWindowsOld
+            //
+            this.chkRemoveWindowsOld.AutoSize = true;
+            this.chkRemoveWindowsOld.Location = new System.Drawing.Point(500, 158);
+            this.chkRemoveWindowsOld.Name = "chkRemoveWindowsOld";
+            this.chkRemoveWindowsOld.Size = new System.Drawing.Size(160, 22);
+            this.chkRemoveWindowsOld.TabIndex = 15;
+            this.chkRemoveWindowsOld.Text = "Windows.old entfernen";
+            //
+            // chkClearEventLogs
+            //
+            this.chkClearEventLogs.AutoSize = true;
+            this.chkClearEventLogs.Location = new System.Drawing.Point(20, 186);
+            this.chkClearEventLogs.Name = "chkClearEventLogs";
+            this.chkClearEventLogs.Size = new System.Drawing.Size(130, 22);
+            this.chkClearEventLogs.TabIndex = 16;
+            this.chkClearEventLogs.Text = "Event-Logs leeren";
+            //
+            // grpProtect
+            //
+            this.grpProtect.Controls.Add(this.lblProtected);
+            this.grpProtect.Controls.Add(this.txtProtectedDirectories);
+            this.grpProtect.Controls.Add(this.lblAllowed);
+            this.grpProtect.Controls.Add(this.txtAllowedSubdirectories);
+            this.grpProtect.Controls.Add(this.lblProtectHint);
+            this.grpProtect.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.grpProtect.Location = new System.Drawing.Point(0, 550);
+            this.grpProtect.Margin = new System.Windows.Forms.Padding(0, 0, 0, 12);
+            this.grpProtect.Name = "grpProtect";
+            this.grpProtect.Size = new System.Drawing.Size(763, 192);
+            this.grpProtect.TabIndex = 9;
+            this.grpProtect.Title = "Geschützte Ordner";
+            //
+            // lblProtected
+            //
+            this.lblProtected.AutoSize = true;
+            this.lblProtected.Location = new System.Drawing.Point(17, 46);
+            this.lblProtected.Name = "lblProtected";
+            this.lblProtected.Size = new System.Drawing.Size(86, 15);
+            this.lblProtected.TabIndex = 0;
+            this.lblProtected.Text = "Nie bereinigen:";
+            //
+            // txtProtectedDirectories
+            //
+            this.txtProtectedDirectories.AcceptsReturn = true;
+            this.txtProtectedDirectories.Location = new System.Drawing.Point(20, 66);
+            this.txtProtectedDirectories.Multiline = true;
+            this.txtProtectedDirectories.Name = "txtProtectedDirectories";
+            this.txtProtectedDirectories.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.txtProtectedDirectories.Size = new System.Drawing.Size(336, 96);
+            this.txtProtectedDirectories.TabIndex = 1;
+            this.txtProtectedDirectories.WordWrap = false;
+            //
+            // lblAllowed
+            //
+            this.lblAllowed.AutoSize = true;
+            this.lblAllowed.Location = new System.Drawing.Point(404, 46);
+            this.lblAllowed.Name = "lblAllowed";
+            this.lblAllowed.Size = new System.Drawing.Size(180, 15);
+            this.lblAllowed.TabIndex = 2;
+            this.lblAllowed.Text = "Ausnahmen, die bereinigt werden dürfen:";
+            //
+            // txtAllowedSubdirectories
+            //
+            this.txtAllowedSubdirectories.AcceptsReturn = true;
+            this.txtAllowedSubdirectories.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtAllowedSubdirectories.Location = new System.Drawing.Point(407, 66);
+            this.txtAllowedSubdirectories.Multiline = true;
+            this.txtAllowedSubdirectories.Name = "txtAllowedSubdirectories";
+            this.txtAllowedSubdirectories.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.txtAllowedSubdirectories.Size = new System.Drawing.Size(336, 96);
+            this.txtAllowedSubdirectories.TabIndex = 3;
+            this.txtAllowedSubdirectories.WordWrap = false;
+            //
+            // lblProtectHint
+            //
+            this.lblProtectHint.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblProtectHint.AutoEllipsis = true;
+            this.lblProtectHint.Location = new System.Drawing.Point(17, 166);
+            this.lblProtectHint.Name = "lblProtectHint";
+            this.lblProtectHint.Size = new System.Drawing.Size(726, 18);
+            this.lblProtectHint.TabIndex = 4;
+            this.lblProtectHint.Tag = "subtle";
+            this.lblProtectHint.Text = "Ein Ordner pro Zeile. Geschützte Ordner und alles darunter werden nie bereinigt, außer den Ausnahmen.";
+            this.lblProtectHint.UseMnemonic = false;
             //
             // grpReport
             //
@@ -1037,6 +1161,8 @@
             this.grpMail.PerformLayout();
             this.grpHealth.ResumeLayout(false);
             this.grpHealth.PerformLayout();
+            this.grpProtect.ResumeLayout(false);
+            this.grpProtect.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -1094,6 +1220,16 @@
         private System.Windows.Forms.Label lblLanguage;
         private DataClean.UI.ThemedComboBox cmbLanguage;
         private DataClean.UI.ThemedCheckBox chkCheckForUpdates;
+        private DataClean.UI.ThemedCheckBox chkEmptyTrash;
+        private DataClean.UI.ThemedCheckBox chkFlushDnsCache;
+        private DataClean.UI.ThemedCheckBox chkRemoveWindowsOld;
+        private DataClean.UI.ThemedCheckBox chkClearEventLogs;
+        private DataClean.UI.CardPanel grpProtect;
+        private System.Windows.Forms.Label lblProtected;
+        private DataClean.UI.ThemedTextBox txtProtectedDirectories;
+        private System.Windows.Forms.Label lblAllowed;
+        private DataClean.UI.ThemedTextBox txtAllowedSubdirectories;
+        private System.Windows.Forms.Label lblProtectHint;
         private DataClean.UI.CardPanel grpFolders;
         private DataClean.UI.ThemedTextBox txtCleanDirectories;
         private System.Windows.Forms.Label lblFoldersHint;

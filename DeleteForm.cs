@@ -96,8 +96,6 @@ namespace DataClean {
             protectedDirectories = new List<DirectoryInfo>();
             allowedSubdirectories = new List<DirectoryInfo>();
 
-            LoadDirectoriesFromConfig(Properties.Settings.Default.protectedDirectories, protectedDirectories);
-            LoadDirectoriesFromConfig(Properties.Settings.Default.allowedSubdirectories, allowedSubdirectories);
 
             LoadOptions();
 
@@ -120,6 +118,13 @@ namespace DataClean {
         // Liest die Einstellungen ein. Jeder Lauf arbeitet mit dem zuletzt gespeicherten Stand.
         private void LoadOptions() {
             var options = CleanupOptions.FromSettings();
+
+            // Auch der Schutz lässt sich in den Einstellungen ändern und gilt ab dem nächsten Lauf.
+            Services.LocalSettings local = Services.EffectiveSettings.Load();
+            protectedDirectories.Clear();
+            allowedSubdirectories.Clear();
+            LoadDirectoriesFromConfig(local.ProtectedDirectories, protectedDirectories);
+            LoadDirectoriesFromConfig(local.AllowedSubdirectories, allowedSubdirectories);
 
             this.emptyTrash = options.EmptyTrash;
             this.minFileAgeDays = options.MinFileAgeDays;
@@ -158,22 +163,34 @@ namespace DataClean {
         private void SetupTrayMenu() {
             var menu = new ContextMenuStrip { Renderer = new UI.ThemedMenuRenderer() };
 
-            var openItem = new ToolStripMenuItem(Services.L.T("Fenster anzeigen"));
+            var openItem = new ToolStripMenuItem { Tag = "Fenster anzeigen" };
             openItem.Click += (s, e) => RestoreFromTray();
 
-            var settingsItem = new ToolStripMenuItem(Services.L.T("Einstellungen..."));
+            var settingsItem = new ToolStripMenuItem { Tag = "Einstellungen..." };
             settingsItem.Click += (s, e) => {
                 RestoreFromTray();
                 ShowPage(Page.Settings);
             };
 
-            var exitItem = new ToolStripMenuItem(Services.L.T("Beenden"));
+            var exitItem = new ToolStripMenuItem { Tag = "Beenden" };
             exitItem.Click += (s, e) => ExitApplication();
 
             menu.Items.Add(openItem);
             menu.Items.Add(settingsItem);
             menu.Items.Add(new ToolStripSeparator());
             menu.Items.Add(exitItem);
+
+            // Der deutsche Text steht im Tag; so folgt das Menü einem Sprachwechsel.
+            EventHandler translate = (s, e) => {
+                foreach (ToolStripItem item in menu.Items) {
+                    if (item.Tag is string german) {
+                        item.Text = Services.L.T(german);
+                    }
+                }
+            };
+            translate(this, EventArgs.Empty);
+            Services.L.Changed += translate;
+            Disposed += (s, e) => Services.L.Changed -= translate;
 
             notifyIcon1.ContextMenuStrip = menu;
             notifyIcon1.DoubleClick += (s, e) => RestoreFromTray();
@@ -1057,7 +1074,7 @@ namespace DataClean {
                 string outcome = dryRun
                     ? "Es wurde nichts gelöscht."
                     : (withErrors ? "Einige Elemente konnten nicht gelöscht werden." : "Alle Aufgaben wurden erledigt.");
-                UpdateStatusLabel(label1, unattended ? Services.L.T(outcome) + " " + Services.L.T("Das Fenster schließt sich automatisch.") : outcome, themeStatusText);
+                UpdateStatusLabel(label1, unattended ? outcome + " Das Fenster schließt sich automatisch." : outcome, themeStatusText);
             }));
 
             await Task.Delay(ResultVisibleMs);
@@ -1132,7 +1149,7 @@ namespace DataClean {
             LogToDetailTextBox($"Übersprungen: {skippedItemCount}  ·  Fehler: {failedItemCount}");
             LogToDetailTextBox($"Dauer: {duration:hh\\:mm\\:ss}");
             if (performedTasks.Count > 0) {
-                LogToDetailTextBox($"Zusatzaufgaben: {string.Join(", ", performedTasks.Select(Services.L.T))}");
+                LogToDetailTextBox($"Zusatzaufgaben: {string.Join(", ", performedTasks)}");
             }
             if (!IsAdministrator()) {
                 LogToDetailTextBox("Hinweis: Ohne Administratorrechte wurden einige Systemverzeichnisse übersprungen. Über \"Erweitertes Löschen\" mit Adminrechten neu starten.");

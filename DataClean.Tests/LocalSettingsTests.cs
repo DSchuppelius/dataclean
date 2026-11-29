@@ -7,6 +7,12 @@ namespace DataClean.Tests {
         private static LocalSettings Config() {
             return new LocalSettings {
                 CleanDirectories = "%TEMP%;C:\\Temp",
+                ProtectedDirectories = "%WINDOWS%;%USERPROFILE%",
+                AllowedSubdirectories = "%TEMP%",
+                EmptyTrash = true,
+                FlushDnsCache = true,
+                RemoveWindowsOld = false,
+                ClearEventLogs = false,
                 MinFileAgeDays = 0,
                 HealthCheckEnabled = true,
                 MinFreeDiskPercent = 5,
@@ -68,6 +74,20 @@ namespace DataClean.Tests {
             LocalSettings loaded = LocalSettings.FromOverrides(Config(), changed.ToOverrides(Config()));
 
             Assert.AreEqual("%TEMP%;C:\\Temp", loaded.CleanDirectories);
+        }
+
+        [TestMethod]
+        public void EmptyProtectionList_FallsBackToTheConfigFile_ButExceptionsMayBeEmpty() {
+            LocalSettings changed = Config();
+            changed.ProtectedDirectories = string.Empty;
+            changed.AllowedSubdirectories = string.Empty;
+            changed.RemoveWindowsOld = true;
+
+            LocalSettings loaded = LocalSettings.FromOverrides(Config(), changed.ToOverrides(Config()));
+
+            Assert.AreEqual("%WINDOWS%;%USERPROFILE%", loaded.ProtectedDirectories, "Ohne Liste wäre nichts mehr geschützt.");
+            Assert.AreEqual(string.Empty, loaded.AllowedSubdirectories);
+            Assert.IsTrue(loaded.RemoveWindowsOld);
         }
 
         [TestMethod]

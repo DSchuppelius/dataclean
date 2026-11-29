@@ -91,6 +91,70 @@ namespace DataClean.Tests {
         }
 
         [TestMethod]
+        public void English_TranslatesSentenceBySentence() {
+            L.Initialize("en");
+
+            Assert.AreEqual("All tasks completed. This window closes automatically.",
+                L.T("Alle Aufgaben wurden erledigt. Das Fenster schließt sich automatisch."));
+            Assert.AreEqual("3 items skipped (in use, no access or filtered). 5 items could not be deleted.",
+                L.T("3 Elemente übersprungen (in Verwendung, kein Zugriff oder Filter). 5 Elemente konnten nicht gelöscht werden."));
+            Assert.AreEqual("Drive C:\\ has only 3% free space left. (+2 more notices)",
+                L.T("Laufwerk C:\\ hat nur noch 3% freien Speicher. (+2 weitere Hinweise)"));
+        }
+
+        [TestMethod]
+        public void English_TranslatesAList_OnlyIfEveryPartIsKnown() {
+            L.Initialize("en");
+
+            Assert.AreEqual("Clean folders, Empty Recycle Bin, Flush DNS cache", L.T("Verzeichnisse bereinigen, Papierkorb leeren, DNS-Cache leeren"));
+            Assert.AreEqual("Additional tasks: Crash dumps, Old logs (> 30 days)", L.T("Zusatzaufgaben: Absturz-Dumps, Alte Protokolle (> 30 Tage)"));
+            Assert.AreEqual("Papierkorb leeren, und noch etwas", L.T("Papierkorb leeren, und noch etwas"));
+        }
+
+        [TestMethod]
+        public void English_TranslatesAStepWithProgress() {
+            L.Initialize("en");
+
+            Assert.AreEqual("DISM component cleanup running (may take a while) · 12 % · 00:05",
+                L.T("DISM Komponentenbereinigung läuft (kann dauern) · 12 % · 00:05"));
+            Assert.AreEqual("Startup (3)", L.T("Autostart (3)"));
+        }
+
+        [TestMethod]
+        public void BoundLabel_FollowsALanguageChange_AndKeepsFollowingTheCode() {
+            L.Initialize("de");
+            using (var panel = new System.Windows.Forms.Panel())
+            using (var label = new System.Windows.Forms.Label { Text = "Bereit" }) {
+                panel.Controls.Add(label);
+                L.Bind(panel);
+                Assert.AreEqual("Bereit", label.Text);
+
+                L.Initialize("en");
+                L.Reapply();
+                Assert.AreEqual("Ready", label.Text);
+
+                label.Text = "Bereinigung läuft";
+                Assert.AreEqual("Cleanup running", label.Text);
+
+                L.Initialize("de");
+                L.Reapply();
+                Assert.AreEqual("Bereinigung läuft", label.Text);
+            }
+        }
+
+        [TestMethod]
+        public void BoundControls_AddedLater_AreTranslatedToo() {
+            L.Initialize("en");
+            using (var panel = new System.Windows.Forms.Panel())
+            using (var button = new System.Windows.Forms.Button { Text = "Abbrechen" }) {
+                L.Bind(panel);
+                panel.Controls.Add(button);
+
+                Assert.AreEqual("Cancel", button.Text);
+            }
+        }
+
+        [TestMethod]
         public void English_ReportUsesEnglishLabels() {
             L.Initialize("en");
             var data = new ReportData { MachineName = "PC", Tasks = "Absturz-Dumps", DryRun = true };

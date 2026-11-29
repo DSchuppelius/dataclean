@@ -153,6 +153,10 @@ namespace DataClean.UI {
             if (!DesignMode) {
                 Text = Services.L.T(Text);
                 Services.L.Bind(this);
+                // Gezeichnete Texte (Überschriften, Tabellen, Auswahllisten) folgen einem Sprachwechsel beim Neuzeichnen.
+                EventHandler languageChanged = (s, args) => Invalidate(true);
+                Services.L.Changed += languageChanged;
+                Disposed += (s, args) => Services.L.Changed -= languageChanged;
             }
             base.OnLoad(e);
             if (!DesignMode) {

@@ -46,22 +46,23 @@ Unterordner sind davon ausgenommen.
 - **Ablauf:** nur bereinigen, wenn der Speicher knapp wird, gesperrte Dateien beim nächsten Neustart
   löschen, benannte Profile
 - **Ordner:** die Liste der zu bereinigenden Ordner und ein Mindestalter für Dateien
+- **Geschützte Ordner:** was nie bereinigt wird, und die Ausnahmen davon
+- **Feste Schritte:** Papierkorb und DNS-Cache leeren, `Windows.old` entfernen, Ereignisprotokolle leeren
 - **Report:** als HTML oder CSV, auf Wunsch per E-Mail
 - **E-Mail:** Mailserver, Absender und Empfänger, mit einer Testmail zum Prüfen
 - **Systemprüfung:** ein- und ausschalten, Schwelle für wenig freien Speicher, Meldung im
   Infobereich oder per E-Mail
 - **Design:** folgt Windows oder fest hell oder dunkel
 - **Sprache:** Deutsch oder Englisch. Ohne Vorgabe folgt sie Windows; alles außer Deutsch ist
-  Englisch. Ein Wechsel gilt ab dem nächsten Start.
+  Englisch. Ein Wechsel wirkt sofort, im offenen Fenster.
 - **Neue Versionen:** Von Hand gestartet fragt DataClean bei GitHub nach dem neuesten Release und
   zeigt in der Fußzeile einen Hinweis. Installiert wird nichts; die Abfrage lässt sich abschalten.
 
-Die Vorgaben für Ordnerliste, Mindestalter, Systemprüfung und Mailserver stehen in der
-`DataClean.exe.config`. Was jemand in der Oberfläche ändert, liegt in seinen Benutzereinstellungen
-und übersteht ein Update; alles Unveränderte folgt weiter der Datei.
-
-Nur in der `DataClean.exe.config` stehen die geschützten Ordner sowie `removeWindowsOld` und
-`clearEventLogs`. Der Installer ersetzt diese Datei bei jedem Update.
+Die Vorgaben für Ordnerlisten, Mindestalter, feste Schritte, Systemprüfung und Mailserver stehen in
+der `DataClean.exe.config`. Was jemand in der Oberfläche ändert, liegt in seinen
+Benutzereinstellungen und übersteht ein Update; alles Unveränderte folgt weiter der Datei, die der
+Installer bei jedem Update ersetzt. Eine geleerte Liste der zu bereinigenden oder der geschützten
+Ordner fällt auf die Vorgabe zurück.
 
 ### Automatisch bereinigen
 

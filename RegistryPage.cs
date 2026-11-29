@@ -285,7 +285,7 @@ namespace DataClean {
         private void UpdateCategoryCounts() {
             foreach (KeyValuePair<RegistryCategory, UI.ThemedCheckBox> pair in categoryBoxes) {
                 int count = issues.Count(issue => issue.Category == pair.Key);
-                pair.Value.Text = L.T(RegistryCategories.Title(pair.Key)) + (count > 0 ? " (" + count + ")" : string.Empty);
+                pair.Value.Text = RegistryCategories.Title(pair.Key) + (count > 0 ? " (" + count + ")" : string.Empty);
             }
         }
 

@@ -328,7 +328,7 @@ namespace DataClean {
 
             string more = warnings.Count == 2 ? " (+1 weiterer Hinweis)" : (warnings.Count > 2 ? $" (+{warnings.Count - 1} weitere Hinweise)" : string.Empty);
             infoLine.Tone = UI.Tone.Warning;
-            infoLine.Text = Services.L.T(warnings[0].Message) + Services.L.T(more);
+            infoLine.Text = warnings[0].Message + more;
             infoLine.Visible = true;
         }
 
@@ -422,7 +422,7 @@ namespace DataClean {
                 ? "Vorschau-Modus – es wird nichts gelöscht."
                 : "Noch wurde nichts gelöscht. Passen Sie bei Bedarf die Einstellungen an und starten Sie dann die Bereinigung.";
             label2.Text = "Geplante Schritte";
-            directoryValueLabel.Text = string.Join(", ", GetEnabledPhaseNames().Select(Services.L.T));
+            directoryValueLabel.Text = string.Join(", ", GetEnabledPhaseNames());
 
             pauseButton.Visible = false;
             cancelButton.Visible = false;
@@ -539,8 +539,7 @@ namespace DataClean {
             string text = cleanupCts != null && cleanupCts.IsCancellationRequested
                 ? "Abbruch angefordert – laufender Schritt wird noch abgeschlossen"
                 : busyStatus;
-            // Vor dem Anhängen von Prozent und Laufzeit, sonst passte kein Eintrag der Übersetzung mehr.
-            text = Services.L.T(text);
+
             if (busyPercent >= 0d) {
                 text += $" · {busyPercent:0} %";
             }
@@ -594,7 +593,7 @@ namespace DataClean {
             }
 
             infoLine.Tone = failed > 0 ? UI.Tone.Error : UI.Tone.Muted;
-            infoLine.Text = string.Join(" ", parts.Select(Services.L.T));
+            infoLine.Text = string.Join(" ", parts);
             infoLine.Visible = true;
         }
 

@@ -799,10 +799,20 @@ static class Program {
             show.Invoke(f, new[] { System.Enum.Parse(pageType, "Settings") });
             object settings = R.Get(f, "settingsPage");
             var scroll = (ScrollableControl)settings.GetType().GetField("settingsScroll", R.Any).GetValue(settings);
-            for (int part = 2; part <= 3; part++) {
-                scroll.AutoScrollPosition = new Point(0, (part - 1) * 440);
+            for (int part = 2; part <= 4; part++) {
+                scroll.AutoScrollPosition = new Point(0, (part - 1) * 400);
                 await Task.Delay(600);
                 Capture(f, Path.Combine(dir, prefix + "-" + language + "-settings-" + part + ".png"));
+            }
+
+            // Sprachwechsel im offenen Fenster, wie ihn das Speichern der Einstellungen auslöst.
+            string other = language == "en" ? "de" : "en";
+            DataClean.Services.L.Initialize(other);
+            DataClean.Services.L.Reapply();
+            foreach (string page in new[] { "Settings", "Registry", "Overview" }) {
+                show.Invoke(f, new[] { System.Enum.Parse(pageType, page) });
+                await Task.Delay(600);
+                Capture(f, Path.Combine(dir, prefix + "-" + language + "-nach-" + other + "-" + page.ToLowerInvariant() + ".png"));
             }
             Environment.Exit(0);
         };

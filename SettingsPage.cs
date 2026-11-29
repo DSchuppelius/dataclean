@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Windows.Forms;
 
 namespace DataClean {
@@ -140,6 +140,12 @@ namespace DataClean {
 
             Services.LocalSettings local = Services.EffectiveSettings.Load();
             txtCleanDirectories.Text = Services.LocalSettings.DirectoriesToLines(local.CleanDirectories);
+            txtProtectedDirectories.Text = Services.LocalSettings.DirectoriesToLines(local.ProtectedDirectories);
+            txtAllowedSubdirectories.Text = Services.LocalSettings.DirectoriesToLines(local.AllowedSubdirectories);
+            chkEmptyTrash.Checked = local.EmptyTrash;
+            chkFlushDnsCache.Checked = local.FlushDnsCache;
+            chkRemoveWindowsOld.Checked = local.RemoveWindowsOld;
+            chkClearEventLogs.Checked = local.ClearEventLogs;
             numMinFileAgeDays.Value = Clamp(numMinFileAgeDays, local.MinFileAgeDays);
             chkHealthCheck.Checked = local.HealthCheckEnabled;
             numMinFreeDiskPercent.Value = Clamp(numMinFreeDiskPercent, local.MinFreeDiskPercent);
@@ -156,11 +162,17 @@ namespace DataClean {
             return Math.Max(input.Minimum, Math.Min(input.Maximum, value));
         }
 
-        // Ordnerliste, Mindestalter, Systemprüfung und Mailserver: Werte aus der Konfigurationsdatei,
-        // die hier nur überlagert werden. Eine leere Ordnerliste gilt als "wie in der Konfigurationsdatei".
+        // Werte aus der Konfigurationsdatei, die hier nur überlagert werden. Eine leere Liste der zu
+        // bereinigenden oder der geschützten Ordner gilt als "wie in der Konfigurationsdatei".
         private Services.LocalSettings CollectLocalSettings() {
             return new Services.LocalSettings {
                 CleanDirectories = Services.LocalSettings.LinesToDirectories(txtCleanDirectories.Text),
+                ProtectedDirectories = Services.LocalSettings.LinesToDirectories(txtProtectedDirectories.Text),
+                AllowedSubdirectories = Services.LocalSettings.LinesToDirectories(txtAllowedSubdirectories.Text),
+                EmptyTrash = chkEmptyTrash.Checked,
+                FlushDnsCache = chkFlushDnsCache.Checked,
+                RemoveWindowsOld = chkRemoveWindowsOld.Checked,
+                ClearEventLogs = chkClearEventLogs.Checked,
                 MinFileAgeDays = (int)numMinFileAgeDays.Value,
                 HealthCheckEnabled = chkHealthCheck.Checked,
                 MinFreeDiskPercent = (int)numMinFreeDiskPercent.Value,
@@ -198,10 +210,18 @@ namespace DataClean {
             Services.EffectiveSettings.Store(CollectLocalSettings());
             s.Save();
 
+            // Die Sprache wechselt sofort, im offenen Fenster.
+            if (Services.L.ResolveEnglish(s.language, System.Globalization.CultureInfo.CurrentUICulture) != Services.L.English) {
+                Services.L.Initialize(s.language);
+                Services.L.Reapply();
+            }
+
             // Zeigt, was jetzt gilt: Eine geleerte Ordnerliste fällt auf die Konfigurationsdatei zurück.
             loading = true;
             try {
-                txtCleanDirectories.Text = Services.LocalSettings.DirectoriesToLines(Services.EffectiveSettings.Load().CleanDirectories);
+                Services.LocalSettings effective = Services.EffectiveSettings.Load();
+                txtCleanDirectories.Text = Services.LocalSettings.DirectoriesToLines(effective.CleanDirectories);
+                txtProtectedDirectories.Text = Services.LocalSettings.DirectoriesToLines(effective.ProtectedDirectories);
             } finally {
                 loading = false;
             }
@@ -408,11 +428,7 @@ namespace DataClean {
             }
 
             SetDirty(false);
-            // Die Beschriftungen stehen schon in der bisherigen Sprache im Fenster; die neue gilt ab dem nächsten Start.
-            bool languageChanged = Services.L.ResolveEnglish(Properties.Settings.Default.language, System.Globalization.CultureInfo.CurrentUICulture) != Services.L.English;
-            saveStatus.Text = languageChanged
-                ? "Gespeichert. Die Sprache wechselt beim nächsten Start."
-                : "Gespeichert. Änderungen gelten ab dem nächsten Lauf.";
+            saveStatus.Text = "Gespeichert. Änderungen gelten ab dem nächsten Lauf.";
             saveStatus.Visible = true;
             Saved?.Invoke(this, EventArgs.Empty);
             return true;

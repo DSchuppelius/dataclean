@@ -7,10 +7,22 @@ using System.Text;
 namespace DataClean.Services {
     /// <summary>
     /// Die Einstellungen, die ursprünglich nur in der DataClean.exe.config standen und sich jetzt
-    /// auch in der Oberfläche ändern lassen: Ordnerliste, Mindestalter, Systemprüfung und Mailserver.
+    /// auch in der Oberfläche ändern lassen: Ordnerlisten, Mindestalter, die fest eingestellten
+    /// Schritte eines Laufs, Systemprüfung und Mailserver.
     /// </summary>
     public sealed class LocalSettings {
         public string CleanDirectories { get; set; }
+
+        /// <summary>Ordner, die nie bereinigt werden – samt allem darunter.</summary>
+        public string ProtectedDirectories { get; set; }
+
+        /// <summary>Ausnahmen vom Schutz: Diese Ordner dürfen bereinigt werden, obwohl sie in einem geschützten liegen.</summary>
+        public string AllowedSubdirectories { get; set; }
+
+        public bool EmptyTrash { get; set; }
+        public bool FlushDnsCache { get; set; }
+        public bool RemoveWindowsOld { get; set; }
+        public bool ClearEventLogs { get; set; }
         public int MinFileAgeDays { get; set; }
         public bool HealthCheckEnabled { get; set; }
         public int MinFreeDiskPercent { get; set; }
@@ -49,9 +61,16 @@ namespace DataClean.Services {
             }
 
             // Ein unlesbarer Wert fällt auf die Konfigurationsdatei zurück, statt den Start zu verhindern.
-            // Eine leere Ordnerliste ebenso: Sie brächte sonst bei jedem Lauf eine Fehlermeldung.
+            // Eine leere Ordnerliste ebenso: Sie brächte sonst bei jedem Lauf eine Fehlermeldung. Und
+            // eine leere Liste geschützter Ordner hieße, dass gar nichts mehr geschützt ist.
             return new LocalSettings {
                 CleanDirectories = string.IsNullOrWhiteSpace(values["cleanDirectories"]) ? config.CleanDirectories : values["cleanDirectories"],
+                ProtectedDirectories = string.IsNullOrWhiteSpace(values["protectedDirectories"]) ? config.ProtectedDirectories : values["protectedDirectories"],
+                AllowedSubdirectories = values["allowedSubdirectories"],
+                EmptyTrash = ParseBool(values["emptyTrash"], config.EmptyTrash),
+                FlushDnsCache = ParseBool(values["flushDnsCache"], config.FlushDnsCache),
+                RemoveWindowsOld = ParseBool(values["removeWindowsOld"], config.RemoveWindowsOld),
+                ClearEventLogs = ParseBool(values["clearEventLogs"], config.ClearEventLogs),
                 MinFileAgeDays = ParseInt(values["minFileAgeDays"], config.MinFileAgeDays),
                 HealthCheckEnabled = ParseBool(values["healthCheckEnabled"], config.HealthCheckEnabled),
                 MinFreeDiskPercent = ParseInt(values["minFreeDiskPercent"], config.MinFreeDiskPercent),
@@ -85,6 +104,12 @@ namespace DataClean.Services {
         private Dictionary<string, string> ToValues() {
             return new Dictionary<string, string>(StringComparer.Ordinal) {
                 { "cleanDirectories", OneLine(CleanDirectories) },
+                { "protectedDirectories", OneLine(ProtectedDirectories) },
+                { "allowedSubdirectories", OneLine(AllowedSubdirectories) },
+                { "emptyTrash", EmptyTrash ? "True" : "False" },
+                { "flushDnsCache", FlushDnsCache ? "True" : "False" },
+                { "removeWindowsOld", RemoveWindowsOld ? "True" : "False" },
+                { "clearEventLogs", ClearEventLogs ? "True" : "False" },
                 { "minFileAgeDays", MinFileAgeDays.ToString(CultureInfo.InvariantCulture) },
                 { "healthCheckEnabled", HealthCheckEnabled ? "True" : "False" },
                 { "minFreeDiskPercent", MinFreeDiskPercent.ToString(CultureInfo.InvariantCulture) },
@@ -118,6 +143,12 @@ namespace DataClean.Services {
             var s = Properties.Settings.Default;
             return new LocalSettings {
                 CleanDirectories = s.cleanDirectories,
+                ProtectedDirectories = s.protectedDirectories,
+                AllowedSubdirectories = s.allowedSubdirectories,
+                EmptyTrash = s.emptyTrash,
+                FlushDnsCache = s.flushDnsCache,
+                RemoveWindowsOld = s.removeWindowsOld,
+                ClearEventLogs = s.clearEventLogs,
                 MinFileAgeDays = s.minFileAgeDays,
                 HealthCheckEnabled = s.healthCheckEnabled,
                 MinFreeDiskPercent = s.minFreeDiskPercent,
