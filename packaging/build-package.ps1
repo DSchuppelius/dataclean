@@ -26,6 +26,18 @@
 .PARAMETER IsccPath
     Pfad zur ISCC.exe, falls Inno Setup nicht am üblichen Ort installiert ist.
 
+.PARAMETER CertificateFile
+    PFX-Datei mit einem Code-Signing-Zertifikat. Ist sie angegeben, werden die Exe und der
+    Installer signiert; ohne sie entstehen dieselben Dateien unsigniert. Benötigt signtool.exe
+    aus dem Windows SDK.
+
+.PARAMETER CertificatePassword
+    Kennwort der PFX-Datei.
+
+.PARAMETER CertificateThumbprint
+    Fingerabdruck eines Code-Signing-Zertifikats aus dem Zertifikatsspeicher des Benutzers, statt
+    einer PFX-Datei – für das Signieren auf dem eigenen Rechner.
+
 .EXAMPLE
     ./packaging/build-package.ps1 -Version 2.0.0 -RunTests -Installer
 #>
@@ -35,7 +47,10 @@ param(
     [string]$Configuration = 'Release',
     [switch]$RunTests,
     [switch]$Installer,
-    [string]$IsccPath
+    [string]$IsccPath,
+    [string]$CertificateFile,
+    [string]$CertificatePassword,
+    [string]$CertificateThumbprint
 )
 
 $ErrorActionPreference = 'Stop'
@@ -99,6 +114,38 @@ function Resolve-Iscc {
     throw 'ISCC.exe konnte nicht gefunden werden. Bitte Inno Setup installieren oder -IsccPath angeben.'
 }
 
+function Resolve-SignTool {
+    $command = Get-Command 'signtool.exe' -ErrorAction SilentlyContinue
+    if ($command) { return $command.Source }
+
+    $kits = Join-Path ${env:ProgramFiles(x86)} 'Windows Kits\10\bin'
+    if (Test-Path $kits) {
+        $found = Get-ChildItem -Path $kits -Recurse -Filter 'signtool.exe' -ErrorAction SilentlyContinue |
+            Where-Object { $_.FullName -match '\\x64\\' } |
+            Sort-Object FullName -Descending | Select-Object -First 1
+        if ($found) { return $found.FullName }
+    }
+    throw 'signtool.exe konnte nicht gefunden werden. Bitte das Windows SDK installieren oder ohne Zertifikat bauen.'
+}
+
+# Signiert mit Zeitstempel: Die Signatur bleibt so auch gültig, wenn das Zertifikat abgelaufen ist.
+function Invoke-Sign([string]$File) {
+    if (-not $signTool) { return }
+    $arguments = @('sign', '/fd', 'SHA256', '/tr', 'http://timestamp.digicert.com', '/td', 'SHA256',
+        '/d', 'DataClean', '/du', 'https://github.com/DSchuppelius/dataclean')
+    if ($CertificateFile) {
+        $arguments += @('/f', $CertificateFile)
+        if ($CertificatePassword) { $arguments += @('/p', $CertificatePassword) }
+    } else {
+        $arguments += @('/sha1', $CertificateThumbprint)
+    }
+    & $signTool @arguments $File
+    if ($LASTEXITCODE -ne 0) {
+        throw "Signieren von '$File' fehlgeschlagen (ExitCode $LASTEXITCODE)."
+    }
+    Write-Host "Signiert: $File" -ForegroundColor Green
+}
+
 # Version bestimmen und prüfen, bevor etwas gebaut wird.
 if (-not $Version) {
     $match = [regex]::Match([IO.File]::ReadAllText($assemblyInfo), '(?m)^\[assembly: AssemblyVersion\("([^"]+)"\)\]')
@@ -116,6 +163,13 @@ $msbuild = Resolve-MSBuild
 Write-Host "Verwende MSBuild: $msbuild"
 $vstest = if ($RunTests) { Resolve-VsTest }
 $iscc = if ($Installer) { Resolve-Iscc }
+$signTool = $null
+if ($CertificateFile -or $CertificateThumbprint) {
+    if ($CertificateFile -and -not (Test-Path $CertificateFile)) {
+        throw "Das Zertifikat wurde unter '$CertificateFile' nicht gefunden."
+    }
+    $signTool = Resolve-SignTool
+}
 
 # Die Version gilt nur für diesen Build, die Datei wird danach wiederhergestellt.
 $originalAssemblyInfo = [IO.File]::ReadAllBytes($assemblyInfo)
@@ -149,6 +203,9 @@ if (-not (Test-Path $outputDir)) {
     throw "Ausgabeverzeichnis '$outputDir' wurde nicht gefunden."
 }
 
+# Vor dem Einpacken und Kopieren, damit alle drei Pakete die signierte Exe enthalten.
+Invoke-Sign (Join-Path $outputDir 'DataClean.exe')
+
 # Artefaktverzeichnis vorbereiten.
 $artifacts = Join-Path $root 'artifacts'
 New-Item -ItemType Directory -Force -Path $artifacts | Out-Null
@@ -179,5 +236,6 @@ if ($Installer) {
     if ($LASTEXITCODE -ne 0) {
         throw "Installer fehlgeschlagen (ExitCode $LASTEXITCODE)."
     }
+    Invoke-Sign (Join-Path $artifacts "DataClean-Setup-$Version.exe")
     Write-Host "Installer erstellt: $(Join-Path $artifacts "DataClean-Setup-$Version.exe")" -ForegroundColor Green
 }
