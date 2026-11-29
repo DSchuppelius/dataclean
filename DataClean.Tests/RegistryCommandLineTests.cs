@@ -4,7 +4,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 namespace DataClean.Tests {
     [TestClass]
     public class RegistryCommandLineTests {
-        [DataTestMethod]
+        [TestMethod]
         [DataRow("\"C:\\Program Files\\App\\app.exe\" /silent", "C:\\Program Files\\App\\app.exe")]
         [DataRow("\"C:\\App\\app.exe\"", "C:\\App\\app.exe")]
         [DataRow("C:\\App\\app.exe", "C:\\App\\app.exe")]
@@ -16,7 +16,7 @@ namespace DataClean.Tests {
             Assert.AreEqual(expected, RegistryCommandLine.ExtractPath(commandLine));
         }
 
-        [DataTestMethod]
+        [TestMethod]
         [DataRow(null)]
         [DataRow("")]
         [DataRow("   ")]
@@ -36,7 +36,7 @@ namespace DataClean.Tests {
             Assert.IsNull(RegistryCommandLine.ExtractPath("C:\\Program Files\\foo.exe dir\\bar.exe"));
         }
 
-        [DataTestMethod]
+        [TestMethod]
         [DataRow("C:\\App\\app.exe.FriendlyAppName", "C:\\App\\app.exe")]
         [DataRow("C:\\App\\app.exe.ApplicationCompany", "C:\\App\\app.exe")]
         [DataRow("@C:\\App\\res.dll,-101", "C:\\App\\res.dll")]

@@ -32,6 +32,9 @@ Workflow nicht.
 Ohne Tag lässt er sich unter **Actions → Release → Run workflow** als Probelauf
 starten. Die Dateien liegen danach als Build-Artefakt am Lauf.
 
+Bei jedem Push auf `main` und bei jedem Pull Request baut und testet außerdem
+`.github/workflows/ci.yml`, einschließlich des Installers; dieser Workflow veröffentlicht nichts.
+
 Die Exe auf NETLOGON aktualisiert der Workflow nicht. Sie wird weiter von Hand
 kopiert; dafür liegt die `DataClean.exe` am Release.
 
@@ -107,14 +110,18 @@ Einstellungen und Profile werden benutzerbezogen unter `%APPDATA%\DataClean` bzw
 `%LOCALAPPDATA%\DataClean` abgelegt.
 
 - **Update:** Ein neuer Installer ersetzt die alte Version und übernimmt die
-  Benutzereinstellungen. Die `DataClean.exe.config` wird dabei ersetzt, Änderungen
-  von Hand darin gehen also verloren.
+  Benutzereinstellungen, auch die in der Oberfläche geänderte Ordnerliste und den
+  Mailserver. Die `DataClean.exe.config` wird dabei ersetzt, Änderungen von Hand darin
+  gehen also verloren.
 - **Anderer Speicherort:** Windows trennt die Benutzereinstellungen nach dem Pfad der
   Exe. Wer von NETLOGON auf die installierte Exe wechselt, beginnt mit den
   Standardwerten.
-- **Geplante Aufgaben:** Der Installer legt keine an und entfernt keine, auch nicht
-  beim Deinstallieren. Die tägliche Ausführung wird in den Einstellungen aktiviert
-  und sollte dort vor dem Deinstallieren wieder abgeschaltet werden.
+- **Geplante Aufgaben:** Der Installer legt keine an. Die tägliche Ausführung wird in
+  den Einstellungen aktiviert.
+- **Deinstallation:** Der Deinstaller ruft `DataClean.exe /uninstall` auf. Das entfernt
+  die Aufgabe der täglichen Ausführung. Eine mit `Deployment/Register-DataCleanTask.ps1`
+  angelegte Aufgabe bleibt stehen, ebenso Einstellungen, Profile und Protokolle.
+- **Sprache:** Der Installer ist deutsch auf einem deutschen Windows, sonst englisch.
 
 ## Kommandozeilenoptionen
 
@@ -125,6 +132,7 @@ Einstellungen und Profile werden benutzerbezogen unter `%APPDATA%\DataClean` bzw
 | `/profile=<Name>` | Benanntes Profil für diesen Lauf anwenden          |
 | `/report`         | Report nach dem Lauf erzeugen                      |
 | `/verbose`        | Ausführliches Protokoll aktivieren                 |
+| `/uninstall`      | Geplante Aufgabe entfernen (ruft der Deinstaller auf) |
 | `/help`, `/?`     | Hilfe anzeigen                                     |
 
 Eine geplante Aufgabe gilt auch ohne `/autostart` als unbeaufsichtigt: Die

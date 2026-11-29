@@ -1,0 +1,28 @@
+# Baut und testet bei jedem Push auf main und bei jedem Pull Request, damit ein Fehler nicht erst
+# beim Taggen eines Releases auffällt. Der Installer wird mitgebaut, weil sich seine Definition
+# nur mit Inno Setup prüfen lässt. Veröffentlicht wird hier nichts; das macht release.yml.
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # Enthält Visual Studio mit dem .NET Framework 4.8 Targeting Pack und Inno Setup.
+    runs-on: windows-2025
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Bauen, testen und paketieren
+        run: ./packaging/build-package.ps1 -RunTests -Installer

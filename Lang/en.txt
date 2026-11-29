@@ -195,7 +195,6 @@ Durch Ausschlussregel übersprungen: {0} ==> Skipped by exclusion rule: {0}
 Zum Löschen beim nächsten Neustart vorgemerkt: {0} ==> Marked for deletion at the next restart: {0}
 Löschen von {0} fehlgeschlagen: {1} ==> Deleting {0} failed: {1}
 Verschieben in den Papierkorb nicht möglich. ==> Moving to the Recycle Bin is not possible.
-Papierkorb-Verschiebung fehlgeschlagen für {0}: {1} ==> Moving to the Recycle Bin failed for {0}: {1}
 {0}: {1} nicht vorhanden – übersprungen. ==> {0}: {1} not present – skipped.
 MEMORY.DMP entfernt: {0} ==> MEMORY.DMP removed: {0}
 Altes Protokoll entfernt: {0} ==> Old log removed: {0}
@@ -367,8 +366,6 @@ Report generieren ==> Generate report
 Zielordner: ==> Target folder:
 Format: ==> Format:
 Per E-Mail senden ==> Send by e-mail
-SMTP-Benutzer: ==> SMTP user:
-SMTP-Passwort: ==> SMTP password:
 Ausschlussmuster ==> Exclusion patterns
 Ein Muster pro Zeile, z. B. *.log oder **\Cache\** ==> One pattern per line, e.g. *.log or **\Cache\**
 Automatische Ausführung ==> Automatic run
@@ -415,4 +412,35 @@ DataClean – Kommandozeilenoptionen ==> DataClean – command line options
 /profile=<Name>       Benanntes Profil für diesen Lauf anwenden ==> /profile=<Name>       Apply a named profile to this run
 /report               Report nach dem Lauf erzeugen ==> /report               Create a report after the run
 /verbose              Ausführliches Protokoll aktivieren ==> /verbose              Enable the verbose log
+/uninstall            Geplante Aufgabe entfernen (ruft der Deinstaller auf) ==> /uninstall            Remove the scheduled task (called by the uninstaller)
 /help, /?             Diese Hilfe anzeigen ==> /help, /?             Show this help
+
+# --- Settings: folders, e-mail, system check ---
+Ordner ==> Folders
+Ein Ordner pro Zeile. Platzhalter wie %TEMP% sind erlaubt. ==> One folder per line. Placeholders like %TEMP% are allowed.
+Ordner hinzufügen ==> Add folder
+Standard ==> Default
+Ordner zum Bereinigen auswählen ==> Select a folder to clean
+Mindestalter der Dateien: ==> Minimum file age:
+E-Mail ==> E-mail
+Server: ==> Server:
+Port: ==> Port:
+Absender: ==> Sender:
+Empfänger: ==> Recipient:
+Benutzer: ==> User:
+Passwort: ==> Password:
+Verschlüsselt (SSL/TLS) ==> Encrypted (SSL/TLS)
+Testmail senden ==> Send test mail
+Testmail ==> Test mail
+Bitte Server, Absender und Empfänger angeben. ==> Please enter server, sender and recipient.
+DataClean: Testmail von {0} ==> DataClean: test mail from {0}
+Diese Nachricht bestätigt, dass DataClean über diesen Server E-Mails senden kann. ==> This message confirms that DataClean can send e-mail through this server.
+Die Testmail wurde an {0} gesendet. ==> The test mail was sent to {0}.
+Die Testmail konnte nicht gesendet werden: ==> The test mail could not be sent:
+Bei jedem Lauf Datenträger und Speicher prüfen ==> Check disks and free space on every run
+Warnen unter ==> Warn below
+% freiem Speicher ==> % free space
+Im Infobereich melden ==> Notify in the tray
+Per E-Mail melden ==> Notify by e-mail
+Beim Start nach einer neuen Version suchen ==> Check for a new version at startup
+Version {0} ist verfügbar ==> Version {0} is available

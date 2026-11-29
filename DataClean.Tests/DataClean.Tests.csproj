@@ -34,6 +34,8 @@
   <ItemGroup>
     <Reference Include="System" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ByteFormatterTests.cs" />
@@ -44,6 +46,9 @@
     <Compile Include="DirectoryProtectionServiceTests.cs" />
     <Compile Include="FileAgeFilterTests.cs" />
     <Compile Include="LocalizationTests.cs" />
+    <Compile Include="ItemDeleterTests.cs" />
+    <Compile Include="LocalSettingsTests.cs" />
+    <Compile Include="TranslationCoverageTests.cs" />
     <Compile Include="ReportBuilderTests.cs" />
     <Compile Include="SpecialFolderResolverTests.cs" />
     <Compile Include="StartupContextTests.cs" />

@@ -242,7 +242,7 @@ namespace DataClean.Tests {
             Assert.AreEqual(RegistryPathState.Missing, probe.Check(path, true));
         }
 
-        [DataTestMethod]
+        [TestMethod]
         [DataRow(@"\\server\freigabe\app.exe")]
         [DataRow("app.exe")]
         [DataRow(@"%GIBT_ES_NICHT%\app.exe")]

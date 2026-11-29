@@ -68,7 +68,7 @@ namespace DataClean.Tests {
 
     [TestClass]
     public class DismProgressParserTests {
-        [DataTestMethod]
+        [TestMethod]
         [DataRow("[==========================100.0%==========================]", 100d)]
         [DataRow("[=====                      10.0%                          ]", 10d)]
         [DataRow("[===   5,7% ]", 5.7d)]
@@ -79,7 +79,7 @@ namespace DataClean.Tests {
             Assert.AreEqual(expected, percent, 0.001);
         }
 
-        [DataTestMethod]
+        [TestMethod]
         [DataRow("Tool zur Imageverwaltung für die Bereitstellung")]
         [DataRow("Version: 10.0.26100.1")]
         [DataRow("Speicher: 42%")]

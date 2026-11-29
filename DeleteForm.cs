@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
 using System.Linq;
-using System.Net.Mail;
 using System.Runtime.InteropServices;
 using System.Security.Principal;
 using System.Threading;
@@ -309,7 +308,7 @@ namespace DataClean {
 
             cleaningDirectories = new List<DirectoryInfo>();
 
-            string directoriesConfig = Properties.Settings.Default.cleanDirectories;
+            string directoriesConfig = Services.EffectiveSettings.Load().CleanDirectories;
             if (string.IsNullOrEmpty(directoriesConfig)) {
                 UI.AppDialog.Show(this, "Keine Verzeichnisse in der Konfigurationsdatei gefunden.", "Fehler", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
@@ -440,11 +439,11 @@ namespace DataClean {
                 Environment.NewLine + Environment.NewLine +
                 $"Erkannt am {DateTime.Now:yyyy-MM-dd HH:mm:ss}.";
 
-            if (Properties.Settings.Default.notifyByTray) {
+            if (Services.EffectiveSettings.Load().NotifyByTray) {
                 ShowTrayNotification(title, body, severe ? ToolTipIcon.Error : ToolTipIcon.Warning);
             }
 
-            if (Properties.Settings.Default.notifyByEmail) {
+            if (Services.EffectiveSettings.Load().NotifyByEmail) {
                 SendEmailNotification(title, body);
             }
         }
@@ -465,32 +464,14 @@ namespace DataClean {
 
         private void SendEmailNotification(string subject, string body) {
             try {
-                var settings = Properties.Settings.Default;
-
-                if (string.IsNullOrWhiteSpace(settings.smtpHost)
-                    || string.IsNullOrWhiteSpace(settings.notifyFromAddress)
-                    || string.IsNullOrWhiteSpace(settings.notifyToAddress)) {
+                Services.MailSettings mail = Services.MailSettings.FromSettings();
+                if (!mail.IsComplete) {
                     LogToDetailTextBox("E-Mail-Benachrichtigung übersprungen: SMTP-Konfiguration unvollständig.");
                     return;
                 }
 
-                using (var message = new MailMessage(settings.notifyFromAddress, settings.notifyToAddress) {
-                    Subject = Services.L.T(subject),
-                    Body = Services.L.T(body)
-                })
-                using (var client = new SmtpClient(settings.smtpHost, settings.smtpPort) {
-                    EnableSsl = settings.smtpEnableSsl
-                }) {
-                    // Falls ein SMTP-Benutzer hinterlegt ist, das per DPAPI verschlüsselte
-                    // Passwort entschlüsseln und zur Authentifizierung verwenden.
-                    if (!string.IsNullOrWhiteSpace(settings.smtpUser)) {
-                        string password = Services.SecureSettings.Decrypt(settings.smtpPasswordEncrypted);
-                        client.Credentials = new System.Net.NetworkCredential(settings.smtpUser, password);
-                    }
-
-                    client.Send(message);
-                    LogToDetailTextBox($"E-Mail-Benachrichtigung an {settings.notifyToAddress} gesendet.");
-                }
+                Services.MailNotifier.Send(mail, Services.L.T(subject), Services.L.T(body));
+                LogToDetailTextBox($"E-Mail-Benachrichtigung an {mail.To} gesendet.");
             } catch (Exception ex) {
                 LogToDetailTextBox($"E-Mail-Benachrichtigung fehlgeschlagen: {ex.Message}");
             }
@@ -906,7 +887,9 @@ namespace DataClean {
                 if (isDeleted) {
                     freedBytes += itemSize;
                     System.Threading.Interlocked.Increment(ref deletedItemCount);
-                    LogToDetailTextBox($"Gelöscht: {itemName}");
+                    if (!dryRun) {
+                        LogToDetailTextBox($"Gelöscht: {itemName}");
+                    }
                 }
 
                 QueueProgressStep();
@@ -971,7 +954,9 @@ namespace DataClean {
             if (isDeleted) {
                 System.Threading.Interlocked.Add(ref freedBytes, itemSize);
                 System.Threading.Interlocked.Increment(ref deletedItemCount);
-                LogToDetailTextBox($"Gelöscht: {itemName}");
+                if (!dryRun) {
+                    LogToDetailTextBox($"Gelöscht: {itemName}");
+                }
             }
 
             QueueProgressStep();
@@ -1060,123 +1045,48 @@ namespace DataClean {
             return deleted;
         }
 
+        // Das eigentliche Löschen liegt in Services.ItemDeleter; hier wird gezählt, protokolliert und angezeigt.
         private async Task<bool> TryDeleteItemCoreAsync(FileSystemInfo item, bool recursive) {
-            const int maxAttempts = 3;
             string itemName = item.FullName;
-            bool isFile = item is FileInfo;
-            Exception lastException = null;
+            var deleter = new Services.ItemDeleter {
+                DryRun = dryRun,
+                ToRecycleBin = deleteToRecycleBin,
+                SchedulePendingDeletes = schedulePendingDeletes,
+                Exclude = excludeMatcher
+            };
+            Services.DeleteResult result = await deleter.DeleteAsync(item, recursive);
 
-            // Benutzerdefinierte Ausschlussmuster respektieren: passende Elemente werden
-            // nicht gelöscht, sondern als übersprungen gezählt.
-            if (excludeMatcher != null && excludeMatcher.IsExcluded(itemName)) {
-                System.Threading.Interlocked.Increment(ref skippedItemCount);
-                LogToDetailTextBox($"Durch Ausschlussregel übersprungen: {itemName}");
-                RecordActivity(ActivityStatus.Skipped, item);
-                return false;
-            }
-
-            // Dry-Run: nichts löschen, nur protokollieren und als "gelöscht" werten,
-            // damit Größen-/Zählstatistik die Vorschau korrekt darstellt.
-            if (dryRun) {
-                LogToDetailTextBox($"[Vorschau] Würde löschen: {itemName}");
-                return true;
-            }
-
-            for (int attempt = 1; attempt <= maxAttempts; attempt++) {
-                try {
-                    // Optional in den Papierkorb verschieben (umkehrbar) statt endgültig löschen.
-                    if (deleteToRecycleBin) {
-                        if (!isFile && !recursive && Directory.EnumerateFileSystemEntries(itemName).Any()) {
-                            return false;
-                        }
-                        if (!DeleteToRecycleBin(itemName)) {
-                            break;
-                        }
-                        return true;
-                    }
-
-                    // Fast-Path: direkt löschen, ohne vorheriges Refresh/Exists/Attributes-Lesen.
-                    // Das ist der häufigste Fall und vermeidet mehrere Metadaten-Zugriffe pro Element.
-                    if (isFile) {
-                        File.Delete(itemName);
-                    } else {
-                        if (!recursive && Directory.EnumerateFileSystemEntries(itemName).Any()) {
-                            return false;
-                        }
-                        Directory.Delete(itemName, recursive);
-                    }
-
+            switch (result.Outcome) {
+                case Services.DeleteOutcome.Deleted:
                     return true;
-                } catch (Exception ex) when (ex is FileNotFoundException || ex is DirectoryNotFoundException) {
-                    // Bereits von einem übergeordneten Löschvorgang entfernt – kein Fehler.
+                case Services.DeleteOutcome.Preview:
+                    // Zählt als gelöscht, damit die Vorschau Größe und Anzahl richtig zeigt.
+                    LogToDetailTextBox($"[Vorschau] Würde löschen: {itemName}");
+                    return true;
+                case Services.DeleteOutcome.Excluded:
+                    System.Threading.Interlocked.Increment(ref skippedItemCount);
+                    LogToDetailTextBox($"Durch Ausschlussregel übersprungen: {itemName}");
+                    RecordActivity(ActivityStatus.Skipped, item);
                     return false;
-                } catch (UnauthorizedAccessException ex) {
-                    lastException = ex;
-                    // Häufigste Ursache: ReadOnly-Attribut. Einmalig entfernen und erneut versuchen.
-                    if (!TryRemoveReadOnly(item)) {
-                        break; // Attribut war nicht gesetzt → echtes Rechteproblem, Retry zwecklos.
+                case Services.DeleteOutcome.InUse:
+                case Services.DeleteOutcome.NoAccess:
+                    // Erwartbar beim Bereinigen und deshalb "übersprungen", damit echte Fehler nicht untergehen.
+                    System.Threading.Interlocked.Increment(ref skippedItemCount);
+                    string reason = result.Outcome == Services.DeleteOutcome.InUse ? "in Verwendung" : "kein Zugriff";
+                    LogToDetailTextBox($"Übersprungen ({reason}): {itemName}");
+                    RecordActivity(ActivityStatus.Skipped, item);
+                    if (result.ScheduledForReboot) {
+                        LogToDetailTextBox($"Zum Löschen beim nächsten Neustart vorgemerkt: {itemName}");
                     }
-                } catch (IOException ex) {
-                    lastException = ex;
-                    if (attempt < maxAttempts) {
-                        await Task.Delay(100 * attempt); // Wachsende Wartezeit vor erneutem Versuch
-                    }
-                } catch (Exception ex) when (ex is System.Security.SecurityException || ex is ArgumentException || ex is NotSupportedException) {
-                    // Ungewöhnlicher Pfad: als Fehler dieses Elements werten, der Lauf geht weiter.
-                    lastException = ex;
-                    break;
-                }
-            }
-
-            // Gesperrte oder nicht zugängliche Elemente sind beim Bereinigen erwartbar und werden als
-            // "übersprungen" gezählt, damit echte Fehler nicht untergehen. Auch laufende Programme
-            // melden beim Löschen "Zugriff verweigert" statt "in Verwendung".
-            if (lastException is IOException || lastException is UnauthorizedAccessException) {
-                System.Threading.Interlocked.Increment(ref skippedItemCount);
-                string reason = lastException is IOException ? "in Verwendung" : "kein Zugriff";
-                LogToDetailTextBox($"Übersprungen ({reason}): {itemName}");
-                RecordActivity(ActivityStatus.Skipped, item);
-
-                // Optional: gesperrte Datei zum Löschen beim nächsten Neustart vormerken.
-                if (schedulePendingDeletes && isFile && !dryRun
-                    && Services.PendingDeleteService.ScheduleDeleteOnReboot(itemName)) {
-                    LogToDetailTextBox($"Zum Löschen beim nächsten Neustart vorgemerkt: {itemName}");
-                }
-            } else {
-                System.Threading.Interlocked.Increment(ref failedItemCount);
-                LogToDetailTextBox($"Löschen von {itemName} fehlgeschlagen: {lastException?.Message ?? "Verschieben in den Papierkorb nicht möglich."}");
-                RecordActivity(ActivityStatus.Failed, item);
-            }
-            return false;
-        }
-
-        private bool TryRemoveReadOnly(FileSystemInfo item) {
-            try {
-                item.Refresh();
-                if (item.Attributes.HasFlag(FileAttributes.ReadOnly)) {
-                    item.Attributes &= ~FileAttributes.ReadOnly;
-                    return true;
-                }
-            } catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is ArgumentException) {
-                // Ignorieren – der nächste Löschversuch meldet den Fehler.
-            }
-            return false;
-        }
-
-        private bool DeleteToRecycleBin(string path) {
-            try {
-                var fileOp = new NativeMethods.SHFILEOPSTRUCT {
-                    wFunc = NativeMethods.FO_DELETE,
-                    // pFrom muss mit einem zusätzlichen Nullzeichen terminiert sein (doppelt null).
-                    pFrom = path + '\0' + '\0',
-                    fFlags = (ushort)(NativeMethods.FOF_ALLOWUNDO | NativeMethods.FOF_NOCONFIRMATION | NativeMethods.FOF_NOERRORUI | NativeMethods.FOF_SILENT)
-                };
-
-                int result = NativeMethods.SHFileOperation(ref fileOp);
-                return result == 0 && fileOp.fAnyOperationsAborted == 0;
-            } catch (Exception ex) {
-                LogToDetailTextBox($"Papierkorb-Verschiebung fehlgeschlagen für {path}: {ex.Message}");
-                return false;
+                    return false;
+                case Services.DeleteOutcome.Failed:
+                    System.Threading.Interlocked.Increment(ref failedItemCount);
+                    LogToDetailTextBox($"Löschen von {itemName} fehlgeschlagen: {result.Error?.Message ?? "Verschieben in den Papierkorb nicht möglich."}");
+                    RecordActivity(ActivityStatus.Failed, item);
+                    return false;
+                default:
+                    // Nicht leerer Ordner oder schon entfernt: kein Ereignis.
+                    return false;
             }
         }
 
@@ -1206,7 +1116,7 @@ namespace DataClean {
 
             // Abschluss-Benachrichtigung im Infobereich (falls aktiviert) – besonders
             // nützlich im minimierten Zustand oder beim unbeaufsichtigten Lauf.
-            if (Properties.Settings.Default.notifyByTray) {
+            if (Services.EffectiveSettings.Load().NotifyByTray) {
                 bool withErr = failedItemCount > 0;
                 ShowTrayNotification(
                     withErr

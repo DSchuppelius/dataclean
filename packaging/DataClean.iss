@@ -5,6 +5,9 @@
 ; Einstellungen der Anwendung aktivieren, und eine weitere Aufgabe könnte zu doppelten Läufen führen.
 ; Auch das Starten nach der Installation fehlt bewusst: DataClean ist ein Löschwerkzeug und soll
 ; nur laufen, wenn jemand es ausdrücklich startet.
+;
+; Beim Deinstallieren räumt "DataClean.exe /uninstall" die geplante Aufgabe weg, die sich in den
+; Einstellungen anlegen lässt. Benutzereinstellungen und Protokolle bleiben erhalten.
 
 #ifndef AppVersion
   #error AppVersion fehlt. Bitte über packaging\build-package.ps1 -Installer bauen.
@@ -37,8 +40,17 @@ WizardStyle=modern
 ; Eine geschlossene Instanz wird nicht von selbst neu gestartet.
 RestartApplications=no
 
+; Wie in der Anwendung: Deutsch auf einem deutschen Windows, sonst Englisch (die erste Sprache
+; gilt, wenn keine passt). Gefragt wird nicht.
+ShowLanguageDialog=no
+
 [Languages]
+Name: "en"; MessagesFile: "compiler:Default.isl"
 Name: "de"; MessagesFile: "compiler:Languages\German.isl"
+
+[CustomMessages]
+en.DotNetMissing=DataClean requires the .NET Framework 4.8. Please install it first and then run Setup again.
+de.DotNetMissing=DataClean benötigt das .NET Framework 4.8. Bitte installieren Sie es zuerst und starten Sie die Einrichtung dann erneut.
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; Flags: unchecked
@@ -52,10 +64,13 @@ Source: "..\LICENSE"; DestDir: "{app}"; DestName: "LICENSE.txt"; Flags: ignoreve
 Name: "{autoprograms}\DataClean"; Filename: "{app}\DataClean.exe"
 Name: "{autodesktop}\DataClean"; Filename: "{app}\DataClean.exe"; Tasks: desktopicon
 
+[UninstallRun]
+Filename: "{app}\DataClean.exe"; Parameters: "/uninstall"; Flags: runhidden; RunOnceId: "RemoveScheduledTask"
+
 [Code]
 function InitializeSetup: Boolean;
 begin
   Result := IsDotNetInstalled(net48, 0);
   if not Result then
-    SuppressibleMsgBox('DataClean benötigt das .NET Framework 4.8. Bitte installieren Sie es zuerst und starten Sie die Einrichtung dann erneut.', mbCriticalError, MB_OK, IDOK);
+    SuppressibleMsgBox(CustomMessage('DotNetMissing'), mbCriticalError, MB_OK, IDOK);
 end;

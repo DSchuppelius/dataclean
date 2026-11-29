@@ -4,7 +4,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 namespace DataClean.Tests {
     [TestClass]
     public class ThemeModeTests {
-        [DataTestMethod]
+        [TestMethod]
         [DataRow("System")]
         [DataRow("system")]
         [DataRow("")]
@@ -15,7 +15,7 @@ namespace DataClean.Tests {
             Assert.IsFalse(ThemeMode.IsDark(themeOverride, systemIsDark: false));
         }
 
-        [DataTestMethod]
+        [TestMethod]
         [DataRow("Light")]
         [DataRow("LIGHT")]
         public void IsDark_Light_IgnoresWindows(string themeOverride) {
@@ -23,7 +23,7 @@ namespace DataClean.Tests {
             Assert.IsFalse(ThemeMode.IsDark(themeOverride, systemIsDark: false));
         }
 
-        [DataTestMethod]
+        [TestMethod]
         [DataRow("Dark")]
         [DataRow("dark")]
         public void IsDark_Dark_IgnoresWindows(string themeOverride) {

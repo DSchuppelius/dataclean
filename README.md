@@ -45,14 +45,23 @@ Unterordner sind davon ausgenommen.
   Delivery Optimization, Papierkörbe aller Laufwerke, alte Protokolle
 - **Ablauf:** nur bereinigen, wenn der Speicher knapp wird, gesperrte Dateien beim nächsten Neustart
   löschen, benannte Profile
+- **Ordner:** die Liste der zu bereinigenden Ordner und ein Mindestalter für Dateien
 - **Report:** als HTML oder CSV, auf Wunsch per E-Mail
+- **E-Mail:** Mailserver, Absender und Empfänger, mit einer Testmail zum Prüfen
+- **Systemprüfung:** ein- und ausschalten, Schwelle für wenig freien Speicher, Meldung im
+  Infobereich oder per E-Mail
 - **Design:** folgt Windows oder fest hell oder dunkel
 - **Sprache:** Deutsch oder Englisch. Ohne Vorgabe folgt sie Windows; alles außer Deutsch ist
   Englisch. Ein Wechsel gilt ab dem nächsten Start.
+- **Neue Versionen:** Von Hand gestartet fragt DataClean bei GitHub nach dem neuesten Release und
+  zeigt in der Fußzeile einen Hinweis. Installiert wird nichts; die Abfrage lässt sich abschalten.
 
-Die Ordnerliste, die geschützten Ordner, Mindestalter, Systemprüfung und SMTP-Server stehen nicht in
-der Oberfläche, sondern in der `DataClean.exe.config`. Dort lassen sich auch `removeWindowsOld` und
-`clearEventLogs` einschalten. Der Installer ersetzt diese Datei bei jedem Update.
+Die Vorgaben für Ordnerliste, Mindestalter, Systemprüfung und Mailserver stehen in der
+`DataClean.exe.config`. Was jemand in der Oberfläche ändert, liegt in seinen Benutzereinstellungen
+und übersteht ein Update; alles Unveränderte folgt weiter der Datei.
+
+Nur in der `DataClean.exe.config` stehen die geschützten Ordner sowie `removeWindowsOld` und
+`clearEventLogs`. Der Installer ersetzt diese Datei bei jedem Update.
 
 ### Automatisch bereinigen
 
@@ -74,8 +83,8 @@ Hardware-Ausfällen (SMART, Datenträgerstatus, Speicherfehler), nach einem uner
 solange jemand Details oder eine andere Seite geöffnet hat. Wenig freier Speicher und
 Datenträgerfehler aus dem Ereignisprotokoll werden gemeldet, halten das Fenster aber nicht offen.
 
-Der Installer legt keine geplanten Aufgaben an und entfernt auch keine. Die tägliche Ausführung
-sollte vor dem Deinstallieren in den Einstellungen abgeschaltet werden.
+Der Installer legt keine geplanten Aufgaben an. Beim Deinstallieren entfernt er die tägliche
+Ausführung aus den Einstellungen; eine mit dem Skript angelegte Aufgabe bleibt stehen.
 
 ### Registry
 
@@ -98,6 +107,7 @@ Als Fund gilt ein Eintrag nur, wenn seine Datei auf einem lokalen Laufwerk nachw
 | `/profile=<Name>` | Benanntes Profil für diesen Lauf        |
 | `/report`         | Report nach dem Lauf erzeugen           |
 | `/verbose`        | Ausführliches Protokoll                 |
+| `/uninstall`      | Geplante Aufgabe entfernen              |
 | `/help`, `/?`     | Hilfe anzeigen                          |
 
 ### Wo die Daten liegen
@@ -118,15 +128,24 @@ Targeting Pack.
 ```
 
 Das baut das Programm, führt die Tests aus und legt ZIP und Exe unter `artifacts/` ab. Mit dem
-Schalter `-Installer` entsteht auch der Installer, dafür wird Inno Setup gebraucht.
+Schalter `-Installer` entsteht auch der Installer, dafür wird Inno Setup gebraucht. Bei jedem Push
+auf `main` und bei jedem Pull Request läuft dasselbe auf GitHub (`.github/workflows/ci.yml`).
 
 Beim Ausprobieren ist `/dry-run` die sichere Wahl: Ein echter Lauf löscht unter anderem den Inhalt
-von `%TEMP%`.
+von `%TEMP%`. Um die Oberfläche nur anzusehen, gibt es [tools/preview](tools/preview): Dort öffnet
+ein Vorschauprogramm das Fenster, ohne dass ein Lauf startet.
+
+```powershell
+./tools/preview/run.ps1 -Prefix test -Language en   # Screenshots unter artifacts/design-entwurf
+./tools/preview/run.ps1 -Check                      # dazu ein Lauf über Dummy-Dateien
+./tools/preview/closing.ps1                         # Start, Rückfrage und Schließen durchspielen
+```
 
 Die Texte stehen im Code auf Deutsch. Die englischen Fassungen liegen in [Lang/en.txt](Lang/en.txt),
 je Zeile `deutscher Text ==> englischer Text`; Platzhalter wie `{0}` passen auf zusammengesetzte
 Meldungen. Ein neuer Text braucht dort einen Eintrag, sonst bleibt er auch in der englischen
-Oberfläche deutsch.
+Oberfläche deutsch. Für Beschriftungen aus dem Designer prüft das ein Test; Texte, die erst der Code
+setzt, erfasst er nicht.
 
 Ein Release entsteht, sobald ein Versions-Tag wie `v2.0.0` gepusht wird. Details stehen in
 [packaging/README.md](packaging/README.md).

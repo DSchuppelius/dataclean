@@ -187,7 +187,28 @@ namespace DataClean {
             // Schon vor dem ersten Zeichnen, damit nicht kurz "Bereinigung läuft" zu sehen ist.
             if (!unattended) {
                 ShowReadyState();
+                CheckForUpdate();
             }
+        }
+
+        // Nur von Hand gestartet: Der unbeaufsichtigte Lauf schließt sich ohnehin selbst und soll
+        // bei der Anmeldung nicht aufs Netz warten.
+        private async void CheckForUpdate() {
+            if (!Properties.Settings.Default.checkForUpdates) {
+                return;
+            }
+
+            Version newer = await Services.UpdateChecker.FindNewerVersionAsync();
+            if (newer == null || IsDisposed) {
+                return;
+            }
+            updateLink.Text = $"Version {newer.ToString(3)} ist verfügbar";
+            footerDivider3.Visible = true;
+            updateLink.Visible = true;
+        }
+
+        private void UpdateLink_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e) {
+            OpenWebPage(Services.UpdateChecker.ReleasePage);
         }
 
         private UI.NavItem NavItemFor(Page page) {

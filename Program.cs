@@ -49,6 +49,12 @@ namespace DataClean
                 return;
             }
 
+            // Vom Deinstaller aufgerufen: räumt auf, was die Anwendung außerhalb ihres Ordners angelegt hat.
+            if (HasFlag(args, "uninstall")) {
+                RemoveScheduledTask();
+                return;
+            }
+
             ApplyCommandLineOverrides(args);
 
             if (!isAutostart && !IsElevated() && IsMemberOfAdministratorsGroup())
@@ -216,6 +222,17 @@ namespace DataClean
             s.schedulePendingDeletes = o.SchedulePendingDeletes;
         }
 
+        // Ohne Fenster und ohne Meldung: Der Deinstaller wartet auf das Ende und zeigt nichts davon an.
+        private static void RemoveScheduledTask() {
+            try {
+                if (Services.SchedulerService.TaskExists() && !Services.SchedulerService.DeleteTask(out string message)) {
+                    Services.Logger.Warn($"Geplante Aufgabe beim Deinstallieren nicht entfernt: {message}", "Program");
+                }
+            } catch (Exception ex) {
+                Services.Logger.Error(ex, "Program.RemoveScheduledTask");
+            }
+        }
+
         private static void ShowUsage() {
             string text =
                 "DataClean – Kommandozeilenoptionen" + Environment.NewLine + Environment.NewLine +
@@ -224,6 +241,7 @@ namespace DataClean
                 "  /profile=<Name>       Benanntes Profil für diesen Lauf anwenden" + Environment.NewLine +
                 "  /report               Report nach dem Lauf erzeugen" + Environment.NewLine +
                 "  /verbose              Ausführliches Protokoll aktivieren" + Environment.NewLine +
+                "  /uninstall            Geplante Aufgabe entfernen (ruft der Deinstaller auf)" + Environment.NewLine +
                 "  /help, /?             Diese Hilfe anzeigen";
 
             UI.AppDialog.Show(text, "DataClean – Hilfe", MessageBoxButtons.OK, MessageBoxIcon.Information);

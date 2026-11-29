@@ -21,8 +21,8 @@ namespace DataClean.Tests {
 
         [TestMethod]
         public void Format_OneAndHalfMegabyte_ReturnsRoundedMb() {
-            // Nachkommatrenner ist kulturabhängig – Erwartung entsprechend aufbauen.
-            string expected = (1.5).ToString("0.##") + " MB";
+            // Der Nachkommatrenner richtet sich nach der Sprache der Oberfläche.
+            string expected = (1.5).ToString("0.##", L.Culture) + " MB";
             Assert.AreEqual(expected, ByteFormatter.Format(1024L * 1024 + 512 * 1024));
         }
 

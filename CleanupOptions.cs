@@ -50,14 +50,16 @@ namespace DataClean {
         /// </summary>
         public static CleanupOptions FromSettings() {
             var s = Properties.Settings.Default;
+            // Mindestalter und Systemprüfung stammen aus der Konfigurationsdatei, lassen sich aber in der Oberfläche überlagern.
+            Services.LocalSettings local = Services.EffectiveSettings.Load();
             return new CleanupOptions {
                 EmptyTrash = s.emptyTrash,
-                MinFileAgeDays = s.minFileAgeDays,
+                MinFileAgeDays = local.MinFileAgeDays,
                 RemoveWindowsOld = s.removeWindowsOld,
                 FlushDnsCache = s.flushDnsCache,
                 ClearEventLogs = s.clearEventLogs,
-                HealthCheckEnabled = s.healthCheckEnabled,
-                MinFreeDiskPercent = s.minFreeDiskPercent,
+                HealthCheckEnabled = local.HealthCheckEnabled,
+                MinFreeDiskPercent = local.MinFreeDiskPercent,
                 DryRun = s.dryRun,
                 CreateRestorePoint = s.createRestorePoint,
                 DeleteToRecycleBin = s.deleteToRecycleBin,

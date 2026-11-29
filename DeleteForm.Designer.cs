@@ -80,6 +80,8 @@
             this.footerDivider1 = new System.Windows.Forms.Panel();
             this.linkLabel1 = new System.Windows.Forms.LinkLabel();
             this.footerDivider2 = new System.Windows.Forms.Panel();
+            this.footerDivider3 = new System.Windows.Forms.Panel();
+            this.updateLink = new System.Windows.Forms.LinkLabel();
             this.linkLabel2 = new System.Windows.Forms.LinkLabel();
             this.overviewPage.SuspendLayout();
             this.statsLayout.SuspendLayout();
@@ -714,6 +716,8 @@
             this.footerFlow.Controls.Add(this.linkLabel1);
             this.footerFlow.Controls.Add(this.footerDivider2);
             this.footerFlow.Controls.Add(this.linkLabel2);
+            this.footerFlow.Controls.Add(this.footerDivider3);
+            this.footerFlow.Controls.Add(this.updateLink);
             this.footerFlow.Dock = System.Windows.Forms.DockStyle.Fill;
             this.footerFlow.Location = new System.Drawing.Point(0, 0);
             this.footerFlow.Name = "footerFlow";
@@ -776,6 +780,28 @@
             this.linkLabel2.TabStop = true;
             this.linkLabel2.Text = "info@schuppelius.org";
             this.linkLabel2.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.LinkLabel2_LinkClicked);
+            // 
+            // footerDivider3
+            // 
+            this.footerDivider3.Location = new System.Drawing.Point(471, 13);
+            this.footerDivider3.Margin = new System.Windows.Forms.Padding(14, 0, 14, 0);
+            this.footerDivider3.Name = "footerDivider3";
+            this.footerDivider3.Size = new System.Drawing.Size(1, 18);
+            this.footerDivider3.TabIndex = 5;
+            this.footerDivider3.Tag = "separator";
+            this.footerDivider3.Visible = false;
+            // 
+            // updateLink
+            // 
+            this.updateLink.AutoSize = true;
+            this.updateLink.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.updateLink.Location = new System.Drawing.Point(486, 13);
+            this.updateLink.Margin = new System.Windows.Forms.Padding(0);
+            this.updateLink.Name = "updateLink";
+            this.updateLink.Size = new System.Drawing.Size(0, 17);
+            this.updateLink.TabIndex = 6;
+            this.updateLink.Visible = false;
+            this.updateLink.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.UpdateLink_LinkClicked);
             // 
             // DeleteForm
             // 
@@ -871,6 +897,8 @@
         private System.Windows.Forms.Panel footerDivider1;
         private System.Windows.Forms.LinkLabel linkLabel1;
         private System.Windows.Forms.Panel footerDivider2;
+        private System.Windows.Forms.Panel footerDivider3;
+        private System.Windows.Forms.LinkLabel updateLink;
         private System.Windows.Forms.LinkLabel linkLabel2;
     }
 }

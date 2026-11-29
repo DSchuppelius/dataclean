@@ -4,7 +4,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 namespace DataClean.Tests {
     [TestClass]
     public class StartupContextTests {
-        [DataTestMethod]
+        [TestMethod]
         [DataRow("svchost")]
         [DataRow("SVCHOST")]
         [DataRow("taskeng")]
@@ -13,7 +13,7 @@ namespace DataClean.Tests {
             Assert.IsTrue(StartupContext.IsSchedulerProcess(name));
         }
 
-        [DataTestMethod]
+        [TestMethod]
         [DataRow("explorer")]
         [DataRow("cmd")]
         [DataRow("devenv")]

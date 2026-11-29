@@ -6,9 +6,6 @@
     Baut das Projekt in der angegebenen Konfiguration mit MSBuild und legt unter .\artifacts ein
     portables ZIP-Archiv, die einzelne DataClean.exe und auf Wunsch einen Installer ab.
 
-    ClickOnce-Manifeste entstehen dabei nicht: Ihr Signaturzertifikat liegt nur auf dem
-    Entwicklungsrechner, auf einem Build-Server würde der Build daran scheitern.
-
 .PARAMETER Version
     Versionsnummer in der Form 2.0.0. Sie steht in den Dateinamen und wird für diesen Build in die
     Exe geschrieben; Properties\AssemblyInfo.cs ist danach wieder unverändert.
@@ -182,8 +179,7 @@ try {
 
     # Die Tests liegen in der Solution; ohne sie reicht das Projekt.
     $buildTarget = if ($RunTests) { $solutionFile } else { $projectFile }
-    & $msbuild $buildTarget /restore /t:Rebuild /p:Configuration=$Configuration `
-        /p:SignManifests=false /p:GenerateManifests=false /nologo /v:minimal
+    & $msbuild $buildTarget /restore /t:Rebuild /p:Configuration=$Configuration /nologo /v:minimal
     if ($LASTEXITCODE -ne 0) {
         throw "Build fehlgeschlagen (ExitCode $LASTEXITCODE)."
     }

@@ -103,6 +103,18 @@ namespace DataClean.Services {
             return string.Join(", ", text.Split(new[] { ", " }, StringSplitOptions.None).Select(T));
         }
 
+        /// <summary>
+        /// True, wenn es für den Text eine englische Fassung gibt – auch eine gleichlautende.
+        /// Für den Test, der fehlende Einträge aufspürt; gilt nur bei englischer Oberfläche.
+        /// </summary>
+        public static bool HasEntry(string text) {
+            string trimmed = (text ?? string.Empty).Trim();
+            return exact.ContainsKey(trimmed)
+                || templates.Any(template => trimmed.StartsWith(template.Prefix, StringComparison.Ordinal)
+                    && trimmed.EndsWith(template.Suffix, StringComparison.Ordinal)
+                    && template.Pattern.IsMatch(trimmed));
+        }
+
         private static string Translate(string text, int depth) {
             if (exact.TryGetValue(text, out string direct)) {
                 return direct;

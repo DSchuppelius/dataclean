@@ -62,6 +62,33 @@ namespace DataClean {
             this.cmbTheme = new DataClean.UI.ThemedComboBox();
             this.lblLanguage = new System.Windows.Forms.Label();
             this.cmbLanguage = new DataClean.UI.ThemedComboBox();
+            this.chkCheckForUpdates = new DataClean.UI.ThemedCheckBox();
+            this.grpFolders = new DataClean.UI.CardPanel();
+            this.txtCleanDirectories = new DataClean.UI.ThemedTextBox();
+            this.lblFoldersHint = new System.Windows.Forms.Label();
+            this.btnAddFolder = new DataClean.UI.ThemedButton();
+            this.btnDefaultFolders = new DataClean.UI.ThemedButton();
+            this.lblMinFileAge = new System.Windows.Forms.Label();
+            this.numMinFileAgeDays = new DataClean.UI.ThemedNumericUpDown();
+            this.lblMinFileAgeUnit = new System.Windows.Forms.Label();
+            this.grpMail = new DataClean.UI.CardPanel();
+            this.lblSmtpHost = new System.Windows.Forms.Label();
+            this.txtSmtpHost = new DataClean.UI.ThemedTextBox();
+            this.lblSmtpPort = new System.Windows.Forms.Label();
+            this.numSmtpPort = new DataClean.UI.ThemedNumericUpDown();
+            this.lblMailFrom = new System.Windows.Forms.Label();
+            this.txtMailFrom = new DataClean.UI.ThemedTextBox();
+            this.lblMailTo = new System.Windows.Forms.Label();
+            this.txtMailTo = new DataClean.UI.ThemedTextBox();
+            this.chkSmtpSsl = new DataClean.UI.ThemedCheckBox();
+            this.btnTestMail = new DataClean.UI.ThemedButton();
+            this.grpHealth = new DataClean.UI.CardPanel();
+            this.chkHealthCheck = new DataClean.UI.ThemedCheckBox();
+            this.lblMinFreeDisk = new System.Windows.Forms.Label();
+            this.numMinFreeDiskPercent = new DataClean.UI.ThemedNumericUpDown();
+            this.lblMinFreeDiskUnit = new System.Windows.Forms.Label();
+            this.chkNotifyTray = new DataClean.UI.ThemedCheckBox();
+            this.chkNotifyEmail = new DataClean.UI.ThemedCheckBox();
             this.saveStatus = new DataClean.UI.IconLabel();
             this.btnSave = new DataClean.UI.ThemedButton();
             this.btnRevert = new DataClean.UI.ThemedButton();
@@ -74,6 +101,9 @@ namespace DataClean {
             this.grpExclude.SuspendLayout();
             this.grpSchedule.SuspendLayout();
             this.grpGeneral.SuspendLayout();
+            this.grpFolders.SuspendLayout();
+            this.grpMail.SuspendLayout();
+            this.grpHealth.SuspendLayout();
             this.SuspendLayout();
             //
             // lblHeading
@@ -119,22 +149,27 @@ namespace DataClean {
             this.settingsLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.settingsLayout.Controls.Add(this.grpProfile, 0, 0);
             this.settingsLayout.Controls.Add(this.grpCleanup, 0, 1);
-            this.settingsLayout.Controls.Add(this.grpReport, 0, 2);
+            this.settingsLayout.Controls.Add(this.grpFolders, 0, 2);
             this.settingsLayout.Controls.Add(this.grpExclude, 1, 2);
-            this.settingsLayout.Controls.Add(this.grpSchedule, 0, 3);
-            this.settingsLayout.Controls.Add(this.grpGeneral, 1, 3);
+            this.settingsLayout.Controls.Add(this.grpReport, 0, 3);
+            this.settingsLayout.Controls.Add(this.grpMail, 1, 3);
+            this.settingsLayout.Controls.Add(this.grpSchedule, 0, 4);
+            this.settingsLayout.Controls.Add(this.grpHealth, 1, 4);
+            this.settingsLayout.Controls.Add(this.grpGeneral, 0, 5);
             this.settingsLayout.Dock = System.Windows.Forms.DockStyle.Top;
             this.settingsLayout.Location = new System.Drawing.Point(4, 0);
             this.settingsLayout.Margin = new System.Windows.Forms.Padding(0);
             this.settingsLayout.Name = "settingsLayout";
-            this.settingsLayout.RowCount = 4;
+            this.settingsLayout.RowCount = 6;
             this.settingsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 64F));
             this.settingsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 178F));
-            this.settingsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 222F));
-            this.settingsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 140F));
+            this.settingsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 252F));
+            this.settingsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 246F));
+            this.settingsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 152F));
+            this.settingsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 164F));
             this.settingsLayout.SetColumnSpan(this.grpProfile, 2);
             this.settingsLayout.SetColumnSpan(this.grpCleanup, 2);
-            this.settingsLayout.Size = new System.Drawing.Size(790, 604);
+            this.settingsLayout.Size = new System.Drawing.Size(790, 1056);
             this.settingsLayout.TabIndex = 0;
             //
             // grpProfile
@@ -344,15 +379,11 @@ namespace DataClean {
             this.grpReport.Controls.Add(this.lblReportFormat);
             this.grpReport.Controls.Add(this.cmbReportFormat);
             this.grpReport.Controls.Add(this.chkEmailReport);
-            this.grpReport.Controls.Add(this.lblSmtpUser);
-            this.grpReport.Controls.Add(this.txtSmtpUser);
-            this.grpReport.Controls.Add(this.lblSmtpPassword);
-            this.grpReport.Controls.Add(this.txtSmtpPassword);
             this.grpReport.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.grpReport.Location = new System.Drawing.Point(0, 242);
+            this.grpReport.Location = new System.Drawing.Point(0, 494);
             this.grpReport.Margin = new System.Windows.Forms.Padding(0, 0, 6, 12);
             this.grpReport.Name = "grpReport";
-            this.grpReport.Size = new System.Drawing.Size(375, 210);
+            this.grpReport.Size = new System.Drawing.Size(375, 234);
             this.grpReport.TabIndex = 2;
             this.grpReport.Title = "Report";
             //
@@ -426,39 +457,339 @@ namespace DataClean {
             // lblSmtpUser
             //
             this.lblSmtpUser.AutoSize = true;
-            this.lblSmtpUser.Location = new System.Drawing.Point(17, 145);
+            this.lblSmtpUser.Location = new System.Drawing.Point(17, 140);
             this.lblSmtpUser.Name = "lblSmtpUser";
-            this.lblSmtpUser.Size = new System.Drawing.Size(92, 15);
-            this.lblSmtpUser.TabIndex = 7;
-            this.lblSmtpUser.Text = "SMTP-Benutzer:";
+            this.lblSmtpUser.Size = new System.Drawing.Size(56, 15);
+            this.lblSmtpUser.TabIndex = 8;
+            this.lblSmtpUser.Text = "Benutzer:";
             //
             // txtSmtpUser
             //
             this.txtSmtpUser.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtSmtpUser.Location = new System.Drawing.Point(124, 141);
+            this.txtSmtpUser.Location = new System.Drawing.Point(104, 136);
             this.txtSmtpUser.Name = "txtSmtpUser";
-            this.txtSmtpUser.Size = new System.Drawing.Size(231, 23);
-            this.txtSmtpUser.TabIndex = 8;
+            this.txtSmtpUser.Size = new System.Drawing.Size(252, 23);
+            this.txtSmtpUser.TabIndex = 9;
             //
             // lblSmtpPassword
             //
             this.lblSmtpPassword.AutoSize = true;
-            this.lblSmtpPassword.Location = new System.Drawing.Point(17, 178);
+            this.lblSmtpPassword.Location = new System.Drawing.Point(17, 170);
             this.lblSmtpPassword.Name = "lblSmtpPassword";
-            this.lblSmtpPassword.Size = new System.Drawing.Size(93, 15);
-            this.lblSmtpPassword.TabIndex = 9;
-            this.lblSmtpPassword.Text = "SMTP-Passwort:";
+            this.lblSmtpPassword.Size = new System.Drawing.Size(57, 15);
+            this.lblSmtpPassword.TabIndex = 10;
+            this.lblSmtpPassword.Text = "Passwort:";
             //
             // txtSmtpPassword
             //
             this.txtSmtpPassword.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.txtSmtpPassword.Location = new System.Drawing.Point(124, 174);
+            this.txtSmtpPassword.Location = new System.Drawing.Point(104, 166);
             this.txtSmtpPassword.Name = "txtSmtpPassword";
-            this.txtSmtpPassword.Size = new System.Drawing.Size(231, 23);
-            this.txtSmtpPassword.TabIndex = 10;
+            this.txtSmtpPassword.Size = new System.Drawing.Size(252, 23);
+            this.txtSmtpPassword.TabIndex = 11;
             this.txtSmtpPassword.UseSystemPasswordChar = true;
+            //
+            // grpFolders
+            //
+            this.grpFolders.Controls.Add(this.txtCleanDirectories);
+            this.grpFolders.Controls.Add(this.lblFoldersHint);
+            this.grpFolders.Controls.Add(this.btnAddFolder);
+            this.grpFolders.Controls.Add(this.btnDefaultFolders);
+            this.grpFolders.Controls.Add(this.lblMinFileAge);
+            this.grpFolders.Controls.Add(this.numMinFileAgeDays);
+            this.grpFolders.Controls.Add(this.lblMinFileAgeUnit);
+            this.grpFolders.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.grpFolders.Location = new System.Drawing.Point(0, 242);
+            this.grpFolders.Margin = new System.Windows.Forms.Padding(0, 0, 6, 12);
+            this.grpFolders.Name = "grpFolders";
+            this.grpFolders.Size = new System.Drawing.Size(375, 240);
+            this.grpFolders.TabIndex = 6;
+            this.grpFolders.Title = "Ordner";
+            //
+            // txtCleanDirectories
+            //
+            this.txtCleanDirectories.AcceptsReturn = true;
+            this.txtCleanDirectories.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtCleanDirectories.Location = new System.Drawing.Point(20, 44);
+            this.txtCleanDirectories.Multiline = true;
+            this.txtCleanDirectories.Name = "txtCleanDirectories";
+            this.txtCleanDirectories.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.txtCleanDirectories.Size = new System.Drawing.Size(336, 96);
+            this.txtCleanDirectories.TabIndex = 0;
+            this.txtCleanDirectories.WordWrap = false;
+            //
+            // lblFoldersHint
+            //
+            this.lblFoldersHint.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblFoldersHint.AutoEllipsis = true;
+            this.lblFoldersHint.Location = new System.Drawing.Point(17, 144);
+            this.lblFoldersHint.Name = "lblFoldersHint";
+            this.lblFoldersHint.Size = new System.Drawing.Size(336, 18);
+            this.lblFoldersHint.TabIndex = 1;
+            this.lblFoldersHint.Tag = "subtle";
+            this.lblFoldersHint.Text = "Ein Ordner pro Zeile. Platzhalter wie %TEMP% sind erlaubt.";
+            this.lblFoldersHint.UseMnemonic = false;
+            //
+            // btnAddFolder
+            //
+            this.btnAddFolder.Icon = DataClean.UI.IconKind.Folder;
+            this.btnAddFolder.Location = new System.Drawing.Point(20, 168);
+            this.btnAddFolder.Name = "btnAddFolder";
+            this.btnAddFolder.Size = new System.Drawing.Size(160, 28);
+            this.btnAddFolder.TabIndex = 2;
+            this.btnAddFolder.Text = "Ordner hinzufügen";
+            this.btnAddFolder.Click += new System.EventHandler(this.btnAddFolder_Click);
+            //
+            // btnDefaultFolders
+            //
+            this.btnDefaultFolders.Location = new System.Drawing.Point(188, 168);
+            this.btnDefaultFolders.Name = "btnDefaultFolders";
+            this.btnDefaultFolders.Size = new System.Drawing.Size(110, 28);
+            this.btnDefaultFolders.TabIndex = 3;
+            this.btnDefaultFolders.Text = "Standard";
+            this.btnDefaultFolders.Click += new System.EventHandler(this.btnDefaultFolders_Click);
+            //
+            // lblMinFileAge
+            //
+            this.lblMinFileAge.AutoSize = true;
+            this.lblMinFileAge.Location = new System.Drawing.Point(17, 210);
+            this.lblMinFileAge.Name = "lblMinFileAge";
+            this.lblMinFileAge.Size = new System.Drawing.Size(140, 15);
+            this.lblMinFileAge.TabIndex = 4;
+            this.lblMinFileAge.Text = "Mindestalter der Dateien:";
+            //
+            // numMinFileAgeDays
+            //
+            this.numMinFileAgeDays.Location = new System.Drawing.Point(170, 206);
+            this.numMinFileAgeDays.Maximum = new decimal(new int[] {
+            3650,
+            0,
+            0,
+            0});
+            this.numMinFileAgeDays.Name = "numMinFileAgeDays";
+            this.numMinFileAgeDays.Size = new System.Drawing.Size(64, 23);
+            this.numMinFileAgeDays.TabIndex = 5;
+            //
+            // lblMinFileAgeUnit
+            //
+            this.lblMinFileAgeUnit.AutoSize = true;
+            this.lblMinFileAgeUnit.Location = new System.Drawing.Point(240, 210);
+            this.lblMinFileAgeUnit.Name = "lblMinFileAgeUnit";
+            this.lblMinFileAgeUnit.Size = new System.Drawing.Size(32, 15);
+            this.lblMinFileAgeUnit.TabIndex = 6;
+            this.lblMinFileAgeUnit.Text = "Tage";
+            //
+            // grpMail
+            //
+            this.grpMail.Controls.Add(this.lblSmtpHost);
+            this.grpMail.Controls.Add(this.txtSmtpHost);
+            this.grpMail.Controls.Add(this.lblSmtpPort);
+            this.grpMail.Controls.Add(this.numSmtpPort);
+            this.grpMail.Controls.Add(this.lblMailFrom);
+            this.grpMail.Controls.Add(this.txtMailFrom);
+            this.grpMail.Controls.Add(this.lblMailTo);
+            this.grpMail.Controls.Add(this.txtMailTo);
+            this.grpMail.Controls.Add(this.lblSmtpUser);
+            this.grpMail.Controls.Add(this.txtSmtpUser);
+            this.grpMail.Controls.Add(this.lblSmtpPassword);
+            this.grpMail.Controls.Add(this.txtSmtpPassword);
+            this.grpMail.Controls.Add(this.chkSmtpSsl);
+            this.grpMail.Controls.Add(this.btnTestMail);
+            this.grpMail.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.grpMail.Location = new System.Drawing.Point(387, 494);
+            this.grpMail.Margin = new System.Windows.Forms.Padding(6, 0, 0, 12);
+            this.grpMail.Name = "grpMail";
+            this.grpMail.Size = new System.Drawing.Size(376, 234);
+            this.grpMail.TabIndex = 7;
+            this.grpMail.Title = "E-Mail";
+            //
+            // lblSmtpHost
+            //
+            this.lblSmtpHost.AutoSize = true;
+            this.lblSmtpHost.Location = new System.Drawing.Point(17, 50);
+            this.lblSmtpHost.Name = "lblSmtpHost";
+            this.lblSmtpHost.Size = new System.Drawing.Size(42, 15);
+            this.lblSmtpHost.TabIndex = 0;
+            this.lblSmtpHost.Text = "Server:";
+            //
+            // txtSmtpHost
+            //
+            this.txtSmtpHost.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtSmtpHost.Location = new System.Drawing.Point(104, 46);
+            this.txtSmtpHost.Name = "txtSmtpHost";
+            this.txtSmtpHost.Size = new System.Drawing.Size(142, 23);
+            this.txtSmtpHost.TabIndex = 1;
+            //
+            // lblSmtpPort
+            //
+            this.lblSmtpPort.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblSmtpPort.AutoSize = true;
+            this.lblSmtpPort.Location = new System.Drawing.Point(254, 50);
+            this.lblSmtpPort.Name = "lblSmtpPort";
+            this.lblSmtpPort.Size = new System.Drawing.Size(32, 15);
+            this.lblSmtpPort.TabIndex = 2;
+            this.lblSmtpPort.Text = "Port:";
+            //
+            // numSmtpPort
+            //
+            this.numSmtpPort.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.numSmtpPort.Location = new System.Drawing.Point(290, 46);
+            this.numSmtpPort.Maximum = new decimal(new int[] {
+            65535,
+            0,
+            0,
+            0});
+            this.numSmtpPort.Minimum = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
+            this.numSmtpPort.Name = "numSmtpPort";
+            this.numSmtpPort.Size = new System.Drawing.Size(66, 23);
+            this.numSmtpPort.TabIndex = 3;
+            this.numSmtpPort.Value = new decimal(new int[] {
+            25,
+            0,
+            0,
+            0});
+            //
+            // lblMailFrom
+            //
+            this.lblMailFrom.AutoSize = true;
+            this.lblMailFrom.Location = new System.Drawing.Point(17, 80);
+            this.lblMailFrom.Name = "lblMailFrom";
+            this.lblMailFrom.Size = new System.Drawing.Size(58, 15);
+            this.lblMailFrom.TabIndex = 4;
+            this.lblMailFrom.Text = "Absender:";
+            //
+            // txtMailFrom
+            //
+            this.txtMailFrom.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtMailFrom.Location = new System.Drawing.Point(104, 76);
+            this.txtMailFrom.Name = "txtMailFrom";
+            this.txtMailFrom.Size = new System.Drawing.Size(252, 23);
+            this.txtMailFrom.TabIndex = 5;
+            //
+            // lblMailTo
+            //
+            this.lblMailTo.AutoSize = true;
+            this.lblMailTo.Location = new System.Drawing.Point(17, 110);
+            this.lblMailTo.Name = "lblMailTo";
+            this.lblMailTo.Size = new System.Drawing.Size(66, 15);
+            this.lblMailTo.TabIndex = 6;
+            this.lblMailTo.Text = "Empfänger:";
+            //
+            // txtMailTo
+            //
+            this.txtMailTo.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtMailTo.Location = new System.Drawing.Point(104, 106);
+            this.txtMailTo.Name = "txtMailTo";
+            this.txtMailTo.Size = new System.Drawing.Size(252, 23);
+            this.txtMailTo.TabIndex = 7;
+            //
+            // chkSmtpSsl
+            //
+            this.chkSmtpSsl.AutoSize = true;
+            this.chkSmtpSsl.Location = new System.Drawing.Point(20, 198);
+            this.chkSmtpSsl.Name = "chkSmtpSsl";
+            this.chkSmtpSsl.Size = new System.Drawing.Size(160, 22);
+            this.chkSmtpSsl.TabIndex = 12;
+            this.chkSmtpSsl.Text = "Verschlüsselt (SSL/TLS)";
+            //
+            // btnTestMail
+            //
+            this.btnTestMail.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnTestMail.Location = new System.Drawing.Point(226, 195);
+            this.btnTestMail.Name = "btnTestMail";
+            this.btnTestMail.Size = new System.Drawing.Size(130, 28);
+            this.btnTestMail.TabIndex = 13;
+            this.btnTestMail.Text = "Testmail senden";
+            this.btnTestMail.Click += new System.EventHandler(this.btnTestMail_Click);
+            //
+            // grpHealth
+            //
+            this.grpHealth.Controls.Add(this.chkHealthCheck);
+            this.grpHealth.Controls.Add(this.lblMinFreeDisk);
+            this.grpHealth.Controls.Add(this.numMinFreeDiskPercent);
+            this.grpHealth.Controls.Add(this.lblMinFreeDiskUnit);
+            this.grpHealth.Controls.Add(this.chkNotifyTray);
+            this.grpHealth.Controls.Add(this.chkNotifyEmail);
+            this.grpHealth.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.grpHealth.Location = new System.Drawing.Point(387, 740);
+            this.grpHealth.Margin = new System.Windows.Forms.Padding(6, 0, 0, 12);
+            this.grpHealth.Name = "grpHealth";
+            this.grpHealth.Size = new System.Drawing.Size(376, 140);
+            this.grpHealth.TabIndex = 8;
+            this.grpHealth.Title = "Systemprüfung";
+            //
+            // chkHealthCheck
+            //
+            this.chkHealthCheck.AutoSize = true;
+            this.chkHealthCheck.Location = new System.Drawing.Point(20, 46);
+            this.chkHealthCheck.Name = "chkHealthCheck";
+            this.chkHealthCheck.Size = new System.Drawing.Size(220, 22);
+            this.chkHealthCheck.TabIndex = 0;
+            this.chkHealthCheck.Text = "Bei jedem Lauf Datenträger und Speicher prüfen";
+            //
+            // lblMinFreeDisk
+            //
+            this.lblMinFreeDisk.AutoSize = true;
+            this.lblMinFreeDisk.Location = new System.Drawing.Point(44, 79);
+            this.lblMinFreeDisk.Name = "lblMinFreeDisk";
+            this.lblMinFreeDisk.Size = new System.Drawing.Size(78, 15);
+            this.lblMinFreeDisk.TabIndex = 1;
+            this.lblMinFreeDisk.Text = "Warnen unter";
+            //
+            // numMinFreeDiskPercent
+            //
+            this.numMinFreeDiskPercent.Location = new System.Drawing.Point(132, 75);
+            this.numMinFreeDiskPercent.Maximum = new decimal(new int[] {
+            90,
+            0,
+            0,
+            0});
+            this.numMinFreeDiskPercent.Name = "numMinFreeDiskPercent";
+            this.numMinFreeDiskPercent.Size = new System.Drawing.Size(56, 23);
+            this.numMinFreeDiskPercent.TabIndex = 2;
+            this.numMinFreeDiskPercent.Value = new decimal(new int[] {
+            5,
+            0,
+            0,
+            0});
+            //
+            // lblMinFreeDiskUnit
+            //
+            this.lblMinFreeDiskUnit.AutoSize = true;
+            this.lblMinFreeDiskUnit.Location = new System.Drawing.Point(194, 79);
+            this.lblMinFreeDiskUnit.Name = "lblMinFreeDiskUnit";
+            this.lblMinFreeDiskUnit.Size = new System.Drawing.Size(105, 15);
+            this.lblMinFreeDiskUnit.TabIndex = 3;
+            this.lblMinFreeDiskUnit.Text = "% freiem Speicher";
+            //
+            // chkNotifyTray
+            //
+            this.chkNotifyTray.AutoSize = true;
+            this.chkNotifyTray.Location = new System.Drawing.Point(20, 106);
+            this.chkNotifyTray.Name = "chkNotifyTray";
+            this.chkNotifyTray.Size = new System.Drawing.Size(150, 22);
+            this.chkNotifyTray.TabIndex = 4;
+            this.chkNotifyTray.Text = "Im Infobereich melden";
+            //
+            // chkNotifyEmail
+            //
+            this.chkNotifyEmail.AutoSize = true;
+            this.chkNotifyEmail.Location = new System.Drawing.Point(196, 106);
+            this.chkNotifyEmail.Name = "chkNotifyEmail";
+            this.chkNotifyEmail.Size = new System.Drawing.Size(130, 22);
+            this.chkNotifyEmail.TabIndex = 5;
+            this.chkNotifyEmail.Text = "Per E-Mail melden";
             //
             // grpExclude
             //
@@ -506,8 +837,8 @@ namespace DataClean {
             this.grpSchedule.Controls.Add(this.dtpScheduleTime);
             this.grpSchedule.Controls.Add(this.chkSkipIfEnoughFreeSpace);
             this.grpSchedule.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.grpSchedule.Location = new System.Drawing.Point(0, 464);
-            this.grpSchedule.Margin = new System.Windows.Forms.Padding(0, 0, 6, 0);
+            this.grpSchedule.Location = new System.Drawing.Point(0, 740);
+            this.grpSchedule.Margin = new System.Windows.Forms.Padding(0, 0, 6, 12);
             this.grpSchedule.Name = "grpSchedule";
             this.grpSchedule.Size = new System.Drawing.Size(375, 140);
             this.grpSchedule.TabIndex = 4;
@@ -556,11 +887,12 @@ namespace DataClean {
             this.grpGeneral.Controls.Add(this.cmbTheme);
             this.grpGeneral.Controls.Add(this.lblLanguage);
             this.grpGeneral.Controls.Add(this.cmbLanguage);
+            this.grpGeneral.Controls.Add(this.chkCheckForUpdates);
             this.grpGeneral.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.grpGeneral.Location = new System.Drawing.Point(387, 464);
-            this.grpGeneral.Margin = new System.Windows.Forms.Padding(6, 0, 0, 0);
+            this.grpGeneral.Location = new System.Drawing.Point(0, 892);
+            this.grpGeneral.Margin = new System.Windows.Forms.Padding(0, 0, 6, 0);
             this.grpGeneral.Name = "grpGeneral";
-            this.grpGeneral.Size = new System.Drawing.Size(376, 140);
+            this.grpGeneral.Size = new System.Drawing.Size(375, 164);
             this.grpGeneral.TabIndex = 5;
             this.grpGeneral.Title = "Allgemein";
             //
@@ -626,6 +958,15 @@ namespace DataClean {
             this.cmbLanguage.Size = new System.Drawing.Size(92, 26);
             this.cmbLanguage.TabIndex = 5;
             //
+            // chkCheckForUpdates
+            //
+            this.chkCheckForUpdates.AutoSize = true;
+            this.chkCheckForUpdates.Location = new System.Drawing.Point(20, 134);
+            this.chkCheckForUpdates.Name = "chkCheckForUpdates";
+            this.chkCheckForUpdates.Size = new System.Drawing.Size(280, 22);
+            this.chkCheckForUpdates.TabIndex = 6;
+            this.chkCheckForUpdates.Text = "Beim Start nach einer neuen Version suchen";
+            //
             // saveStatus
             //
             this.saveStatus.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)
@@ -689,6 +1030,12 @@ namespace DataClean {
             this.grpSchedule.PerformLayout();
             this.grpGeneral.ResumeLayout(false);
             this.grpGeneral.PerformLayout();
+            this.grpFolders.ResumeLayout(false);
+            this.grpFolders.PerformLayout();
+            this.grpMail.ResumeLayout(false);
+            this.grpMail.PerformLayout();
+            this.grpHealth.ResumeLayout(false);
+            this.grpHealth.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -745,6 +1092,33 @@ namespace DataClean {
         private DataClean.UI.ThemedComboBox cmbTheme;
         private System.Windows.Forms.Label lblLanguage;
         private DataClean.UI.ThemedComboBox cmbLanguage;
+        private DataClean.UI.ThemedCheckBox chkCheckForUpdates;
+        private DataClean.UI.CardPanel grpFolders;
+        private DataClean.UI.ThemedTextBox txtCleanDirectories;
+        private System.Windows.Forms.Label lblFoldersHint;
+        private DataClean.UI.ThemedButton btnAddFolder;
+        private DataClean.UI.ThemedButton btnDefaultFolders;
+        private System.Windows.Forms.Label lblMinFileAge;
+        private DataClean.UI.ThemedNumericUpDown numMinFileAgeDays;
+        private System.Windows.Forms.Label lblMinFileAgeUnit;
+        private DataClean.UI.CardPanel grpMail;
+        private System.Windows.Forms.Label lblSmtpHost;
+        private DataClean.UI.ThemedTextBox txtSmtpHost;
+        private System.Windows.Forms.Label lblSmtpPort;
+        private DataClean.UI.ThemedNumericUpDown numSmtpPort;
+        private System.Windows.Forms.Label lblMailFrom;
+        private DataClean.UI.ThemedTextBox txtMailFrom;
+        private System.Windows.Forms.Label lblMailTo;
+        private DataClean.UI.ThemedTextBox txtMailTo;
+        private DataClean.UI.ThemedCheckBox chkSmtpSsl;
+        private DataClean.UI.ThemedButton btnTestMail;
+        private DataClean.UI.CardPanel grpHealth;
+        private DataClean.UI.ThemedCheckBox chkHealthCheck;
+        private System.Windows.Forms.Label lblMinFreeDisk;
+        private DataClean.UI.ThemedNumericUpDown numMinFreeDiskPercent;
+        private System.Windows.Forms.Label lblMinFreeDiskUnit;
+        private DataClean.UI.ThemedCheckBox chkNotifyTray;
+        private DataClean.UI.ThemedCheckBox chkNotifyEmail;
         private DataClean.UI.IconLabel saveStatus;
         private DataClean.UI.ThemedButton btnSave;
         private DataClean.UI.ThemedButton btnRevert;

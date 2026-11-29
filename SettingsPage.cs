@@ -136,6 +136,42 @@ namespace DataClean {
                 case "en": cmbLanguage.SelectedItem = "English"; break;
                 default: cmbLanguage.SelectedItem = "System"; break;
             }
+            chkCheckForUpdates.Checked = s.checkForUpdates;
+
+            Services.LocalSettings local = Services.EffectiveSettings.Load();
+            txtCleanDirectories.Text = Services.LocalSettings.DirectoriesToLines(local.CleanDirectories);
+            numMinFileAgeDays.Value = Clamp(numMinFileAgeDays, local.MinFileAgeDays);
+            chkHealthCheck.Checked = local.HealthCheckEnabled;
+            numMinFreeDiskPercent.Value = Clamp(numMinFreeDiskPercent, local.MinFreeDiskPercent);
+            chkNotifyTray.Checked = local.NotifyByTray;
+            chkNotifyEmail.Checked = local.NotifyByEmail;
+            txtSmtpHost.Text = local.SmtpHost ?? string.Empty;
+            numSmtpPort.Value = Clamp(numSmtpPort, local.SmtpPort);
+            chkSmtpSsl.Checked = local.SmtpEnableSsl;
+            txtMailFrom.Text = local.NotifyFromAddress ?? string.Empty;
+            txtMailTo.Text = local.NotifyToAddress ?? string.Empty;
+        }
+
+        private static decimal Clamp(NumericUpDown input, int value) {
+            return Math.Max(input.Minimum, Math.Min(input.Maximum, value));
+        }
+
+        // Ordnerliste, Mindestalter, Systemprüfung und Mailserver: Werte aus der Konfigurationsdatei,
+        // die hier nur überlagert werden. Eine leere Ordnerliste gilt als "wie in der Konfigurationsdatei".
+        private Services.LocalSettings CollectLocalSettings() {
+            return new Services.LocalSettings {
+                CleanDirectories = Services.LocalSettings.LinesToDirectories(txtCleanDirectories.Text),
+                MinFileAgeDays = (int)numMinFileAgeDays.Value,
+                HealthCheckEnabled = chkHealthCheck.Checked,
+                MinFreeDiskPercent = (int)numMinFreeDiskPercent.Value,
+                NotifyByTray = chkNotifyTray.Checked,
+                NotifyByEmail = chkNotifyEmail.Checked,
+                SmtpHost = txtSmtpHost.Text.Trim(),
+                SmtpPort = (int)numSmtpPort.Value,
+                SmtpEnableSsl = chkSmtpSsl.Checked,
+                NotifyFromAddress = txtMailFrom.Text.Trim(),
+                NotifyToAddress = txtMailTo.Text.Trim()
+            };
         }
 
         private void SaveToOptions() {
@@ -158,7 +194,17 @@ namespace DataClean {
                 case "English": s.language = "en"; break;
                 default: s.language = "System"; break;
             }
+            s.checkForUpdates = chkCheckForUpdates.Checked;
+            Services.EffectiveSettings.Store(CollectLocalSettings());
             s.Save();
+
+            // Zeigt, was jetzt gilt: Eine geleerte Ordnerliste fällt auf die Konfigurationsdatei zurück.
+            loading = true;
+            try {
+                txtCleanDirectories.Text = Services.LocalSettings.DirectoriesToLines(Services.EffectiveSettings.Load().CleanDirectories);
+            } finally {
+                loading = false;
+            }
 
             Services.Logger.MinimumLevel = chkVerboseLogging.Checked
                 ? Services.LogLevel.Info
@@ -285,6 +331,63 @@ namespace DataClean {
             using (var dlg = new UI.FolderPickerDialog("Zielordner für Reports auswählen", txtReportPath.Text)) {
                 if (dlg.ShowDialog(FindForm()) == DialogResult.OK) {
                     txtReportPath.Text = dlg.SelectedPath;
+                }
+            }
+        }
+
+        private void btnAddFolder_Click(object sender, EventArgs e) {
+            using (var dlg = new UI.FolderPickerDialog("Ordner zum Bereinigen auswählen", string.Empty)) {
+                if (dlg.ShowDialog(FindForm()) != DialogResult.OK) {
+                    return;
+                }
+                string current = txtCleanDirectories.Text.TrimEnd();
+                txtCleanDirectories.Text = Services.LocalSettings.DirectoriesToLines(
+                    Services.LocalSettings.LinesToDirectories(current + Environment.NewLine + dlg.SelectedPath));
+            }
+        }
+
+        private void btnDefaultFolders_Click(object sender, EventArgs e) {
+            txtCleanDirectories.Text = Services.LocalSettings.DirectoriesToLines(Services.EffectiveSettings.FromConfig().CleanDirectories);
+        }
+
+        // Sendet mit dem, was gerade in den Feldern steht – auch ungespeichert, damit sich der
+        // Zugang prüfen lässt, bevor er übernommen wird.
+        private async void btnTestMail_Click(object sender, EventArgs e) {
+            var mail = new Services.MailSettings {
+                Host = txtSmtpHost.Text,
+                Port = (int)numSmtpPort.Value,
+                EnableSsl = chkSmtpSsl.Checked,
+                From = txtMailFrom.Text,
+                To = txtMailTo.Text,
+                User = txtSmtpUser.Text,
+                Password = txtSmtpPassword.Text
+            };
+            if (!mail.IsComplete) {
+                UI.AppDialog.Show(FindForm(), "Bitte Server, Absender und Empfänger angeben.",
+                    "Testmail", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            string subject = Services.L.T($"DataClean: Testmail von {Environment.MachineName}");
+            string body = Services.L.T("Diese Nachricht bestätigt, dass DataClean über diesen Server E-Mails senden kann.");
+            btnTestMail.Enabled = false;
+            try {
+                await System.Threading.Tasks.Task.Run(() => Services.MailNotifier.Send(mail, subject, body));
+                if (!IsDisposed) {
+                    UI.AppDialog.Show(FindForm(), $"Die Testmail wurde an {mail.To.Trim()} gesendet.",
+                        "Testmail", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            } catch (Exception ex) {
+                // Der Mailserver nennt den eigentlichen Grund oft erst in der inneren Ausnahme.
+                string reason = ex.InnerException == null ? ex.Message : ex.Message + Environment.NewLine + ex.InnerException.Message;
+                Services.Logger.Warn($"Testmail fehlgeschlagen: {reason}", "SettingsPage");
+                if (!IsDisposed) {
+                    UI.AppDialog.Show(FindForm(), $"Die Testmail konnte nicht gesendet werden:{Environment.NewLine}{reason}",
+                        "Testmail", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            } finally {
+                if (!IsDisposed) {
+                    btnTestMail.Enabled = true;
                 }
             }
         }

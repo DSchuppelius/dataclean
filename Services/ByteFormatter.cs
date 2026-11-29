@@ -12,7 +12,8 @@ namespace DataClean.Services {
                 size /= 1024;
                 unit++;
             }
-            return $"{size:0.##} {Units[unit]}";
+            // Dezimaltrenner wie bei den übrigen Zahlen der Oberfläche: nach ihrer Sprache, nicht nach der von Windows.
+            return size.ToString("0.##", L.Culture) + " " + Units[unit];
         }
     }
 }

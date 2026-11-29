@@ -22,7 +22,7 @@ namespace DataClean {
                 var item = new ListViewItem(entry.StartTime.ToString("yyyy-MM-dd HH:mm"));
                 TimeSpan duration = entry.EndTime - entry.StartTime;
                 item.SubItems.Add(duration.ToString(@"hh\:mm\:ss"));
-                item.SubItems.Add(FormatBytes(entry.FreedBytes));
+                item.SubItems.Add(Services.ByteFormatter.Format(entry.FreedBytes));
                 item.SubItems.Add(entry.DeletedItems.ToString());
                 item.SubItems.Add(entry.SkippedItems.ToString());
                 item.SubItems.Add(entry.FailedItems.ToString());
@@ -54,17 +54,6 @@ namespace DataClean {
             }
             status = UI.StatusKind.Success;
             return entry.Unattended ? "Automatisch" : "Erfolgreich";
-        }
-
-        private static string FormatBytes(long bytes) {
-            string[] units = { "B", "KB", "MB", "GB", "TB" };
-            double size = bytes;
-            int unit = 0;
-            while (size >= 1024 && unit < units.Length - 1) {
-                size /= 1024;
-                unit++;
-            }
-            return $"{size:0.##} {units[unit]}";
         }
 
         private void btnClear_Click(object sender, EventArgs e) {
