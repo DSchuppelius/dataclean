@@ -130,6 +130,12 @@ namespace DataClean {
                 case "dark": cmbTheme.SelectedItem = "Dunkel"; break;
                 default: cmbTheme.SelectedItem = "System"; break;
             }
+
+            switch ((s.language ?? "System").ToLowerInvariant()) {
+                case "de": cmbLanguage.SelectedItem = "Deutsch"; break;
+                case "en": cmbLanguage.SelectedItem = "English"; break;
+                default: cmbLanguage.SelectedItem = "System"; break;
+            }
         }
 
         private void SaveToOptions() {
@@ -146,6 +152,11 @@ namespace DataClean {
                 case "Hell": s.themeOverride = "Light"; break;
                 case "Dunkel": s.themeOverride = "Dark"; break;
                 default: s.themeOverride = "System"; break;
+            }
+            switch (cmbLanguage.SelectedItem as string) {
+                case "Deutsch": s.language = "de"; break;
+                case "English": s.language = "en"; break;
+                default: s.language = "System"; break;
             }
             s.Save();
 
@@ -294,7 +305,11 @@ namespace DataClean {
             }
 
             SetDirty(false);
-            saveStatus.Text = "Gespeichert. Änderungen gelten ab dem nächsten Lauf.";
+            // Die Beschriftungen stehen schon in der bisherigen Sprache im Fenster; die neue gilt ab dem nächsten Start.
+            bool languageChanged = Services.L.ResolveEnglish(Properties.Settings.Default.language, System.Globalization.CultureInfo.CurrentUICulture) != Services.L.English;
+            saveStatus.Text = languageChanged
+                ? "Gespeichert. Die Sprache wechselt beim nächsten Start."
+                : "Gespeichert. Änderungen gelten ab dem nächsten Lauf.";
             saveStatus.Visible = true;
             Saved?.Invoke(this, EventArgs.Empty);
             return true;

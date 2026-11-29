@@ -28,33 +28,33 @@ namespace DataClean.Services {
         }
 
         public static string BuildHtml(ReportData data) {
-            return "<!DOCTYPE html><html lang=\"de\"><head><meta charset=\"utf-8\"><title>DataClean Report</title>" +
+            return $"<!DOCTYPE html><html lang=\"{(L.English ? "en" : "de")}\"><head><meta charset=\"utf-8\"><title>DataClean Report</title>" +
                 "<style>body{font-family:Segoe UI,Arial,sans-serif;margin:2rem;}table{border-collapse:collapse;}td,th{border:1px solid #ccc;padding:6px 12px;text-align:left;}th{background:#f0f0f0;}</style>" +
                 "</head><body><h1>DataClean Report</h1><table>" +
-                $"<tr><th>Zeitpunkt</th><td>{data.RunStartTime:yyyy-MM-dd HH:mm:ss}</td></tr>" +
-                $"<tr><th>Computer</th><td>{System.Net.WebUtility.HtmlEncode(data.MachineName)}</td></tr>" +
-                $"<tr><th>Modus</th><td>{(data.DryRun ? "Vorschau (Dry-Run)" : "Löschen")}</td></tr>" +
-                $"<tr><th>Gelöschte Elemente</th><td>{data.DeletedItemCount}</td></tr>" +
-                $"<tr><th>Freigegebener Speicher</th><td>{ByteFormatter.Format(data.FreedBytes)}</td></tr>" +
-                $"<tr><th>Übersprungen</th><td>{data.SkippedItemCount}</td></tr>" +
-                $"<tr><th>Fehler</th><td>{data.FailedItemCount}</td></tr>" +
-                $"<tr><th>Dauer</th><td>{data.Duration:hh\\:mm\\:ss}</td></tr>" +
-                $"<tr><th>Zusatzaufgaben</th><td>{System.Net.WebUtility.HtmlEncode(data.Tasks)}</td></tr>" +
+                $"<tr><th>{L.T("Zeitpunkt")}</th><td>{data.RunStartTime:yyyy-MM-dd HH:mm:ss}</td></tr>" +
+                $"<tr><th>{L.T("Computer")}</th><td>{System.Net.WebUtility.HtmlEncode(data.MachineName)}</td></tr>" +
+                $"<tr><th>{L.T("Modus")}</th><td>{L.T(data.DryRun ? "Vorschau (Dry-Run)" : "Löschen")}</td></tr>" +
+                $"<tr><th>{L.T("Gelöschte Elemente")}</th><td>{data.DeletedItemCount}</td></tr>" +
+                $"<tr><th>{L.T("Freigegebener Speicher")}</th><td>{ByteFormatter.Format(data.FreedBytes)}</td></tr>" +
+                $"<tr><th>{L.T("Übersprungen")}</th><td>{data.SkippedItemCount}</td></tr>" +
+                $"<tr><th>{L.T("Fehler")}</th><td>{data.FailedItemCount}</td></tr>" +
+                $"<tr><th>{L.T("Dauer")}</th><td>{data.Duration:hh\\:mm\\:ss}</td></tr>" +
+                $"<tr><th>{L.T("Zusatzaufgaben")}</th><td>{System.Net.WebUtility.HtmlEncode(L.List(data.Tasks))}</td></tr>" +
                 "</table></body></html>";
         }
 
         public static string BuildCsv(ReportData data) {
             var sb = new StringBuilder();
-            sb.AppendLine("Feld;Wert");
-            sb.AppendLine($"Zeitpunkt;{data.RunStartTime:yyyy-MM-dd HH:mm:ss}");
-            sb.AppendLine($"Computer;{data.MachineName}");
-            sb.AppendLine($"Modus;{(data.DryRun ? "Vorschau (Dry-Run)" : "Löschen")}");
-            sb.AppendLine($"Gelöschte Elemente;{data.DeletedItemCount}");
-            sb.AppendLine($"Freigegebener Speicher;{ByteFormatter.Format(data.FreedBytes)}");
-            sb.AppendLine($"Übersprungen;{data.SkippedItemCount}");
-            sb.AppendLine($"Fehler;{data.FailedItemCount}");
-            sb.AppendLine($"Dauer;{data.Duration:hh\\:mm\\:ss}");
-            sb.AppendLine($"Zusatzaufgaben;{data.Tasks}");
+            sb.AppendLine(L.T("Feld") + ";" + L.T("Wert"));
+            sb.AppendLine($"{L.T("Zeitpunkt")};{data.RunStartTime:yyyy-MM-dd HH:mm:ss}");
+            sb.AppendLine($"{L.T("Computer")};{data.MachineName}");
+            sb.AppendLine($"{L.T("Modus")};{L.T(data.DryRun ? "Vorschau (Dry-Run)" : "Löschen")}");
+            sb.AppendLine($"{L.T("Gelöschte Elemente")};{data.DeletedItemCount}");
+            sb.AppendLine($"{L.T("Freigegebener Speicher")};{ByteFormatter.Format(data.FreedBytes)}");
+            sb.AppendLine($"{L.T("Übersprungen")};{data.SkippedItemCount}");
+            sb.AppendLine($"{L.T("Fehler")};{data.FailedItemCount}");
+            sb.AppendLine($"{L.T("Dauer")};{data.Duration:hh\\:mm\\:ss}");
+            sb.AppendLine($"{L.T("Zusatzaufgaben")};{L.List(data.Tasks)}");
             return sb.ToString();
         }
     }

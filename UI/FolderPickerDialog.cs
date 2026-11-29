@@ -131,7 +131,7 @@ namespace DataClean.UI {
             tree.Nodes.Clear();
 
             AddRoot("Desktop", Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory));
-            AddRoot("Dokumente", Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments));
+            AddRoot(Services.L.T("Dokumente"), Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments));
 
             foreach (DriveInfo drive in DriveInfo.GetDrives()) {
                 try {

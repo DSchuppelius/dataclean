@@ -28,7 +28,7 @@ namespace DataClean {
                 item.SubItems.Add(entry.FailedItems.ToString());
                 item.SubItems.Add(BuildStatus(entry, out UI.StatusKind status));
                 item.Tag = status;
-                item.ToolTipText = entry.Tasks;
+                item.ToolTipText = Services.L.List(entry.Tasks);
                 lstHistory.Items.Add(item);
             }
 

@@ -285,7 +285,7 @@ namespace DataClean {
         private void UpdateCategoryCounts() {
             foreach (KeyValuePair<RegistryCategory, UI.ThemedCheckBox> pair in categoryBoxes) {
                 int count = issues.Count(issue => issue.Category == pair.Key);
-                pair.Value.Text = RegistryCategories.Title(pair.Key) + (count > 0 ? " (" + count + ")" : string.Empty);
+                pair.Value.Text = L.T(RegistryCategories.Title(pair.Key)) + (count > 0 ? " (" + count + ")" : string.Empty);
             }
         }
 
@@ -299,8 +299,8 @@ namespace DataClean {
                         Tag = issue,
                         Checked = !unselected.Contains(issue),
                         ToolTipText = scope.FullName(issue.Hive, issue.KeyPath)
-                            + (issue.IsWholeKey ? string.Empty : Environment.NewLine + "Wert: " + issue.ValueName)
-                            + Environment.NewLine + "Fehlt: " + issue.MissingPath
+                            + (issue.IsWholeKey ? string.Empty : Environment.NewLine + L.T("Wert: ") + issue.ValueName)
+                            + Environment.NewLine + L.T("Fehlt: ") + issue.MissingPath
                     };
                     issuesList.Items.Add(row);
                 }

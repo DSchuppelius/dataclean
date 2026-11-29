@@ -60,6 +60,8 @@ namespace DataClean {
             this.chkSchedulePendingDeletes = new DataClean.UI.ThemedCheckBox();
             this.lblTheme = new System.Windows.Forms.Label();
             this.cmbTheme = new DataClean.UI.ThemedComboBox();
+            this.lblLanguage = new System.Windows.Forms.Label();
+            this.cmbLanguage = new DataClean.UI.ThemedComboBox();
             this.saveStatus = new DataClean.UI.IconLabel();
             this.btnSave = new DataClean.UI.ThemedButton();
             this.btnRevert = new DataClean.UI.ThemedButton();
@@ -552,6 +554,8 @@ namespace DataClean {
             this.grpGeneral.Controls.Add(this.chkSchedulePendingDeletes);
             this.grpGeneral.Controls.Add(this.lblTheme);
             this.grpGeneral.Controls.Add(this.cmbTheme);
+            this.grpGeneral.Controls.Add(this.lblLanguage);
+            this.grpGeneral.Controls.Add(this.cmbLanguage);
             this.grpGeneral.Dock = System.Windows.Forms.DockStyle.Fill;
             this.grpGeneral.Location = new System.Drawing.Point(387, 464);
             this.grpGeneral.Margin = new System.Windows.Forms.Padding(6, 0, 0, 0);
@@ -597,8 +601,30 @@ namespace DataClean {
             "Dunkel"});
             this.cmbTheme.Location = new System.Drawing.Point(74, 102);
             this.cmbTheme.Name = "cmbTheme";
-            this.cmbTheme.Size = new System.Drawing.Size(146, 26);
+            this.cmbTheme.Size = new System.Drawing.Size(112, 26);
             this.cmbTheme.TabIndex = 3;
+            //
+            // lblLanguage
+            //
+            this.lblLanguage.AutoSize = true;
+            this.lblLanguage.Location = new System.Drawing.Point(198, 107);
+            this.lblLanguage.Name = "lblLanguage";
+            this.lblLanguage.Size = new System.Drawing.Size(53, 15);
+            this.lblLanguage.TabIndex = 4;
+            this.lblLanguage.Text = "Sprache:";
+            //
+            // cmbLanguage
+            //
+            this.cmbLanguage.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbLanguage.FormattingEnabled = true;
+            this.cmbLanguage.Items.AddRange(new object[] {
+            "System",
+            "Deutsch",
+            "English"});
+            this.cmbLanguage.Location = new System.Drawing.Point(264, 102);
+            this.cmbLanguage.Name = "cmbLanguage";
+            this.cmbLanguage.Size = new System.Drawing.Size(92, 26);
+            this.cmbLanguage.TabIndex = 5;
             //
             // saveStatus
             //
@@ -717,6 +743,8 @@ namespace DataClean {
         private DataClean.UI.ThemedCheckBox chkSchedulePendingDeletes;
         private System.Windows.Forms.Label lblTheme;
         private DataClean.UI.ThemedComboBox cmbTheme;
+        private System.Windows.Forms.Label lblLanguage;
+        private DataClean.UI.ThemedComboBox cmbLanguage;
         private DataClean.UI.IconLabel saveStatus;
         private DataClean.UI.ThemedButton btnSave;
         private DataClean.UI.ThemedButton btnRevert;

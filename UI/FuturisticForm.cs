@@ -149,6 +149,11 @@ namespace DataClean.UI {
             // Chrome vor dem Basisaufruf aufbauen: base.OnLoad zentriert modale Fenster
             // und soll bereits die endgültige Fenstergröße verwenden.
             BuildChrome();
+            // Übersetzt die Beschriftungen (nur bei englischer Oberfläche) und hält sie übersetzt.
+            if (!DesignMode) {
+                Text = Services.L.T(Text);
+                Services.L.Bind(this);
+            }
             base.OnLoad(e);
             if (!DesignMode) {
                 ApplyThemeRecursive(this);
@@ -346,7 +351,7 @@ namespace DataClean.UI {
                 foreach (Control control in captionBar.Controls) {
                     buttonsWidth += control.Width;
                 }
-                TextRenderer.DrawText(g, captionSubtitle, AppTheme.CaptionFont,
+                TextRenderer.DrawText(g, Services.L.T(captionSubtitle), AppTheme.CaptionFont,
                     new Rectangle(x + 16, 0, Math.Max(0, captionBar.Width - x - 16 - buttonsWidth), barHeight),
                     AppTheme.SubtleText, flags | TextFormatFlags.EndEllipsis);
             }
@@ -668,7 +673,7 @@ namespace DataClean.UI {
 
             Color fore = selected || hovering ? AppTheme.Text : AppTheme.SubtleText;
             Icons.Draw(g, icon, new RectangleF(18f, (Height - 18) / 2f, 18f, 18f), fore, 1.5f);
-            TextRenderer.DrawText(g, Text, AppTheme.NavFont, new Rectangle(46, 0, Math.Max(0, Width - 48), Height), fore,
+            TextRenderer.DrawText(g, Services.L.T(Text), AppTheme.NavFont, new Rectangle(46, 0, Math.Max(0, Width - 48), Height), fore,
                 TextFormatFlags.NoPrefix | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.EndEllipsis);
         }
     }

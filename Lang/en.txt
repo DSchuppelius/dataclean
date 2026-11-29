@@ -1,0 +1,418 @@
+# English texts for the DataClean user interface.
+# One entry per line: German text ==> English text. <br> stands for a line break.
+# Placeholders like {0} match any text within one line; what they contain is translated in turn.
+# Lines starting with # are comments. Texts without an entry stay German.
+
+# --- Main window ---
+Temporäre Dateien bereinigen ==> Clean up temporary files
+Übersicht ==> Overview
+Bereinigung ==> Cleanup
+Registry ==> Registry
+Protokoll ==> Log
+Einstellungen ==> Settings
+Fenster anzeigen ==> Show window
+Einstellungen... ==> Settings...
+Beenden ==> Exit
+Fehler ==> Error
+Fehler: {0} ==> Error: {0}
+
+# --- Dialog buttons ---
+OK ==> OK
+Ja ==> Yes
+Nein ==> No
+Abbrechen ==> Cancel
+Wiederholen ==> Retry
+Ignorieren ==> Ignore
+Speichern ==> Save
+Schließen ==> Close
+
+# --- Overview ---
+Bereinigung läuft ==> Cleanup running
+Vorschau läuft ==> Preview running
+Bereinigung pausiert ==> Cleanup paused
+Vorschau pausiert ==> Preview paused
+Bereit ==> Ready
+Vorschau bereit ==> Preview ready
+Bereinigung abgeschlossen ==> Cleanup finished
+Vorschau abgeschlossen ==> Preview finished
+Mit Fehlern abgeschlossen ==> Finished with errors
+Bereinigung fehlgeschlagen ==> Cleanup failed
+Bereinigung übersprungen ==> Cleanup skipped
+Vorgang abgebrochen ==> Run cancelled
+In Arbeit … ==> Working …
+{0} freigegeben ==> {0} freed
+{0} freigebbar ==> {0} can be freed
+1 Verzeichnis ausgewählt ==> 1 folder selected
+{0} Verzeichnisse ausgewählt ==> {0} folders selected
+Vorschau-Modus – es wird nichts gelöscht. ==> Preview mode – nothing will be deleted.
+Noch wurde nichts gelöscht. Passen Sie bei Bedarf die Einstellungen an und starten Sie dann die Bereinigung. ==> Nothing has been deleted yet. Adjust the settings if needed, then start the cleanup.
+Laufzeit ==> Run time
+Elemente gelöscht ==> Items deleted
+Würden gelöscht ==> Would be deleted
+Übersprungen ==> Skipped
+Gesamtfortschritt ==> Overall progress
+Aktuelles Verzeichnis ==> Current folder
+Aktueller Schritt ==> Current step
+Geplante Schritte ==> Planned steps
+Aktivitätsprotokoll ==> Activity log
+Alle Einträge ==> All entries
+Gelöscht ==> Deleted
+Vorschau ==> Preview
+Status ==> Status
+Datei ==> File
+Größe ==> Size
+Details anzeigen ==> Show details
+Details verbergen ==> Hide details
+Bereinigung starten ==> Start cleanup
+Vorschau starten ==> Start preview
+Erneut starten ==> Start again
+Pausieren ==> Pause
+Fortsetzen ==> Resume
+Erweitertes Löschen ==> Extended cleanup
+Verzeichnis {0} von {1} ==> Folder {0} of {1}
+Phase {0}: {1} ==> Phase {0}: {1}
+1 Element übersprungen (in Verwendung, kein Zugriff oder Filter). ==> 1 item skipped (in use, no access or filtered).
+{0} Elemente übersprungen (in Verwendung, kein Zugriff oder Filter). ==> {0} items skipped (in use, no access or filtered).
+1 Element konnte nicht gelöscht werden. ==> 1 item could not be deleted.
+{0} Elemente konnten nicht gelöscht werden. ==> {0} items could not be deleted.
+(+1 weiterer Hinweis) ==> (+1 more notice)
+(+{0} weitere Hinweise) ==> (+{0} more notices)
+Es wurde nichts gelöscht. ==> Nothing was deleted.
+Einige Elemente konnten nicht gelöscht werden. ==> Some items could not be deleted.
+Alle Aufgaben wurden erledigt. ==> All tasks completed.
+Das Fenster schließt sich automatisch. ==> This window closes automatically.
+Schwerwiegender Systemfehler erkannt – Programm bleibt geöffnet. Siehe Details. ==> Severe system fault detected – the program stays open. See details.
+Nicht alle Bereiche wurden bereinigt. Freigegebener Speicher: {0} ==> Not all areas were cleaned. Space freed: {0}
+Genügend freier Speicher (> {0} %). ==> Enough free space (> {0} %).
+Berechne Größe der zu bereinigenden Daten... ==> Calculating the size of the data to clean...
+Abbruch angefordert – laufender Vorgang wird beendet... ==> Cancel requested – finishing the running operation...
+Abbruch angefordert – laufender Schritt wird noch abgeschlossen ==> Cancel requested – the running step will still be completed
+Es werden ca. {0} in {1} Verzeichnis(sen) bereinigt. ==> About {0} in {1} folder(s) will be cleaned.
+Möchten Sie fortfahren? ==> Do you want to continue?
+Bereinigung bestätigen ==> Confirm cleanup
+Keine Verzeichnisse in der Konfigurationsdatei gefunden. ==> No folders found in the configuration file.
+Fehler beim Neustarten mit Admin-Rechten: {0} ==> Failed to restart with administrator rights: {0}
+Fehler beim Öffnen des Mailprogramms: {0} ==> Failed to open the mail program: {0}
+Fehler beim Öffnen der Webseite: {0} ==> Failed to open the website: {0}
+Anfrage ==> Inquiry
+
+# --- Phases and steps ---
+Verzeichnisse bereinigen ==> Clean folders
+Papierkorb leeren ==> Empty Recycle Bin
+Windows.old entfernen ==> Remove Windows.old
+Browser-Caches ==> Browser caches
+Browser-Cache ==> Browser cache
+Absturz-Dumps ==> Crash dumps
+Alte Protokolle ==> Old logs
+Alte Protokolle (> {0} Tage) ==> Old logs (> {0} days)
+Papierkorb aller Laufwerke ==> Recycle Bin on all drives
+Papierkorb (alle Laufwerke) ==> Recycle Bin (all drives)
+DISM Komponentenbereinigung ==> DISM component cleanup
+DNS-Cache leeren ==> Flush DNS cache
+Event-Logs leeren ==> Clear event logs
+Papierkorb ==> Recycle Bin
+Systemwiederherstellungspunkt ==> Restore point
+Systemwiederherstellung ==> System Restore
+Systemprüfung ==> System check
+Windows-Komponentenspeicher ==> Windows component store
+Ausstehend ==> Pending
+Läuft ==> Running
+Fertig ==> Done
+Abgebrochen ==> Cancelled
+Prüfe Windows.old ==> Checking Windows.old
+Entferne Windows.old ==> Removing Windows.old
+Leere DNS-Cache... ==> Flushing DNS cache...
+Leere Windows-Event-Logs ==> Clearing Windows event logs
+Windows-Event-Logs ==> Windows event logs
+Leere Papierkorb ==> Emptying Recycle Bin
+Leere Papierkorb aller Laufwerke ==> Emptying Recycle Bin on all drives
+Dienst {0} wird gestartet ==> Starting service {0}
+Dienst {0} wird gestoppt ==> Stopping service {0}
+Erstelle Systemwiederherstellungspunkt ==> Creating restore point
+Systemprüfung wird abgeschlossen ==> Finishing system check
+DISM Komponentenbereinigung läuft (kann dauern) ==> DISM component cleanup running (may take a while)
+Entferne MEMORY.DMP... ==> Removing MEMORY.DMP...
+Entferne alte Protokolle... ==> Removing old logs...
+{0}... ==> {0}...
+
+# --- Cleanup page ---
+Phasen und Verzeichnisse dieses Laufs. ==> Phases and folders of this run.
+Phasen ==> Phases
+Phase ==> Phase
+Verzeichnisse ==> Folders
+Verzeichnis ==> Folder
+
+# --- Log page ---
+Ausführliches Protokoll dieses Laufs und frühere Läufe. ==> Detailed log of this run, and earlier runs.
+Laufprotokoll ==> Run log
+Lauf-Historie ==> Run history
+
+# --- Run log ---
+Geschätzte Größe der zu bereinigenden Verzeichnisse: {0} ==> Estimated size of the folders to clean: {0}
+Verzeichnis {0} existiert nicht oder ist leer. ==> Folder {0} does not exist or is empty.
+Verzeichnis {0} wird nicht bereinigt, da es ein geschütztes Systemverzeichnis ist. ==> Folder {0} is not cleaned because it is a protected system folder.
+[Vorschau] Würde den Papierkorb leeren. ==> [Preview] Would empty the Recycle Bin.
+Papierkorb erfolgreich geleert. ==> Recycle Bin emptied.
+Papierkorb ist bereits leer – nichts zu löschen. ==> Recycle Bin is already empty – nothing to delete.
+Papierkorb konnte nicht geleert werden: Zugriff verweigert (Administratorrechte erforderlich). ==> Recycle Bin could not be emptied: access denied (administrator rights required).
+Papierkorb konnte nicht geleert werden (0x{0}): {1} ==> Recycle Bin could not be emptied (0x{0}): {1}
+===== Systemprüfung ===== ==> ===== System check =====
+Systemprüfung: keine Auffälligkeiten. ==> System check: nothing unusual.
+Systemprüfung: {0} ==> System check: {0}
+[Warning] {0}: {1} ==> [Warning] {0}: {1}
+[Critical] {0}: {1} ==> [Critical] {0}: {1}
+E-Mail-Benachrichtigung übersprungen: SMTP-Konfiguration unvollständig. ==> E-mail notification skipped: SMTP configuration incomplete.
+E-Mail-Benachrichtigung an {0} gesendet. ==> E-mail notification sent to {0}.
+E-Mail-Benachrichtigung fehlgeschlagen: {0} ==> E-mail notification failed: {0}
+Windows.old nicht vorhanden – übersprungen. ==> Windows.old not present – skipped.
+Windows.old entfernt: {0} ==> Windows.old removed: {0}
+Windows.old konnte nicht vollständig entfernt werden (Administratorrechte erforderlich). ==> Windows.old could not be removed completely (administrator rights required).
+[Vorschau] Würde den DNS-Cache leeren. ==> [Preview] Would flush the DNS cache.
+DNS-Cache erfolgreich geleert. ==> DNS cache flushed.
+DNS-Cache konnte nicht geleert werden. Exit-Code: {0} ==> DNS cache could not be flushed. Exit code: {0}
+[Vorschau] Würde die Windows-Event-Logs leeren. ==> [Preview] Would clear the Windows event logs.
+Event-Log geleert: {0} ==> Event log cleared: {0}
+Event-Log {0} konnte nicht geleert werden: {1} ==> Event log {0} could not be cleared: {1}
+Dienst {0} konnte nicht gestartet werden: {1} ==> Service {0} could not be started: {1}
+Dienst {0} konnte nicht gestoppt werden: {1} ==> Service {0} could not be stopped: {1}
+Systemwiederherstellungspunkt noch nicht fertig – die Bereinigung wird fortgesetzt. ==> Restore point not finished yet – the cleanup continues.
+Systemwiederherstellungspunkt erfolgreich erstellt. ==> Restore point created.
+Systemwiederherstellungspunkt konnte nicht erstellt werden: {0} ==> Restore point could not be created: {0}
+Systemwiederherstellungspunkt übersprungen: {0} ==> Restore point skipped: {0}
+=== Bereinigung übersprungen – genügend freier Speicher (> {0} %) === ==> === Cleanup skipped – enough free space (> {0} %) ===
+=== VORSCHAU-MODUS (Dry-Run) – es werden keine Daten gelöscht === ==> === PREVIEW MODE (dry run) – no data will be deleted ===
+=== Bereinigung pausiert === ==> === Cleanup paused ===
+=== Bereinigung fortgesetzt === ==> === Cleanup resumed ===
+=== Vorgang abgebrochen – nicht alle Bereiche wurden bereinigt === ==> === Run cancelled – not all areas were cleaned ===
+=== ABBRUCH durch Benutzer angefordert === ==> === CANCEL requested by user ===
+Zugriff verweigert auf {0}: {1} ==> Access denied to {0}: {1}
+Übersprungen (zu jung): {0} ==> Skipped (too recent): {0}
+Übersprungen (in Verwendung): {0} ==> Skipped (in use): {0}
+Übersprungen (kein Zugriff): {0} ==> Skipped (no access): {0}
+Gelöscht: {0} ==> Deleted: {0}
+Durch Ausschlussregel übersprungen: {0} ==> Skipped by exclusion rule: {0}
+[Vorschau] Würde löschen: {0} ==> [Preview] Would delete: {0}
+Zum Löschen beim nächsten Neustart vorgemerkt: {0} ==> Marked for deletion at the next restart: {0}
+Löschen von {0} fehlgeschlagen: {1} ==> Deleting {0} failed: {1}
+Verschieben in den Papierkorb nicht möglich. ==> Moving to the Recycle Bin is not possible.
+Papierkorb-Verschiebung fehlgeschlagen für {0}: {1} ==> Moving to the Recycle Bin failed for {0}: {1}
+{0}: {1} nicht vorhanden – übersprungen. ==> {0}: {1} not present – skipped.
+MEMORY.DMP entfernt: {0} ==> MEMORY.DMP removed: {0}
+Altes Protokoll entfernt: {0} ==> Old log removed: {0}
+DISM Komponentenbereinigung übersprungen – Administratorrechte erforderlich. ==> DISM component cleanup skipped – administrator rights required.
+DISM Komponentenbereinigung fehlgeschlagen: {0} ==> DISM component cleanup failed: {0}
+DISM Komponentenbereinigung nach {0} Minuten noch nicht beendet und läuft im Hintergrund weiter. ==> DISM component cleanup not finished after {0} minutes; it keeps running in the background.
+DISM Komponentenbereinigung nach {0} Minuten noch nicht beendet und läuft im Hintergrund weiter.{1} ==> DISM component cleanup not finished after {0} minutes; it keeps running in the background.{1}
+DISM Komponentenbereinigung erfolgreich abgeschlossen. ==> DISM component cleanup finished.
+DISM Komponentenbereinigung mit Code {0} (0x{1}) beendet. ==> DISM component cleanup ended with code {0} (0x{1}).
+DISM Komponentenbereinigung mit Code {0} (0x{1}) beendet.{2} ==> DISM component cleanup ended with code {0} (0x{1}).{2}
+Letzter Fortschritt: {0} %. ==> Last progress: {0} %.
+Letzter Fortschritt: {0} %. {1} ==> Last progress: {0} %. {1}
+[Vorschau] Würde Papierkorb aller Laufwerke leeren. ==> [Preview] Would empty the Recycle Bin on all drives.
+Papierkorb auf {0} geleert. ==> Recycle Bin on {0} emptied.
+Papierkorb auf {0} konnte nicht geleert werden (Code {1}). ==> Recycle Bin on {0} could not be emptied (code {1}).
+Papierkorb auf {0} fehlgeschlagen: {1} ==> Recycle Bin on {0} failed: {1}
+===== Zusammenfassung ===== ==> ===== Summary =====
+Vorschau-Modus (Dry-Run): Es wurden keine Daten gelöscht. ==> Preview mode (dry run): no data was deleted.
+Gelöscht: {0} Elemente / {1} ==> Deleted: {0} items / {1}
+Übersprungen: {0}  ·  Fehler: {1} ==> Skipped: {0}  ·  Errors: {1}
+Übersprungen: {0}, Fehler: {1} ==> Skipped: {0}, errors: {1}
+Dauer: {0} ==> Duration: {0}
+Zusatzaufgaben: {0} ==> Additional tasks: {0}
+Hinweis: Ohne Administratorrechte wurden einige Systemverzeichnisse übersprungen. Über "Erweitertes Löschen" mit Adminrechten neu starten. ==> Note: Without administrator rights some system folders were skipped. Use "Extended cleanup" to restart with administrator rights.
+Report gespeichert: {0} ==> Report saved: {0}
+Report konnte nicht erstellt werden: {0} ==> Report could not be created: {0}
+Report: {0} ==> Report: {0}
+
+# --- Notifications and e-mail ---
+DataClean – mit Fehlern abgeschlossen ==> DataClean – finished with errors
+DataClean – Vorschau abgeschlossen ==> DataClean – preview finished
+DataClean – Bereinigung abgeschlossen ==> DataClean – cleanup finished
+{0} Elemente würden entfernt. {1}. ==> {0} items would be removed. {1}.
+{0} Elemente entfernt. {1}. ==> {0} items removed. {1}.
+Freigebbarer Speicher: {0} ==> Space that can be freed: {0}
+Freigegebener Speicher: {0} ==> Space freed: {0}
+DataClean: Schwerwiegende Systemfehler auf {0} ==> DataClean: severe system faults on {0}
+DataClean: Hinweise der Systemprüfung auf {0} ==> DataClean: system check notices on {0}
+Folgende schwerwiegende Probleme wurden erkannt: ==> The following severe problems were detected:
+Folgende Probleme wurden erkannt: ==> The following problems were detected:
+- {0}: {1} ==> - {0}: {1}
+Erkannt am {0}. ==> Detected on {0}.
+
+# --- System check ---
+Festplatte ==> Hard disk
+Festplatte (SMART) ==> Hard disk (SMART)
+Speicherplatz ==> Disk space
+Hardware/Arbeitsspeicher ==> Hardware/memory
+Datenträger ==> Disk
+Unbekannt ==> Unknown
+Datenträger '{0}' meldet den Status '{1}'. ==> Disk '{0}' reports the status '{1}'.
+SMART meldet einen bevorstehenden Ausfall für '{0}'. ==> SMART reports an imminent failure for '{0}'.
+Laufwerk {0} hat nur noch {1}% freien Speicher. ==> Drive {0} has only {1}% free space left.
+{0} Hardwarefehler (WHEA) in den letzten 24 Stunden erkannt. ==> {0} hardware errors (WHEA) detected in the last 24 hours.
+{0} schwere Datenträgerfehler in den letzten 24 Stunden erkannt.{1} ==> {0} severe disk errors detected in the last 24 hours.{1}
+Betroffene Datenträger: {0}. ==> Affected disks: {0}.
+Die betroffenen Datenträger konnten nicht eindeutig ermittelt werden. ==> The affected disks could not be identified.
+
+# --- Report ---
+Feld ==> Field
+Wert ==> Value
+Zeitpunkt ==> Time
+Computer ==> Computer
+Modus ==> Mode
+Vorschau (Dry-Run) ==> Preview (dry run)
+Löschen ==> Delete
+Gelöschte Elemente ==> Deleted items
+Freigegebener Speicher ==> Space freed
+Dauer ==> Duration
+Zusatzaufgaben ==> Additional tasks
+
+# --- Run history ---
+Abgeschlossene Bereinigungsläufe auf diesem Rechner. ==> Completed cleanup runs on this computer.
+DataClean - Lauf-Historie ==> DataClean - Run history
+Start ==> Start
+Freigegeben ==> Freed
+Historie löschen ==> Clear history
+Keine Läufe aufgezeichnet. ==> No runs recorded.
+Mit Fehlern ==> With errors
+Automatisch ==> Automatic
+Erfolgreich ==> Successful
+Gesamte Lauf-Historie löschen? ==> Clear the entire run history?
+
+# --- Registry ---
+Findet Einträge, deren Datei nachweislich fehlt. Vor dem Entfernen wird gesichert. ==> Finds entries whose file is verifiably missing. A backup is made before anything is removed.
+Ohne Administratorrechte lassen sich nur Einträge des aktuellen Benutzers entfernen. ==> Without administrator rights only entries of the current user can be removed.
+Vorschau-Modus – es wird nichts entfernt. ==> Preview mode – nothing will be removed.
+Autostart ==> Startup
+Anwendungspfade ==> Application paths
+Veraltete Software ==> Obsolete software
+Anwendungen ==> Applications
+Gemeinsame DLLs ==> Shared DLLs
+Schriftarten ==> Fonts
+Hilfedateien ==> Help files
+Soundereignisse ==> Sound events
+MUI-Cache ==> MUI cache
+ActiveX und COM ==> ActiveX and COM
+Typbibliotheken ==> Type libraries
+Mit Vorsicht ==> With caution
+Andere Programme können davon abhängen. Funde sind nicht vorausgewählt. ==> Other programs may depend on these. Findings are not preselected.
+Eintrag ==> Entry
+Bereich ==> Area
+Fehlende Datei ==> Missing file
+Alle Funde auswählen ==> Select all findings
+Auswahl entfernen ==> Remove selection
+Prüfen ==> Scan
+Erneut prüfen ==> Scan again
+Sicherung einspielen ==> Restore backup
+Bitte mindestens einen Bereich auswählen. ==> Please select at least one area.
+Prüfung läuft ==> Scan running
+Prüfe {0} … ==> Scanning {0} …
+Prüfung abgebrochen ==> Scan cancelled
+Prüfung fehlgeschlagen ==> Scan failed
+1 Registry-Eintrag wird entfernt. Vorher entsteht eine Sicherung, die sich hier wieder einspielen lässt. ==> 1 registry entry will be removed. A backup is made first, which can be restored here.
+{0} Registry-Einträge werden entfernt. Vorher entsteht eine Sicherung, die sich hier wieder einspielen lässt. ==> {0} registry entries will be removed. A backup is made first, which can be restored here.
+{0} davon stammen aus den Bereichen „Mit Vorsicht“. ==> {0} of them are from the “With caution” areas.
+Registry bereinigen ==> Clean registry
+Einträge werden entfernt ==> Removing entries
+Sicherung wird angelegt … ==> Creating backup …
+Nichts entfernt ==> Nothing removed
+Die Sicherung ist fehlgeschlagen: {0} ==> The backup failed: {0}
+Werttyp {0} von "{1}" lässt sich nicht sichern. ==> Value type {0} of "{1}" cannot be backed up.
+Die letzte Sicherung wird wieder eingespielt: ==> The latest backup will be restored:
+Sicherung wird eingespielt ==> Restoring backup
+Sicherung eingespielt ==> Backup restored
+Einspielen fehlgeschlagen ==> Restore failed
+Für Einträge des gesamten Rechners sind Administratorrechte nötig. Die Sicherung bleibt erhalten. ==> Entries for the whole computer need administrator rights. The backup is kept.
+Für Einträge des gesamten Rechners sind Administratorrechte nötig. ==> Entries for the whole computer need administrator rights.
+Keine verwaisten Einträge ==> No orphaned entries
+In den geprüften Bereichen zeigt kein Eintrag nachweislich ins Leere. ==> In the scanned areas no entry verifiably points to a missing file.
+1 verwaister Eintrag ==> 1 orphaned entry
+{0} verwaiste Einträge ==> {0} orphaned entries
+1 Eintrag entfernt ==> 1 entry removed
+{0} Einträge entfernt ==> {0} entries removed
+1 Eintrag entfernt, {0} fehlgeschlagen ==> 1 entry removed, {0} failed
+{0} Einträge entfernt, {1} fehlgeschlagen ==> {0} entries removed, {1} failed
+1 Eintrag entfernen ==> Remove 1 entry
+{0} Einträge entfernen ==> Remove {0} entries
+Sicherung: {0} ==> Backup: {0}
+Die Dateien sind inzwischen wieder vorhanden, es wurde nichts entfernt. ==> The files exist again in the meantime; nothing was removed.
+Wert: ==> Value:
+Fehlt: ==> Missing:
+{0} (Name) ==> {0} (name)
+{0} (Firma) ==> {0} (company)
+Liegt außerhalb der geprüften Bereiche. ==> Lies outside the scanned areas.
+Registry: Sicherung fehlgeschlagen, nichts entfernt: {0} ==> Registry: backup failed, nothing removed: {0}
+Registry: Sicherung eingespielt: {0} ==> Registry: backup restored: {0}
+Registry: {0} entfernt, {1} fehlgeschlagen, {2} übersprungen. Sicherung: {3} ==> Registry: {0} removed, {1} failed, {2} skipped. Backup: {3}
+Registry: nicht entfernt: {0}: {1} ==> Registry: not removed: {0}: {1}
+
+# --- Settings ---
+Änderungen gelten ab dem nächsten Lauf. ==> Changes apply from the next run.
+Profil ==> Profile
+Laden ==> Load
+Bereinigungsoptionen ==> Cleanup options
+Vorschau-Modus (nichts wird gelöscht) ==> Preview mode (nothing is deleted)
+Systemwiederherstellungspunkt anlegen ==> Create a restore point
+In den Papierkorb verschieben ==> Move to the Recycle Bin
+Vor dem Löschen nachfragen (Vorschau) ==> Ask before deleting (preview)
+Browser-Caches leeren ==> Clear browser caches
+Absturz-Dumps entfernen ==> Remove crash dumps
+Prefetch bereinigen ==> Clean Prefetch
+Delivery Optimization leeren ==> Clear Delivery Optimization
+Papierkorb aller Laufwerke leeren ==> Empty Recycle Bin on all drives
+Alte Protokolle entfernen ab ==> Remove old logs after
+Tage ==> days
+Report ==> Report
+Report generieren ==> Generate report
+Zielordner: ==> Target folder:
+Format: ==> Format:
+Per E-Mail senden ==> Send by e-mail
+SMTP-Benutzer: ==> SMTP user:
+SMTP-Passwort: ==> SMTP password:
+Ausschlussmuster ==> Exclusion patterns
+Ein Muster pro Zeile, z. B. *.log oder **\Cache\** ==> One pattern per line, e.g. *.log or **\Cache\**
+Automatische Ausführung ==> Automatic run
+Täglich automatisch ausführen (Aufgabenplanung) ==> Run automatically every day (Task Scheduler)
+Uhrzeit: ==> Time:
+Nur bereinigen, wenn Speicher unter Schwellenwert ==> Only clean when free space is below the threshold
+Allgemein ==> General
+Ausführliches Protokoll ==> Verbose log
+Gesperrte Dateien beim nächsten Neustart löschen ==> Delete locked files at the next restart
+Design: ==> Theme:
+System ==> System
+Hell ==> Light
+Dunkel ==> Dark
+Sprache: ==> Language:
+Verwerfen ==> Discard
+Gespeichert. Änderungen gelten ab dem nächsten Lauf. ==> Saved. Changes apply from the next run.
+Gespeichert. Die Sprache wechselt beim nächsten Start. ==> Saved. The language changes the next time the program starts.
+Die Änderungen wurden noch nicht gespeichert. ==> The changes have not been saved yet.
+Möchten Sie sie jetzt speichern? ==> Do you want to save them now?
+Bitte zuerst ein vorhandenes Profil auswählen. ==> Please select an existing profile first.
+Profil laden ==> Load profile
+Bitte einen Profilnamen eingeben oder auswählen. ==> Please enter or select a profile name.
+Profil speichern ==> Save profile
+Das Profil konnte nicht gespeichert werden. ==> The profile could not be saved.
+Profil "{0}" wirklich löschen? ==> Really delete profile "{0}"?
+Profil löschen ==> Delete profile
+Zielordner für Reports auswählen ==> Select the target folder for reports
+Einstellungen konnten nicht gespeichert werden: ==> The settings could not be saved:
+Die geplante Aufgabe konnte nicht angelegt werden. Möglicherweise sind Administratorrechte erforderlich. ==> The scheduled task could not be created. Administrator rights may be required.
+Die geplante Aufgabe konnte nicht entfernt werden. Möglicherweise sind Administratorrechte erforderlich. ==> The scheduled task could not be removed. Administrator rights may be required.
+
+# --- Folder picker ---
+Ordner auswählen ==> Select folder
+Pfad: ==> Path:
+Auswählen ==> Select
+Dokumente ==> Documents
+Bitte einen Ordner auswählen oder einen Pfad eingeben. ==> Please select a folder or enter a path.
+
+# --- Command line help ---
+DataClean – Hilfe ==> DataClean – Help
+DataClean – Kommandozeilenoptionen ==> DataClean – command line options
+/autostart            Unbeaufsichtigter Lauf ohne UAC-Abfrage ==> /autostart            Unattended run without UAC prompt
+/dry-run              Vorschau-Modus (es wird nichts gelöscht) ==> /dry-run              Preview mode (nothing is deleted)
+/profile=<Name>       Benanntes Profil für diesen Lauf anwenden ==> /profile=<Name>       Apply a named profile to this run
+/report               Report nach dem Lauf erzeugen ==> /report               Create a report after the run
+/verbose              Ausführliches Protokoll aktivieren ==> /verbose              Enable the verbose log
+/help, /?             Diese Hilfe anzeigen ==> /help, /?             Show this help

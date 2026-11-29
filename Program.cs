@@ -21,6 +21,9 @@ namespace DataClean
 
             UpgradeSettingsAfterVersionChange();
 
+            // Vor dem ersten Text: Auch die Hilfe und die Meldungen beim Start erscheinen in der gewählten Sprache.
+            Services.L.Initialize(Properties.Settings.Default.language);
+
             // Das Bereinigen von Systemordnern wie SoftwareDistribution erfordert Administratorrechte.
             // Eine UAC-Abfrage wird aber nur ausgelöst, wenn der Benutzer auch Mitglied der
             // Administratorengruppe ist. Ein echter Standardbenutzer (z. B. beim Autostart) wird

@@ -47,6 +47,8 @@ Unterordner sind davon ausgenommen.
   löschen, benannte Profile
 - **Report:** als HTML oder CSV, auf Wunsch per E-Mail
 - **Design:** folgt Windows oder fest hell oder dunkel
+- **Sprache:** Deutsch oder Englisch. Ohne Vorgabe folgt sie Windows; alles außer Deutsch ist
+  Englisch. Ein Wechsel gilt ab dem nächsten Start.
 
 Die Ordnerliste, die geschützten Ordner, Mindestalter, Systemprüfung und SMTP-Server stehen nicht in
 der Oberfläche, sondern in der `DataClean.exe.config`. Dort lassen sich auch `removeWindowsOld` und
@@ -120,6 +122,11 @@ Schalter `-Installer` entsteht auch der Installer, dafür wird Inno Setup gebrau
 
 Beim Ausprobieren ist `/dry-run` die sichere Wahl: Ein echter Lauf löscht unter anderem den Inhalt
 von `%TEMP%`.
+
+Die Texte stehen im Code auf Deutsch. Die englischen Fassungen liegen in [Lang/en.txt](Lang/en.txt),
+je Zeile `deutscher Text ==> englischer Text`; Platzhalter wie `{0}` passen auf zusammengesetzte
+Meldungen. Ein neuer Text braucht dort einen Eintrag, sonst bleibt er auch in der englischen
+Oberfläche deutsch.
 
 Ein Release entsteht, sobald ein Versions-Tag wie `v2.0.0` gepusht wird. Details stehen in
 [packaging/README.md](packaging/README.md).

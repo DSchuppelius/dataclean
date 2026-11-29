@@ -43,6 +43,7 @@
     <Compile Include="CleanupProfileTests.cs" />
     <Compile Include="DirectoryProtectionServiceTests.cs" />
     <Compile Include="FileAgeFilterTests.cs" />
+    <Compile Include="LocalizationTests.cs" />
     <Compile Include="ReportBuilderTests.cs" />
     <Compile Include="SpecialFolderResolverTests.cs" />
     <Compile Include="StartupContextTests.cs" />

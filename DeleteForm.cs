@@ -159,16 +159,16 @@ namespace DataClean {
         private void SetupTrayMenu() {
             var menu = new ContextMenuStrip { Renderer = new UI.ThemedMenuRenderer() };
 
-            var openItem = new ToolStripMenuItem("Fenster anzeigen");
+            var openItem = new ToolStripMenuItem(Services.L.T("Fenster anzeigen"));
             openItem.Click += (s, e) => RestoreFromTray();
 
-            var settingsItem = new ToolStripMenuItem("Einstellungen...");
+            var settingsItem = new ToolStripMenuItem(Services.L.T("Einstellungen..."));
             settingsItem.Click += (s, e) => {
                 RestoreFromTray();
                 ShowPage(Page.Settings);
             };
 
-            var exitItem = new ToolStripMenuItem("Beenden");
+            var exitItem = new ToolStripMenuItem(Services.L.T("Beenden"));
             exitItem.Click += (s, e) => ExitApplication();
 
             menu.Items.Add(openItem);
@@ -453,8 +453,8 @@ namespace DataClean {
             try {
                 Invoke(new Action(() => {
                     notifyIcon1.Visible = true;
-                    notifyIcon1.BalloonTipTitle = title;
-                    notifyIcon1.BalloonTipText = body;
+                    notifyIcon1.BalloonTipTitle = Services.L.T(title);
+                    notifyIcon1.BalloonTipText = Services.L.T(body);
                     notifyIcon1.BalloonTipIcon = icon;
                     notifyIcon1.ShowBalloonTip(15000);
                 }));
@@ -475,8 +475,8 @@ namespace DataClean {
                 }
 
                 using (var message = new MailMessage(settings.notifyFromAddress, settings.notifyToAddress) {
-                    Subject = subject,
-                    Body = body
+                    Subject = Services.L.T(subject),
+                    Body = Services.L.T(body)
                 })
                 using (var client = new SmtpClient(settings.smtpHost, settings.smtpPort) {
                     EnableSsl = settings.smtpEnableSsl
@@ -1240,7 +1240,7 @@ namespace DataClean {
                 string outcome = dryRun
                     ? "Es wurde nichts gelöscht."
                     : (withErrors ? "Einige Elemente konnten nicht gelöscht werden." : "Alle Aufgaben wurden erledigt.");
-                UpdateStatusLabel(label1, unattended ? outcome + " Das Fenster schließt sich automatisch." : outcome, themeStatusText);
+                UpdateStatusLabel(label1, unattended ? Services.L.T(outcome) + " " + Services.L.T("Das Fenster schließt sich automatisch.") : outcome, themeStatusText);
             }));
 
             await Task.Delay(ResultVisibleMs);
@@ -1315,7 +1315,7 @@ namespace DataClean {
             LogToDetailTextBox($"Übersprungen: {skippedItemCount}  ·  Fehler: {failedItemCount}");
             LogToDetailTextBox($"Dauer: {duration:hh\\:mm\\:ss}");
             if (performedTasks.Count > 0) {
-                LogToDetailTextBox($"Zusatzaufgaben: {string.Join(", ", performedTasks)}");
+                LogToDetailTextBox($"Zusatzaufgaben: {string.Join(", ", performedTasks.Select(Services.L.T))}");
             }
             if (!IsAdministrator()) {
                 LogToDetailTextBox("Hinweis: Ohne Administratorrechte wurden einige Systemverzeichnisse übersprungen. Über \"Erweitertes Löschen\" mit Adminrechten neu starten.");
@@ -1400,6 +1400,8 @@ namespace DataClean {
                 detailLogBuffer.Clear();
             }
 
+            // Das Protokoll entsteht deutsch und wird erst beim Anzeigen übersetzt.
+            pending = Services.L.Lines(pending);
             Action append = () => detailTextBox.AppendText(pending);
             if (force) {
                 if (InvokeRequired) Invoke(append); else append();
@@ -1459,7 +1461,7 @@ namespace DataClean {
 
         private void OpenMailClient(string email) {
             try {
-                System.Diagnostics.Process.Start($"mailto:{email}?subject=Anfrage");
+                System.Diagnostics.Process.Start($"mailto:{email}?subject={Services.L.T("Anfrage")}");
             } catch (Exception ex) {
                 UI.AppDialog.Show(this, $"Fehler beim Öffnen des Mailprogramms: {ex.Message}", "Fehler", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
