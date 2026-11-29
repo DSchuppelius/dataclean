@@ -11,6 +11,8 @@ namespace DataClean.Services {
         Preview,
         /// <summary>Ein Ausschlussmuster passt.</summary>
         Excluded,
+        /// <summary>Jünger als das Mindestalter; das entscheidet <see cref="DirectoryCleaner"/>.</summary>
+        TooYoung,
         /// <summary>Ein Ordner, in dem noch etwas liegt; er bleibt stehen.</summary>
         NotEmpty,
         /// <summary>Schon weg, etwa durch das Löschen des übergeordneten Ordners.</summary>

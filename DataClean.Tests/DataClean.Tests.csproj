@@ -47,6 +47,8 @@
     <Compile Include="FileAgeFilterTests.cs" />
     <Compile Include="LocalizationTests.cs" />
     <Compile Include="ItemDeleterTests.cs" />
+    <Compile Include="DirectoryCleanerTests.cs" />
+    <Compile Include="MailNotifierTests.cs" />
     <Compile Include="LocalSettingsTests.cs" />
     <Compile Include="TranslationCoverageTests.cs" />
     <Compile Include="ReportBuilderTests.cs" />

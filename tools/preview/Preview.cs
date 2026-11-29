@@ -86,6 +86,8 @@ static class Program {
         // Kein Netzzugriff und keine in der Oberfläche geänderten Ordner: Es gilt nur, was der Test vorgibt.
         R.SetSetting("checkForUpdates", false);
         R.SetSetting("overrides", "notifyByTray=False\r\nnotifyByEmail=False");
+        // Für Screenshots in einer anderen Sprache; ohne Vorgabe deutsch, damit die Prüfungen auf Texte stimmen.
+        DataClean.Services.L.Initialize(Environment.GetEnvironmentVariable("DATACLEAN_PREVIEW_LANG") ?? "de");
         if (args[0] == "langshots") return LangShots(args[1], args[2], args[3]);
         if (args[0] == "shots") return Shots(args[1], args[2], args[3]);
         if (args[0] == "normal") return Normal();
@@ -760,7 +762,7 @@ static class Program {
                 ((Button)d.AcceptButton).PerformClick();
             };
             dialogTimer.Start();
-            DataClean.UI.AppDialog.Show(f, "Es werden ca. 1,24 GB in 7 Verzeichnissen bereinigt.\r\n\r\nMöchten Sie fortfahren?", "Bereinigung bestätigen", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            DataClean.UI.AppDialog.Show(f, "Es werden ca. 1,24 GB in 7 Verzeichnis(sen) bereinigt.\r\n\r\nMöchten Sie fortfahren?", "Bereinigung bestätigen", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
             var history = new HistoryForm { StartPosition = FormStartPosition.CenterScreen, TopMost = true };
             history.Show();
@@ -786,6 +788,15 @@ static class Program {
                 await Task.Delay(600);
                 Capture(f, Path.Combine(dir, prefix + "-" + language + "-" + page.ToLowerInvariant() + ".png"));
             }
+            // Der Hinweis auf eine neue Version, ohne dafür ins Netz zu gehen.
+            show.Invoke(f, new[] { System.Enum.Parse(pageType, "Overview") });
+            ((Control)R.Get(f, "footerDivider3")).Visible = true;
+            var update = (Label)R.Get(f, "updateLink");
+            update.Text = "Version 9.9.0 ist verfügbar";
+            update.Visible = true;
+            await Task.Delay(600);
+            Capture(f, Path.Combine(dir, prefix + "-" + language + "-update.png"));
+            show.Invoke(f, new[] { System.Enum.Parse(pageType, "Settings") });
             object settings = R.Get(f, "settingsPage");
             var scroll = (ScrollableControl)settings.GetType().GetField("settingsScroll", R.Any).GetValue(settings);
             for (int part = 2; part <= 3; part++) {

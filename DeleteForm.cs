@@ -830,30 +830,25 @@ namespace DataClean {
             if (InvokeRequired) BeginInvoke(update); else update();
         }
 
+        // Das Leeren eines Ordnerbaums liegt in Services.DirectoryCleaner; hier wird gezählt,
+        // protokolliert und angezeigt.
         private async Task ProcessDirectory(DirectoryInfo dir, CancellationToken cancellationToken) {
             try {
                 // Große Ordnerbäume einzulesen dauert; der Laufbalken zeigt, dass es weitergeht.
                 Invoke(new Action(() => progressBar1.Marquee = true));
-                List<DirectoryInfo> readable = WalkDirectories(dir).ToList();
-                var files = readable.SelectMany(Services.DirectoryWalker.EnumerateFiles).ToList();
 
-                // Verzeichnisse nach Tiefe sortieren (tiefste zuerst), damit untergeordnete
-                // Ordner vor den übergeordneten gelöscht werden.
-                var directories = readable
-                    .Where(d => !ReferenceEquals(d, dir))
-                    .OrderByDescending(d => d.FullName.Count(c => c == Path.DirectorySeparatorChar))
-                    .ToList();
-
-                Invoke(new Action(() => {
+                Services.DirectoryCleaner cleaner = CreateCleaner();
+                cleaner.Counted = total => Invoke(new Action(() => {
                     progressBar1.Marquee = false;
                     progressBar1.Value = 0;
-                    progressBar1.Maximum = files.Count + directories.Count;
+                    progressBar1.Maximum = total;
                 }));
-
-                // Dateien parallel löschen (unabhängig voneinander), Verzeichnisse danach
-                // sequenziell in Tiefensortierung (Reihenfolge ist hier relevant).
-                await DeleteFilesParallelAsync(files, cancellationToken);
-                await DeleteItemsAsync(directories, cancellationToken);
+                cleaner.Processed = item => {
+                    ReportCleanedItem(item, countAsDeleted: true);
+                    QueueProgressStep();
+                };
+                await cleaner.CleanAsync(dir, cancellationToken);
+                FlushUiUpdates(force: true);
             } catch (OperationCanceledException) {
                 throw;
             } catch (UnauthorizedAccessException ex) {
@@ -863,103 +858,77 @@ namespace DataClean {
             }
         }
 
-        private async Task DeleteItemsAsync<T>(IEnumerable<T> items, CancellationToken cancellationToken) where T : FileSystemInfo {
-            foreach (var item in items) {
-                await WaitIfPausedAsync(cancellationToken);
-                cancellationToken.ThrowIfCancellationRequested();
-                string itemName = item.FullName;
+        // Mit den Einstellungen dieses Laufs; je Aufruf neu, weil ein Lauf sie zu Beginn neu einliest.
+        private Services.DirectoryCleaner CreateCleaner() {
+            return new Services.DirectoryCleaner {
+                Deleter = new Services.ItemDeleter {
+                    DryRun = dryRun,
+                    ToRecycleBin = deleteToRecycleBin,
+                    SchedulePendingDeletes = schedulePendingDeletes,
+                    Exclude = excludeMatcher
+                },
+                MinFileAgeDays = minFileAgeDays,
+                WaitIfPaused = WaitIfPausedAsync,
+                Unreadable = unreadable => {
+                    System.Threading.Interlocked.Increment(ref skippedItemCount);
+                    LogToDetailTextBox($"Übersprungen (kein Zugriff): {unreadable.FullName}");
+                    RecordActivity(ActivityStatus.Skipped, unreadable.FullName, 0);
+                }
+            };
+        }
 
-                if (ShouldSkipDueToAge(item)) {
+        // Überträgt ein Ergebnis in Zähler, Protokoll und Aktivitätstabelle; kann aus mehreren Threads
+        // zugleich kommen. Liefert true, wenn das Element als entfernt zählt.
+        private bool ReportCleanedItem(Services.CleanedItem cleaned, bool countAsDeleted) {
+            FileSystemInfo item = cleaned.Item;
+            string itemName = item.FullName;
+
+            switch (cleaned.Outcome) {
+                case Services.DeleteOutcome.Deleted:
+                case Services.DeleteOutcome.Preview:
+                    RecordActivity(ActivityStatus.Deleted, itemName, cleaned.Size);
+                    if (cleaned.Outcome == Services.DeleteOutcome.Preview) {
+                        // Zählt als gelöscht, damit die Vorschau Größe und Anzahl richtig zeigt.
+                        LogToDetailTextBox($"[Vorschau] Würde löschen: {itemName}");
+                    }
+                    if (countAsDeleted) {
+                        System.Threading.Interlocked.Add(ref freedBytes, cleaned.Size);
+                        System.Threading.Interlocked.Increment(ref deletedItemCount);
+                        if (!dryRun) {
+                            LogToDetailTextBox($"Gelöscht: {itemName}");
+                        }
+                    }
+                    return true;
+                case Services.DeleteOutcome.TooYoung:
                     System.Threading.Interlocked.Increment(ref skippedItemCount);
                     LogToDetailTextBox($"Übersprungen (zu jung): {itemName}");
-                    RecordActivity(ActivityStatus.Skipped, item);
-                    QueueProgressStep();
-                    continue;
-                }
-
-                // Größe nur für Dateien erfassen. Verzeichnisse sind beim Löschen bereits leer
-                // (alle Dateien werden zuvor separat gelöscht), eine rekursive Größenermittlung
-                // hier wäre langsam und würde die Dateigrößen doppelt zählen.
-                long itemSize = (item is FileInfo file) ? GetFileLength(file) : 0;
-
-                bool isDeleted = await TryDeleteItemAsync(item);
-
-                if (isDeleted) {
-                    freedBytes += itemSize;
-                    System.Threading.Interlocked.Increment(ref deletedItemCount);
-                    if (!dryRun) {
-                        LogToDetailTextBox($"Gelöscht: {itemName}");
+                    RecordActivity(ActivityStatus.Skipped, itemName, cleaned.Size);
+                    return false;
+                case Services.DeleteOutcome.Excluded:
+                    System.Threading.Interlocked.Increment(ref skippedItemCount);
+                    LogToDetailTextBox($"Durch Ausschlussregel übersprungen: {itemName}");
+                    RecordActivity(ActivityStatus.Skipped, itemName, cleaned.Size);
+                    return false;
+                case Services.DeleteOutcome.InUse:
+                case Services.DeleteOutcome.NoAccess:
+                    // Erwartbar beim Bereinigen und deshalb "übersprungen", damit echte Fehler nicht untergehen.
+                    System.Threading.Interlocked.Increment(ref skippedItemCount);
+                    string reason = cleaned.Outcome == Services.DeleteOutcome.InUse ? "in Verwendung" : "kein Zugriff";
+                    LogToDetailTextBox($"Übersprungen ({reason}): {itemName}");
+                    RecordActivity(ActivityStatus.Skipped, itemName, cleaned.Size);
+                    if (cleaned.ScheduledForReboot) {
+                        LogToDetailTextBox($"Zum Löschen beim nächsten Neustart vorgemerkt: {itemName}");
                     }
-                }
-
-                QueueProgressStep();
+                    return false;
+                case Services.DeleteOutcome.Failed:
+                    System.Threading.Interlocked.Increment(ref failedItemCount);
+                    LogToDetailTextBox($"Löschen von {itemName} fehlgeschlagen: {cleaned.Error?.Message ?? "Verschieben in den Papierkorb nicht möglich."}");
+                    RecordActivity(ActivityStatus.Failed, itemName, cleaned.Size);
+                    return false;
+                default:
+                    // Nicht leerer Ordner oder schon entfernt: kein Ereignis.
+                    return false;
             }
-
-            FlushUiUpdates(force: true);
-        }
-
-        private async Task DeleteFilesParallelAsync(IReadOnlyList<FileInfo> files, CancellationToken cancellationToken) {
-            if (files.Count == 0) {
-                return;
-            }
-
-            // Parallelitätsgrad an die CPU koppeln, aber begrenzen, um das Dateisystem
-            // nicht zu überlasten. Bei sehr wenigen Dateien lohnt Parallelität nicht.
-            int maxParallel = Math.Min(Environment.ProcessorCount * 2, 8);
-            if (files.Count < 2 || maxParallel <= 1) {
-                await DeleteItemsAsync(files, cancellationToken);
-                return;
-            }
-
-            using (var throttler = new System.Threading.SemaphoreSlim(maxParallel)) {
-                var tasks = new List<Task>(files.Count);
-
-                foreach (var file in files) {
-                    await WaitIfPausedAsync(cancellationToken);
-                    cancellationToken.ThrowIfCancellationRequested();
-                    await throttler.WaitAsync(cancellationToken);
-
-                    tasks.Add(Task.Run(async () => {
-                        try {
-                            await DeleteSingleFileAsync(file, cancellationToken);
-                        } finally {
-                            throttler.Release();
-                        }
-                    }, cancellationToken));
-                }
-
-                await Task.WhenAll(tasks);
-            }
-
-            FlushUiUpdates(force: true);
-        }
-
-        private async Task DeleteSingleFileAsync(FileInfo file, CancellationToken cancellationToken) {
-            string itemName = file.FullName;
-
-            cancellationToken.ThrowIfCancellationRequested();
-
-            if (ShouldSkipDueToAge(file)) {
-                System.Threading.Interlocked.Increment(ref skippedItemCount);
-                LogToDetailTextBox($"Übersprungen (zu jung): {itemName}");
-                RecordActivity(ActivityStatus.Skipped, file);
-                QueueProgressStep();
-                return;
-            }
-
-            long itemSize = GetFileLength(file);
-
-            bool isDeleted = await TryDeleteItemAsync(file);
-
-            if (isDeleted) {
-                System.Threading.Interlocked.Add(ref freedBytes, itemSize);
-                System.Threading.Interlocked.Increment(ref deletedItemCount);
-                if (!dryRun) {
-                    LogToDetailTextBox($"Gelöscht: {itemName}");
-                }
-            }
-
-            QueueProgressStep();
         }
 
         private void QueueProgressStep() {
@@ -993,21 +962,6 @@ namespace DataClean {
             FlushDetailLog(force);
         }
 
-        private bool ShouldSkipDueToAge(FileSystemInfo item) {
-            // Altersfilter gilt nur für Dateien; leere Ordner werden weiterhin entfernt.
-            if (minFileAgeDays <= 0 || !(item is FileInfo file)) {
-                return false;
-            }
-
-            try {
-                // Kein Refresh nötig: Die FileInfo stammt frisch aus der Enumeration,
-                // die Zeitstempel sind bereits geladen.
-                return Services.FileAgeFilter.ShouldSkip(file.LastWriteTime, file.LastAccessTime, minFileAgeDays, DateTime.Now);
-            } catch {
-                return false;
-            }
-        }
-
         private long GetFileLength(FileInfo file) {
             try {
                 return file.Length; // Wert stammt aus der Enumeration, kein zusätzlicher I/O-Zugriff.
@@ -1035,59 +989,12 @@ namespace DataClean {
             return 0;
         }
 
-        // Ordner werden nur gelöscht, wenn sie leer sind: Was darin übrig blieb (gesperrt, ausgeschlossen,
-        // zu jung), bleibt erhalten. Nur wer einen ganzen Baum entfernen will, setzt recursive.
+        // Für einzelne, gezielt ausgewählte Elemente (etwa MEMORY.DMP oder Windows.old). Größe und
+        // Anzahl verbucht hier der Aufrufer. Ordner werden nur gelöscht, wenn sie leer sind; nur wer
+        // einen ganzen Baum entfernen will, setzt recursive.
         private async Task<bool> TryDeleteItemAsync(FileSystemInfo item, bool recursive = false) {
-            bool deleted = await TryDeleteItemCoreAsync(item, recursive);
-            if (deleted) {
-                RecordActivity(ActivityStatus.Deleted, item);
-            }
-            return deleted;
-        }
-
-        // Das eigentliche Löschen liegt in Services.ItemDeleter; hier wird gezählt, protokolliert und angezeigt.
-        private async Task<bool> TryDeleteItemCoreAsync(FileSystemInfo item, bool recursive) {
-            string itemName = item.FullName;
-            var deleter = new Services.ItemDeleter {
-                DryRun = dryRun,
-                ToRecycleBin = deleteToRecycleBin,
-                SchedulePendingDeletes = schedulePendingDeletes,
-                Exclude = excludeMatcher
-            };
-            Services.DeleteResult result = await deleter.DeleteAsync(item, recursive);
-
-            switch (result.Outcome) {
-                case Services.DeleteOutcome.Deleted:
-                    return true;
-                case Services.DeleteOutcome.Preview:
-                    // Zählt als gelöscht, damit die Vorschau Größe und Anzahl richtig zeigt.
-                    LogToDetailTextBox($"[Vorschau] Würde löschen: {itemName}");
-                    return true;
-                case Services.DeleteOutcome.Excluded:
-                    System.Threading.Interlocked.Increment(ref skippedItemCount);
-                    LogToDetailTextBox($"Durch Ausschlussregel übersprungen: {itemName}");
-                    RecordActivity(ActivityStatus.Skipped, item);
-                    return false;
-                case Services.DeleteOutcome.InUse:
-                case Services.DeleteOutcome.NoAccess:
-                    // Erwartbar beim Bereinigen und deshalb "übersprungen", damit echte Fehler nicht untergehen.
-                    System.Threading.Interlocked.Increment(ref skippedItemCount);
-                    string reason = result.Outcome == Services.DeleteOutcome.InUse ? "in Verwendung" : "kein Zugriff";
-                    LogToDetailTextBox($"Übersprungen ({reason}): {itemName}");
-                    RecordActivity(ActivityStatus.Skipped, item);
-                    if (result.ScheduledForReboot) {
-                        LogToDetailTextBox($"Zum Löschen beim nächsten Neustart vorgemerkt: {itemName}");
-                    }
-                    return false;
-                case Services.DeleteOutcome.Failed:
-                    System.Threading.Interlocked.Increment(ref failedItemCount);
-                    LogToDetailTextBox($"Löschen von {itemName} fehlgeschlagen: {result.Error?.Message ?? "Verschieben in den Papierkorb nicht möglich."}");
-                    RecordActivity(ActivityStatus.Failed, item);
-                    return false;
-                default:
-                    // Nicht leerer Ordner oder schon entfernt: kein Ereignis.
-                    return false;
-            }
+            Services.CleanedItem cleaned = await CreateCleaner().DeleteAsync(item, recursive);
+            return ReportCleanedItem(cleaned, countAsDeleted: false);
         }
 
         private async Task CompleteProcess() {

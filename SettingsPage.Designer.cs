@@ -1,4 +1,4 @@
-namespace DataClean {
+﻿namespace DataClean {
     partial class SettingsPage {
         private System.ComponentModel.IContainer components = null;
 
@@ -154,8 +154,8 @@ namespace DataClean {
             this.settingsLayout.Controls.Add(this.grpReport, 0, 3);
             this.settingsLayout.Controls.Add(this.grpMail, 1, 3);
             this.settingsLayout.Controls.Add(this.grpSchedule, 0, 4);
-            this.settingsLayout.Controls.Add(this.grpHealth, 1, 4);
             this.settingsLayout.Controls.Add(this.grpGeneral, 0, 5);
+            this.settingsLayout.Controls.Add(this.grpHealth, 1, 5);
             this.settingsLayout.Dock = System.Windows.Forms.DockStyle.Top;
             this.settingsLayout.Location = new System.Drawing.Point(4, 0);
             this.settingsLayout.Margin = new System.Windows.Forms.Padding(0);
@@ -164,12 +164,13 @@ namespace DataClean {
             this.settingsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 64F));
             this.settingsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 178F));
             this.settingsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 252F));
-            this.settingsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 246F));
+            this.settingsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 152F));
             this.settingsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 152F));
             this.settingsLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 164F));
             this.settingsLayout.SetColumnSpan(this.grpProfile, 2);
             this.settingsLayout.SetColumnSpan(this.grpCleanup, 2);
-            this.settingsLayout.Size = new System.Drawing.Size(790, 1056);
+            this.settingsLayout.SetRowSpan(this.grpMail, 2);
+            this.settingsLayout.Size = new System.Drawing.Size(790, 962);
             this.settingsLayout.TabIndex = 0;
             //
             // grpProfile
@@ -383,7 +384,7 @@ namespace DataClean {
             this.grpReport.Location = new System.Drawing.Point(0, 494);
             this.grpReport.Margin = new System.Windows.Forms.Padding(0, 0, 6, 12);
             this.grpReport.Name = "grpReport";
-            this.grpReport.Size = new System.Drawing.Size(375, 234);
+            this.grpReport.Size = new System.Drawing.Size(375, 140);
             this.grpReport.TabIndex = 2;
             this.grpReport.Title = "Report";
             //
@@ -603,7 +604,7 @@ namespace DataClean {
             this.grpMail.Location = new System.Drawing.Point(387, 494);
             this.grpMail.Margin = new System.Windows.Forms.Padding(6, 0, 0, 12);
             this.grpMail.Name = "grpMail";
-            this.grpMail.Size = new System.Drawing.Size(376, 234);
+            this.grpMail.Size = new System.Drawing.Size(376, 292);
             this.grpMail.TabIndex = 7;
             this.grpMail.Title = "E-Mail";
             //
@@ -722,8 +723,8 @@ namespace DataClean {
             this.grpHealth.Controls.Add(this.chkNotifyTray);
             this.grpHealth.Controls.Add(this.chkNotifyEmail);
             this.grpHealth.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.grpHealth.Location = new System.Drawing.Point(387, 740);
-            this.grpHealth.Margin = new System.Windows.Forms.Padding(6, 0, 0, 12);
+            this.grpHealth.Location = new System.Drawing.Point(387, 798);
+            this.grpHealth.Margin = new System.Windows.Forms.Padding(6, 0, 0, 0);
             this.grpHealth.Name = "grpHealth";
             this.grpHealth.Size = new System.Drawing.Size(376, 140);
             this.grpHealth.TabIndex = 8;
@@ -837,7 +838,7 @@ namespace DataClean {
             this.grpSchedule.Controls.Add(this.dtpScheduleTime);
             this.grpSchedule.Controls.Add(this.chkSkipIfEnoughFreeSpace);
             this.grpSchedule.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.grpSchedule.Location = new System.Drawing.Point(0, 740);
+            this.grpSchedule.Location = new System.Drawing.Point(0, 646);
             this.grpSchedule.Margin = new System.Windows.Forms.Padding(0, 0, 6, 12);
             this.grpSchedule.Name = "grpSchedule";
             this.grpSchedule.Size = new System.Drawing.Size(375, 140);
@@ -889,7 +890,7 @@ namespace DataClean {
             this.grpGeneral.Controls.Add(this.cmbLanguage);
             this.grpGeneral.Controls.Add(this.chkCheckForUpdates);
             this.grpGeneral.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.grpGeneral.Location = new System.Drawing.Point(0, 892);
+            this.grpGeneral.Location = new System.Drawing.Point(0, 798);
             this.grpGeneral.Margin = new System.Windows.Forms.Padding(0, 0, 6, 0);
             this.grpGeneral.Name = "grpGeneral";
             this.grpGeneral.Size = new System.Drawing.Size(375, 164);

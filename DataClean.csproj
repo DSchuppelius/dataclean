@@ -79,6 +79,7 @@
     <Compile Include="Services\MailNotifier.cs" />
     <Compile Include="Services\UpdateChecker.cs" />
     <Compile Include="Services\ItemDeleter.cs" />
+    <Compile Include="Services\DirectoryCleaner.cs" />
     <Compile Include="Services\DirectoryProtectionService.cs" />
     <Compile Include="Services\FileAgeFilter.cs" />
     <Compile Include="Services\ReportBuilder.cs" />

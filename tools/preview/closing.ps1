@@ -4,6 +4,9 @@ param([string]$Only, [switch]$FlowsOnly)
 . "$PSScriptRoot\common.ps1"
 if (-not (Build-Preview)) { return }
 
+# Die Prüfungen vergleichen deutsche Texte.
+$env:DATACLEAN_PREVIEW_LANG = $null
+
 $history = "$env:APPDATA\DataClean\history.json"
 $backup = "$work\history.backup.json"
 $hadHistory = Test-Path $history
