@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace DataClean {
-    public partial class DeleteForm : UI.FuturisticForm {
+    public partial class DeleteForm : FuturisticForm {
         private readonly List<DirectoryInfo> protectedDirectories;
         private readonly List<DirectoryInfo> allowedSubdirectories;
 
@@ -161,7 +161,7 @@ namespace DataClean {
         // Richtet das Kontextmenü des Infobereich-Symbols ein und aktiviert
         // "In den Infobereich minimieren" per Doppelklick/Menü.
         private void SetupTrayMenu() {
-            var menu = new ContextMenuStrip { Renderer = new UI.ThemedMenuRenderer() };
+            var menu = new ContextMenuStrip { Renderer = new ThemedMenuRenderer() };
 
             var openItem = new ToolStripMenuItem { Tag = "Fenster anzeigen" };
             openItem.Click += (s, e) => RestoreFromTray();
@@ -307,7 +307,7 @@ namespace DataClean {
 
             bool confirmed = false;
             Invoke(new Action(() => {
-                var result = UI.AppDialog.Show(
+                var result = AppDialog.Show(
                     this,
                     $"Es werden ca. {readable} in {cleaningDirectories.Count} Verzeichnis(sen) bereinigt.{Environment.NewLine}{Environment.NewLine}Möchten Sie fortfahren?",
                     "Bereinigung bestätigen",
@@ -327,7 +327,7 @@ namespace DataClean {
 
             string directoriesConfig = Services.EffectiveSettings.Load().CleanDirectories;
             if (string.IsNullOrEmpty(directoriesConfig)) {
-                UI.AppDialog.Show(this, "Keine Verzeichnisse in der Konfigurationsdatei gefunden.", "Fehler", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                AppDialog.Show(this, "Keine Verzeichnisse in der Konfigurationsdatei gefunden.", "Fehler", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
@@ -717,13 +717,13 @@ namespace DataClean {
                         cancellationToken.ThrowIfCancellationRequested();
                         Invoke(new Action(() => {
                             UpdateStatusLabel(directoryValueLabel, $"{scanDir}");
-                            SetRowStatus(directoriesList, row, UI.StatusKind.Running, "Läuft");
+                            SetRowStatus(directoriesList, row, StatusKind.Running, "Läuft");
                         }));
                         await ProcessDirectory(scanDir, cancellationToken);
                         Invoke(new Action(() => {
                             directoriesDone++;
                             progressBar1.Value = 0;
-                            SetRowStatus(directoriesList, row, UI.StatusKind.Success, "Fertig");
+                            SetRowStatus(directoriesList, row, StatusKind.Success, "Fertig");
                         }));
                     }
                 } finally {
@@ -1266,7 +1266,7 @@ namespace DataClean {
                     System.Diagnostics.Process.Start(startInfo);
                     Application.Exit();
                 } catch (Exception ex) {
-                    UI.AppDialog.Show(this, $"Fehler beim Neustarten mit Admin-Rechten: {ex.Message}", "Fehler", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    AppDialog.Show(this, $"Fehler beim Neustarten mit Admin-Rechten: {ex.Message}", "Fehler", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             } else {
                 StartRun();
@@ -1297,7 +1297,7 @@ namespace DataClean {
             try {
                 System.Diagnostics.Process.Start($"mailto:{email}?subject={Services.L.T("Anfrage")}");
             } catch (Exception ex) {
-                UI.AppDialog.Show(this, $"Fehler beim Öffnen des Mailprogramms: {ex.Message}", "Fehler", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                AppDialog.Show(this, $"Fehler beim Öffnen des Mailprogramms: {ex.Message}", "Fehler", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -1305,7 +1305,7 @@ namespace DataClean {
             try {
                 System.Diagnostics.Process.Start(url);
             } catch (Exception ex) {
-                UI.AppDialog.Show(this, $"Fehler beim Öffnen der Webseite: {ex.Message}", "Fehler", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                AppDialog.Show(this, $"Fehler beim Öffnen der Webseite: {ex.Message}", "Fehler", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

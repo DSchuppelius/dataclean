@@ -26,52 +26,52 @@
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(DeleteForm));
             this.notifyIcon1 = new System.Windows.Forms.NotifyIcon(this.components);
-            this.overviewPage = new DataClean.UI.PagePanel();
+            this.overviewPage = new DesktopClasses.Oberflaeche.PagePanel();
             this.headerTitleLabel = new System.Windows.Forms.Label();
             this.heroLabel = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.statsLayout = new System.Windows.Forms.TableLayoutPanel();
-            this.statRuntime = new DataClean.UI.StatCard();
-            this.statDeleted = new DataClean.UI.StatCard();
-            this.statSkipped = new DataClean.UI.StatCard();
-            this.progressCard = new DataClean.UI.CardPanel();
+            this.statRuntime = new DesktopClasses.Oberflaeche.StatCard();
+            this.statDeleted = new DesktopClasses.Oberflaeche.StatCard();
+            this.statSkipped = new DesktopClasses.Oberflaeche.StatCard();
+            this.progressCard = new DesktopClasses.Oberflaeche.CardPanel();
             this.phaseLabel = new System.Windows.Forms.Label();
             this.percentLabel = new System.Windows.Forms.Label();
-            this.progressBar2 = new DataClean.UI.NeonProgressBar();
+            this.progressBar2 = new DesktopClasses.Oberflaeche.NeonProgressBar();
             this.label2 = new System.Windows.Forms.Label();
             this.directoryValueLabel = new System.Windows.Forms.Label();
-            this.progressBar1 = new DataClean.UI.NeonProgressBar();
-            this.infoLine = new DataClean.UI.IconLabel();
-            this.activityCard = new DataClean.UI.CardPanel();
-            this.activityFilterCombo = new DataClean.UI.ThemedComboBox();
-            this.activityList = new DataClean.UI.ThemedListView();
+            this.progressBar1 = new DesktopClasses.Oberflaeche.NeonProgressBar();
+            this.infoLine = new DesktopClasses.Oberflaeche.IconLabel();
+            this.activityCard = new DesktopClasses.Oberflaeche.CardPanel();
+            this.activityFilterCombo = new DesktopClasses.Oberflaeche.ThemedComboBox();
+            this.activityList = new DesktopClasses.Oberflaeche.ThemedListView();
             this.colActivityStatus = new System.Windows.Forms.ColumnHeader();
             this.colActivityFile = new System.Windows.Forms.ColumnHeader();
             this.colActivitySize = new System.Windows.Forms.ColumnHeader();
             this.detailsLink = new System.Windows.Forms.LinkLabel();
             this.actionsPanel = new System.Windows.Forms.FlowLayoutPanel();
-            this.finishButton = new DataClean.UI.ThemedButton();
-            this.startButton = new DataClean.UI.ThemedButton();
-            this.cancelButton = new DataClean.UI.ThemedButton();
-            this.pauseButton = new DataClean.UI.ThemedButton();
-            this.retryButton = new DataClean.UI.ThemedButton();
-            this.cleanupPage = new DataClean.UI.PagePanel();
+            this.finishButton = new DesktopClasses.Oberflaeche.ThemedButton();
+            this.startButton = new DesktopClasses.Oberflaeche.ThemedButton();
+            this.cancelButton = new DesktopClasses.Oberflaeche.ThemedButton();
+            this.pauseButton = new DesktopClasses.Oberflaeche.ThemedButton();
+            this.retryButton = new DesktopClasses.Oberflaeche.ThemedButton();
+            this.cleanupPage = new DesktopClasses.Oberflaeche.PagePanel();
             this.cleanupTitleLabel = new System.Windows.Forms.Label();
             this.cleanupSubtitleLabel = new System.Windows.Forms.Label();
-            this.phasesCard = new DataClean.UI.CardPanel();
-            this.phasesList = new DataClean.UI.ThemedListView();
+            this.phasesCard = new DesktopClasses.Oberflaeche.CardPanel();
+            this.phasesList = new DesktopClasses.Oberflaeche.ThemedListView();
             this.colPhaseStatus = new System.Windows.Forms.ColumnHeader();
             this.colPhaseName = new System.Windows.Forms.ColumnHeader();
-            this.directoriesCard = new DataClean.UI.CardPanel();
-            this.directoriesList = new DataClean.UI.ThemedListView();
+            this.directoriesCard = new DesktopClasses.Oberflaeche.CardPanel();
+            this.directoriesList = new DesktopClasses.Oberflaeche.ThemedListView();
             this.colDirectoryStatus = new System.Windows.Forms.ColumnHeader();
             this.colDirectoryName = new System.Windows.Forms.ColumnHeader();
-            this.logPage = new DataClean.UI.PagePanel();
+            this.logPage = new DesktopClasses.Oberflaeche.PagePanel();
             this.logTitleLabel = new System.Windows.Forms.Label();
             this.logSubtitleLabel = new System.Windows.Forms.Label();
-            this.logCard = new DataClean.UI.CardPanel();
-            this.historyButton = new DataClean.UI.ThemedButton();
-            this.detailTextBox = new DataClean.UI.ThemedTextBox();
+            this.logCard = new DesktopClasses.Oberflaeche.CardPanel();
+            this.historyButton = new DesktopClasses.Oberflaeche.ThemedButton();
+            this.detailTextBox = new DesktopClasses.Oberflaeche.ThemedTextBox();
             this.settingsPage = new DataClean.SettingsPage();
             this.registryPage = new DataClean.RegistryPage();
             this.footerPanel = new System.Windows.Forms.Panel();
@@ -417,7 +417,7 @@
             // finishButton
             // 
             this.finishButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.finishButton.Kind = DataClean.UI.ButtonKind.Primary;
+            this.finishButton.Kind = DesktopClasses.Oberflaeche.ButtonKind.Primary;
             this.finishButton.Location = new System.Drawing.Point(507, 0);
             this.finishButton.Margin = new System.Windows.Forms.Padding(14, 0, 0, 0);
             this.finishButton.Name = "finishButton";
@@ -431,7 +431,7 @@
             // startButton
             // 
             this.startButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.startButton.Kind = DataClean.UI.ButtonKind.Primary;
+            this.startButton.Kind = DesktopClasses.Oberflaeche.ButtonKind.Primary;
             this.startButton.Location = new System.Drawing.Point(343, 0);
             this.startButton.Margin = new System.Windows.Forms.Padding(14, 0, 0, 0);
             this.startButton.Name = "startButton";
@@ -457,7 +457,7 @@
             // pauseButton
             // 
             this.pauseButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.pauseButton.Icon = DataClean.UI.IconKind.Pause;
+            this.pauseButton.Icon = DesktopClasses.Oberflaeche.IconKind.Pause;
             this.pauseButton.Location = new System.Drawing.Point(237, 0);
             this.pauseButton.Margin = new System.Windows.Forms.Padding(14, 0, 0, 0);
             this.pauseButton.Name = "pauseButton";
@@ -843,52 +843,52 @@
         #endregion
 
         private System.Windows.Forms.NotifyIcon notifyIcon1;
-        private DataClean.UI.PagePanel overviewPage;
+        private DesktopClasses.Oberflaeche.PagePanel overviewPage;
         private System.Windows.Forms.Label headerTitleLabel;
         private System.Windows.Forms.Label heroLabel;
         private System.Windows.Forms.Label label1; // Statuszeile unter der Überschrift
         private System.Windows.Forms.TableLayoutPanel statsLayout;
-        private DataClean.UI.StatCard statRuntime;
-        private DataClean.UI.StatCard statDeleted;
-        private DataClean.UI.StatCard statSkipped;
-        private DataClean.UI.CardPanel progressCard;
+        private DesktopClasses.Oberflaeche.StatCard statRuntime;
+        private DesktopClasses.Oberflaeche.StatCard statDeleted;
+        private DesktopClasses.Oberflaeche.StatCard statSkipped;
+        private DesktopClasses.Oberflaeche.CardPanel progressCard;
         private System.Windows.Forms.Label phaseLabel;
         private System.Windows.Forms.Label percentLabel;
-        private DataClean.UI.NeonProgressBar progressBar2; // Gesamtfortschritt
+        private DesktopClasses.Oberflaeche.NeonProgressBar progressBar2; // Gesamtfortschritt
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label directoryValueLabel;
-        private DataClean.UI.NeonProgressBar progressBar1; // Fortschritt des aktuellen Verzeichnisses
-        private DataClean.UI.IconLabel infoLine;
-        private DataClean.UI.CardPanel activityCard;
-        private DataClean.UI.ThemedComboBox activityFilterCombo;
-        private DataClean.UI.ThemedListView activityList;
+        private DesktopClasses.Oberflaeche.NeonProgressBar progressBar1; // Fortschritt des aktuellen Verzeichnisses
+        private DesktopClasses.Oberflaeche.IconLabel infoLine;
+        private DesktopClasses.Oberflaeche.CardPanel activityCard;
+        private DesktopClasses.Oberflaeche.ThemedComboBox activityFilterCombo;
+        private DesktopClasses.Oberflaeche.ThemedListView activityList;
         private System.Windows.Forms.ColumnHeader colActivityStatus;
         private System.Windows.Forms.ColumnHeader colActivityFile;
         private System.Windows.Forms.ColumnHeader colActivitySize;
         private System.Windows.Forms.LinkLabel detailsLink;
         private System.Windows.Forms.FlowLayoutPanel actionsPanel;
-        private DataClean.UI.ThemedButton finishButton;
-        private DataClean.UI.ThemedButton startButton;
-        private DataClean.UI.ThemedButton cancelButton;
-        private DataClean.UI.ThemedButton pauseButton;
-        private DataClean.UI.ThemedButton retryButton; // Neustart mit Administratorrechten
-        private DataClean.UI.PagePanel cleanupPage;
+        private DesktopClasses.Oberflaeche.ThemedButton finishButton;
+        private DesktopClasses.Oberflaeche.ThemedButton startButton;
+        private DesktopClasses.Oberflaeche.ThemedButton cancelButton;
+        private DesktopClasses.Oberflaeche.ThemedButton pauseButton;
+        private DesktopClasses.Oberflaeche.ThemedButton retryButton; // Neustart mit Administratorrechten
+        private DesktopClasses.Oberflaeche.PagePanel cleanupPage;
         private System.Windows.Forms.Label cleanupTitleLabel;
         private System.Windows.Forms.Label cleanupSubtitleLabel;
-        private DataClean.UI.CardPanel phasesCard;
-        private DataClean.UI.ThemedListView phasesList;
+        private DesktopClasses.Oberflaeche.CardPanel phasesCard;
+        private DesktopClasses.Oberflaeche.ThemedListView phasesList;
         private System.Windows.Forms.ColumnHeader colPhaseStatus;
         private System.Windows.Forms.ColumnHeader colPhaseName;
-        private DataClean.UI.CardPanel directoriesCard;
-        private DataClean.UI.ThemedListView directoriesList;
+        private DesktopClasses.Oberflaeche.CardPanel directoriesCard;
+        private DesktopClasses.Oberflaeche.ThemedListView directoriesList;
         private System.Windows.Forms.ColumnHeader colDirectoryStatus;
         private System.Windows.Forms.ColumnHeader colDirectoryName;
-        private DataClean.UI.PagePanel logPage;
+        private DesktopClasses.Oberflaeche.PagePanel logPage;
         private System.Windows.Forms.Label logTitleLabel;
         private System.Windows.Forms.Label logSubtitleLabel;
-        private DataClean.UI.CardPanel logCard;
-        private DataClean.UI.ThemedButton historyButton;
-        private DataClean.UI.ThemedTextBox detailTextBox; // Ausführliches Laufprotokoll
+        private DesktopClasses.Oberflaeche.CardPanel logCard;
+        private DesktopClasses.Oberflaeche.ThemedButton historyButton;
+        private DesktopClasses.Oberflaeche.ThemedTextBox detailTextBox; // Ausführliches Laufprotokoll
         private DataClean.SettingsPage settingsPage;
         private DataClean.RegistryPage registryPage;
         private System.Windows.Forms.Panel footerPanel;

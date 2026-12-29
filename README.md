@@ -122,9 +122,11 @@ Als Fund gilt ein Eintrag nur, wenn seine Datei auf einem lokalen Laufwerk nachw
 ## Entwicklung
 
 Zum Bauen braucht es Visual Studio 2022 oder neuer (oder die Build Tools) mit dem .NET Framework 4.8
-Targeting Pack.
+Targeting Pack. Die Oberfläche liegt als Submodul unter `bibliotheken/`
+([netDesktopClasses](https://github.com/DSchuppelius/netDesktopClasses), dieselbe wie in DataSend) und wird mit geklont:
 
 ```powershell
+git clone --recurse-submodules https://github.com/DSchuppelius/dataclean
 ./packaging/build-package.ps1 -RunTests
 ```
 

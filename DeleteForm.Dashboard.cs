@@ -51,11 +51,11 @@ namespace DataClean {
         private readonly List<ActivityEntry> visibleActivity = new List<ActivityEntry>();
 
         private Timer dashboardTimer;
-        private UI.NavItem navOverview;
-        private UI.NavItem navCleanup;
-        private UI.NavItem navRegistry;
-        private UI.NavItem navLog;
-        private UI.NavItem navSettings;
+        private NavItem navOverview;
+        private NavItem navCleanup;
+        private NavItem navRegistry;
+        private NavItem navLog;
+        private NavItem navSettings;
         private Page currentPage = Page.Overview;
 
         private volatile bool isPaused;
@@ -107,7 +107,7 @@ namespace DataClean {
                 SidebarLogo = logo.ToBitmap();
             }
             using (var small = new Icon(Icon, 32, 32)) {
-                UI.AppTheme.BrandImage = small.ToBitmap();
+                AppTheme.BrandImage = small.ToBitmap();
             }
             activityFilterCombo.SelectedIndex = 0;
 
@@ -140,9 +140,9 @@ namespace DataClean {
         }
 
         private void ApplyStatusColors() {
-            themeStatusText = UI.AppTheme.SubtleText;
-            themeSuccess = UI.AppTheme.Success;
-            themeError = UI.AppTheme.Error;
+            themeStatusText = AppTheme.SubtleText;
+            themeSuccess = AppTheme.Success;
+            themeError = AppTheme.Error;
         }
 
         protected override void OnThemeReapplied() {
@@ -158,7 +158,7 @@ namespace DataClean {
 
             base.ReapplyTheme();
 
-            headerTitleLabel.ForeColor = StateColorAfterThemeChange(title, oldSuccess, oldError, UI.AppTheme.Link);
+            headerTitleLabel.ForeColor = StateColorAfterThemeChange(title, oldSuccess, oldError, AppTheme.Link);
             label1.ForeColor = StateColorAfterThemeChange(status, oldSuccess, oldError, themeStatusText);
         }
 
@@ -171,11 +171,11 @@ namespace DataClean {
 
         protected override void OnLoad(EventArgs e) {
             base.OnLoad(e);
-            navOverview = AddNavItem(UI.IconKind.Home, "Übersicht", (s, ev) => ShowPage(Page.Overview));
-            navCleanup = AddNavItem(UI.IconKind.Trash, "Bereinigung", (s, ev) => ShowPage(Page.Cleanup));
-            navRegistry = AddNavItem(UI.IconKind.Registry, "Registry", (s, ev) => ShowPage(Page.Registry));
-            navLog = AddNavItem(UI.IconKind.Document, "Protokoll", (s, ev) => ShowPage(Page.Log));
-            navSettings = AddNavItem(UI.IconKind.Gear, "Einstellungen", (s, ev) => ShowPage(Page.Settings));
+            navOverview = AddNavItem(IconKind.Home, "Übersicht", (s, ev) => ShowPage(Page.Overview));
+            navCleanup = AddNavItem(IconKind.Trash, "Bereinigung", (s, ev) => ShowPage(Page.Cleanup));
+            navRegistry = AddNavItem(IconKind.Registry, "Registry", (s, ev) => ShowPage(Page.Registry));
+            navLog = AddNavItem(IconKind.Document, "Protokoll", (s, ev) => ShowPage(Page.Log));
+            navSettings = AddNavItem(IconKind.Gear, "Einstellungen", (s, ev) => ShowPage(Page.Settings));
 
             // Die Designgröße enthält die Aktivitätstabelle; kompakt entfällt sie samt Abstand.
             expandedWindowHeight = Height;
@@ -211,7 +211,7 @@ namespace DataClean {
             OpenWebPage(Services.UpdateChecker.ReleasePage);
         }
 
-        private UI.NavItem NavItemFor(Page page) {
+        private NavItem NavItemFor(Page page) {
             switch (page) {
                 case Page.Cleanup: return navCleanup;
                 case Page.Registry: return navRegistry;
@@ -327,7 +327,7 @@ namespace DataClean {
             }
 
             string more = warnings.Count == 2 ? " (+1 weiterer Hinweis)" : (warnings.Count > 2 ? $" (+{warnings.Count - 1} weitere Hinweise)" : string.Empty);
-            infoLine.Tone = UI.Tone.Warning;
+            infoLine.Tone = Tone.Warning;
             infoLine.Text = warnings[0].Message + more;
             infoLine.Visible = true;
         }
@@ -367,7 +367,7 @@ namespace DataClean {
         private void PauseButton_Click(object sender, EventArgs e) {
             isPaused = !isPaused;
             pauseButton.Text = isPaused ? "Fortsetzen" : "Pausieren";
-            pauseButton.Icon = isPaused ? UI.IconKind.Play : UI.IconKind.Pause;
+            pauseButton.Icon = isPaused ? IconKind.Play : IconKind.Pause;
             headerTitleLabel.Text = isPaused ? (dryRun ? "Vorschau pausiert" : "Bereinigung pausiert") : RunningTitle;
             LogToDetailTextBox(isPaused ? "=== Bereinigung pausiert ===" : "=== Bereinigung fortgesetzt ===");
         }
@@ -389,7 +389,7 @@ namespace DataClean {
 
             ClearBusyStep();
             ApplyRunModeTexts();
-            headerTitleLabel.ForeColor = UI.AppTheme.Link;
+            headerTitleLabel.ForeColor = AppTheme.Link;
             heroLabel.Text = HeroText;
             label1.ForeColor = themeStatusText;
             statRuntime.Value = "00:00";
@@ -428,9 +428,9 @@ namespace DataClean {
             cancelButton.Visible = false;
             retryButton.Visible = false;
             startButton.Text = dryRun ? "Vorschau starten" : "Bereinigung starten";
-            startButton.Kind = UI.ButtonKind.Primary;
+            startButton.Kind = ButtonKind.Primary;
             startButton.Visible = true;
-            finishButton.Kind = UI.ButtonKind.Secondary;
+            finishButton.Kind = ButtonKind.Secondary;
             finishButton.Visible = true;
             // Die Leiste füllt sich von rechts: Ganz rechts steht die Hauptaktion.
             actionsPanel.Controls.SetChildIndex(startButton, 0);
@@ -444,7 +444,7 @@ namespace DataClean {
             label1.Text = defaultStatusText;
 
             pauseButton.Text = "Pausieren";
-            pauseButton.Icon = UI.IconKind.Pause;
+            pauseButton.Icon = IconKind.Pause;
             pauseButton.Enabled = true;
             pauseButton.Visible = true;
             cancelButton.Enabled = true;
@@ -469,9 +469,9 @@ namespace DataClean {
             retryButton.Visible = !IsAdministrator();
             // Von Hand gestartet bleibt das Fenster offen, geänderte Einstellungen lassen sich direkt nutzen.
             startButton.Text = "Erneut starten";
-            startButton.Kind = UI.ButtonKind.Secondary;
+            startButton.Kind = ButtonKind.Secondary;
             startButton.Visible = !unattended;
-            finishButton.Kind = UI.ButtonKind.Primary;
+            finishButton.Kind = ButtonKind.Primary;
             finishButton.Visible = true;
             actionsPanel.Controls.SetChildIndex(finishButton, 0);
             RefreshDashboard();
@@ -592,7 +592,7 @@ namespace DataClean {
                     : $"{failed.ToString("N0", NumberCulture)} Elemente konnten nicht gelöscht werden.");
             }
 
-            infoLine.Tone = failed > 0 ? UI.Tone.Error : UI.Tone.Muted;
+            infoLine.Tone = failed > 0 ? Tone.Error : Tone.Muted;
             infoLine.Text = string.Join(" ", parts);
             infoLine.Visible = true;
         }
@@ -692,19 +692,19 @@ namespace DataClean {
             }
 
             ActivityEntry entry = visibleActivity[index];
-            UI.StatusKind status;
+            StatusKind status;
             string text;
             switch (entry.Status) {
                 case ActivityStatus.Skipped:
-                    status = UI.StatusKind.Skipped;
+                    status = StatusKind.Skipped;
                     text = "Übersprungen";
                     break;
                 case ActivityStatus.Failed:
-                    status = UI.StatusKind.Error;
+                    status = StatusKind.Error;
                     text = "Fehler";
                     break;
                 default:
-                    status = dryRun ? UI.StatusKind.Preview : UI.StatusKind.Success;
+                    status = dryRun ? StatusKind.Preview : StatusKind.Success;
                     text = dryRun ? "Vorschau" : "Gelöscht";
                     break;
             }
@@ -720,7 +720,7 @@ namespace DataClean {
             phasesList.BeginUpdate();
             phasesList.Items.Clear();
             foreach (string phase in GetEnabledPhaseNames()) {
-                phasesList.Items.Add(CreateStatusRow(UI.StatusKind.Pending, "Ausstehend", phase));
+                phasesList.Items.Add(CreateStatusRow(StatusKind.Pending, "Ausstehend", phase));
             }
             phasesList.EndUpdate();
 
@@ -728,7 +728,7 @@ namespace DataClean {
             directoriesList.Items.Clear();
             if (cleaningDirectories != null) {
                 foreach (DirectoryInfo directory in cleaningDirectories) {
-                    directoriesList.Items.Add(CreateStatusRow(UI.StatusKind.Pending, "Ausstehend", directory.FullName));
+                    directoriesList.Items.Add(CreateStatusRow(StatusKind.Pending, "Ausstehend", directory.FullName));
                 }
             }
             directoriesList.EndUpdate();
@@ -737,11 +737,11 @@ namespace DataClean {
             directoriesList.FitColumns();
         }
 
-        private static ListViewItem CreateStatusRow(UI.StatusKind status, string statusText, string name) {
+        private static ListViewItem CreateStatusRow(StatusKind status, string statusText, string name) {
             return new ListViewItem(new[] { statusText, name }) { Tag = status };
         }
 
-        private static void SetRowStatus(ListView list, int index, UI.StatusKind status, string text) {
+        private static void SetRowStatus(ListView list, int index, StatusKind status, string text) {
             if (index < 0 || index >= list.Items.Count) {
                 return;
             }
@@ -753,9 +753,9 @@ namespace DataClean {
         private void MarkPhaseRunning(int phaseIndex) {
             for (int i = 0; i < phasesList.Items.Count && i <= phaseIndex; i++) {
                 if (i == phaseIndex) {
-                    SetRowStatus(phasesList, i, UI.StatusKind.Running, "Läuft");
+                    SetRowStatus(phasesList, i, StatusKind.Running, "Läuft");
                 } else {
-                    SetRowStatus(phasesList, i, UI.StatusKind.Success, "Fertig");
+                    SetRowStatus(phasesList, i, StatusKind.Success, "Fertig");
                 }
             }
         }
@@ -764,11 +764,11 @@ namespace DataClean {
         private void FinishRunTables(bool canceled) {
             foreach (ListView list in new ListView[] { phasesList, directoriesList }) {
                 for (int i = 0; i < list.Items.Count; i++) {
-                    UI.StatusKind status = list.Items[i].Tag is UI.StatusKind kind ? kind : UI.StatusKind.None;
-                    if (status == UI.StatusKind.Running) {
-                        SetRowStatus(list, i, canceled ? UI.StatusKind.Warning : UI.StatusKind.Success, canceled ? "Abgebrochen" : "Fertig");
-                    } else if (status == UI.StatusKind.Pending && !canceled) {
-                        SetRowStatus(list, i, UI.StatusKind.Success, "Fertig");
+                    StatusKind status = list.Items[i].Tag is StatusKind kind ? kind : StatusKind.None;
+                    if (status == StatusKind.Running) {
+                        SetRowStatus(list, i, canceled ? StatusKind.Warning : StatusKind.Success, canceled ? "Abgebrochen" : "Fertig");
+                    } else if (status == StatusKind.Pending && !canceled) {
+                        SetRowStatus(list, i, StatusKind.Success, "Fertig");
                     }
                 }
             }

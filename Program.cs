@@ -244,7 +244,7 @@ namespace DataClean
                 "  /uninstall            Geplante Aufgabe entfernen (ruft der Deinstaller auf)" + Environment.NewLine +
                 "  /help, /?             Diese Hilfe anzeigen";
 
-            UI.AppDialog.Show(text, "DataClean – Hilfe", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            AppDialog.Show(text, "DataClean – Hilfe", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private static bool IsElevated()

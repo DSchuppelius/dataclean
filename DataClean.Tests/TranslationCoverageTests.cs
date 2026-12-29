@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading;
 using System.Windows.Forms;
 using DataClean.Services;
+using DesktopClasses.Oberflaeche;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace DataClean.Tests {
@@ -72,16 +73,16 @@ namespace DataClean.Tests {
         }
 
         private static IEnumerable<string> TextsOf(Control control) {
-            if (control is Label || control is ButtonBase || control is Form || control is UI.IconLabel) {
+            if (control is Label || control is ButtonBase || control is Form || control is IconLabel) {
                 yield return control.Text;
             }
-            if (control is UI.FuturisticForm window) {
+            if (control is FuturisticForm window) {
                 yield return window.CaptionSubtitle;
             }
-            if (control is UI.CardPanel card) {
+            if (control is CardPanel card) {
                 yield return card.Title;
             }
-            if (control is UI.StatCard stat) {
+            if (control is StatCard stat) {
                 yield return stat.Caption;
             }
             // Nur feste Auswahllisten; in ein Kombinationsfeld mit Eingabe gehören Namen des Benutzers.

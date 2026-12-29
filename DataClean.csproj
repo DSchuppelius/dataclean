@@ -11,6 +11,8 @@
     <AssemblyName>DataClean</AssemblyName>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
+    <!-- Die Oberfläche nutzt neueres C#; Visual Studio 2022 bringt es mit. -->
+    <LangVersion>13.0</LangVersion>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
@@ -61,15 +63,9 @@
   <ItemGroup>
     <Compile Include="CleanupOptions.cs" />
     <Compile Include="NativeMethods.cs" />
-    <Compile Include="UI\AppTheme.cs" />
-    <Compile Include="UI\Icons.cs" />
-    <Compile Include="UI\ThemedControls.cs" />
-    <Compile Include="UI\ThemedInputs.cs" />
-    <Compile Include="UI\ThemedListView.cs" />
-    <Compile Include="UI\AppDialog.cs" />
-    <Compile Include="UI\FolderPickerDialog.cs" />
-    <Compile Include="UI\FuturisticForm.cs">
-      <SubType>Form</SubType>
+    <!-- Die gemeinsame Oberfläche wird mit übersetzt statt als DLL eingebunden, damit DataClean eine einzelne Exe bleibt. -->
+    <Compile Include="bibliotheken\netDesktopClasses\src\DesktopClasses.Oberflaeche\*.cs">
+      <Link>Oberflaeche\%(Filename)%(Extension)</Link>
     </Compile>
     <Compile Include="Services\ByteFormatter.cs" />
     <Compile Include="Services\DirectoryWalker.cs" />
@@ -102,7 +98,7 @@
     <Compile Include="Services\RegistryPathProbe.cs" />
     <Compile Include="Services\RegistryScanner.cs" />
     <Compile Include="Services\RegistryScope.cs" />
-    <Compile Include="Services\ThemeMode.cs" />
+    <Compile Include="Services\Oberflaeche.cs" />
     <Compile Include="DeleteForm.Dashboard.cs">
       <DependentUpon>DeleteForm.cs</DependentUpon>
       <SubType>Form</SubType>
@@ -154,9 +150,6 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
-    <EmbeddedResource Include="UI\FuturisticForm.resx">
-      <DependentUpon>FuturisticForm.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Lang\en.txt">
       <LogicalName>DataClean.Lang.en.txt</LogicalName>
     </EmbeddedResource>

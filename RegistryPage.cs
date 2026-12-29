@@ -14,8 +14,8 @@ namespace DataClean {
     /// Seite im Hauptfenster für die Registry-Prüfung. Sie läuft nur auf ausdrücklichen Klick und nie
     /// im unbeaufsichtigten Lauf: Dort gäbe es niemanden, der die Funde beurteilt.
     /// </summary>
-    public partial class RegistryPage : UserControl, UI.IThemedControl {
-        private readonly Dictionary<RegistryCategory, UI.ThemedCheckBox> categoryBoxes;
+    public partial class RegistryPage : UserControl, IThemedControl {
+        private readonly Dictionary<RegistryCategory, ThemedCheckBox> categoryBoxes;
 
         // Funde, die nicht entfernt werden sollen. Bleibt über das Ein- und Ausblenden von Bereichen erhalten.
         private readonly HashSet<RegistryIssue> unselected = new HashSet<RegistryIssue>();
@@ -31,7 +31,7 @@ namespace DataClean {
         public RegistryPage() {
             InitializeComponent();
 
-            categoryBoxes = new Dictionary<RegistryCategory, UI.ThemedCheckBox> {
+            categoryBoxes = new Dictionary<RegistryCategory, ThemedCheckBox> {
                 { RegistryCategory.StartupEntries, chkStartup },
                 { RegistryCategory.ApplicationPaths, chkApplicationPaths },
                 { RegistryCategory.ObsoleteSoftware, chkObsoleteSoftware },
@@ -44,7 +44,7 @@ namespace DataClean {
                 { RegistryCategory.ComClasses, chkComClasses },
                 { RegistryCategory.TypeLibraries, chkTypeLibraries }
             };
-            foreach (UI.ThemedCheckBox box in categoryBoxes.Values) {
+            foreach (ThemedCheckBox box in categoryBoxes.Values) {
                 box.CheckedChanged += CategoryBox_CheckedChanged;
             }
 
@@ -74,11 +74,11 @@ namespace DataClean {
         }
 
         public void ApplyTheme() {
-            BackColor = UI.AppTheme.Background;
+            BackColor = AppTheme.Background;
         }
 
         protected override void WndProc(ref Message m) {
-            if (UI.EdgeTransparentPanel.HandleEdgeHitTest(this, ref m)) {
+            if (EdgeTransparentPanel.HandleEdgeHitTest(this, ref m)) {
                 return;
             }
             base.WndProc(ref m);
@@ -167,7 +167,7 @@ namespace DataClean {
             string text = CountText(selected.Count, "Registry-Eintrag wird", "Registry-Einträge werden") + " entfernt. Vorher entsteht eine Sicherung, die sich hier wieder einspielen lässt."
                 + (cautious > 0 ? $"{Environment.NewLine}{Environment.NewLine}{cautious} davon stammen aus den Bereichen „Mit Vorsicht“." : string.Empty)
                 + $"{Environment.NewLine}{Environment.NewLine}Möchten Sie fortfahren?";
-            DialogResult answer = UI.AppDialog.Show(FindForm(), text, "Registry bereinigen",
+            DialogResult answer = AppDialog.Show(FindForm(), text, "Registry bereinigen",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
             if (answer != DialogResult.Yes) {
                 return;
@@ -203,7 +203,7 @@ namespace DataClean {
                 return;
             }
 
-            DialogResult answer = UI.AppDialog.Show(FindForm(),
+            DialogResult answer = AppDialog.Show(FindForm(),
                 $"Die letzte Sicherung wird wieder eingespielt:{Environment.NewLine}{Path.GetFileName(backup)}{Environment.NewLine}{Environment.NewLine}Möchten Sie fortfahren?",
                 "Sicherung einspielen", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2);
             if (answer != DialogResult.Yes) {
@@ -283,7 +283,7 @@ namespace DataClean {
         }
 
         private void UpdateCategoryCounts() {
-            foreach (KeyValuePair<RegistryCategory, UI.ThemedCheckBox> pair in categoryBoxes) {
+            foreach (KeyValuePair<RegistryCategory, ThemedCheckBox> pair in categoryBoxes) {
                 int count = issues.Count(issue => issue.Category == pair.Key);
                 pair.Value.Text = RegistryCategories.Title(pair.Key) + (count > 0 ? " (" + count + ")" : string.Empty);
             }
@@ -369,13 +369,13 @@ namespace DataClean {
             bool scanning = scanCancellation != null;
             int selected = issuesList.Items.Cast<ListViewItem>().Count(row => row.Checked);
 
-            foreach (UI.ThemedCheckBox box in categoryBoxes.Values) {
+            foreach (ThemedCheckBox box in categoryBoxes.Values) {
                 box.Enabled = !busy;
             }
             issuesList.Enabled = !busy;
 
             scanButton.Text = scanning ? "Abbrechen" : (issues.Count > 0 ? "Erneut prüfen" : "Prüfen");
-            scanButton.Kind = issues.Count > 0 || scanning ? UI.ButtonKind.Secondary : UI.ButtonKind.Primary;
+            scanButton.Kind = issues.Count > 0 || scanning ? ButtonKind.Secondary : ButtonKind.Primary;
             scanButton.Enabled = !busy || scanning;
 
             removeButton.Visible = !previewOnly;

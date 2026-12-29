@@ -14,8 +14,8 @@ namespace DataClean {
         private void InitializeComponent() {
             this.lblHeading = new System.Windows.Forms.Label();
             this.lblSubheading = new System.Windows.Forms.Label();
-            this.cardHistory = new DataClean.UI.CardPanel();
-            this.lstHistory = new DataClean.UI.ThemedListView();
+            this.cardHistory = new DesktopClasses.Oberflaeche.CardPanel();
+            this.lstHistory = new DesktopClasses.Oberflaeche.ThemedListView();
             this.colStart = new System.Windows.Forms.ColumnHeader();
             this.colDuration = new System.Windows.Forms.ColumnHeader();
             this.colFreed = new System.Windows.Forms.ColumnHeader();
@@ -23,8 +23,8 @@ namespace DataClean {
             this.colSkipped = new System.Windows.Forms.ColumnHeader();
             this.colFailed = new System.Windows.Forms.ColumnHeader();
             this.colStatus = new System.Windows.Forms.ColumnHeader();
-            this.btnClear = new DataClean.UI.ThemedButton();
-            this.btnClose = new DataClean.UI.ThemedButton();
+            this.btnClear = new DesktopClasses.Oberflaeche.ThemedButton();
+            this.btnClose = new DesktopClasses.Oberflaeche.ThemedButton();
             this.cardHistory.SuspendLayout();
             this.SuspendLayout();
             //
@@ -118,8 +118,8 @@ namespace DataClean {
             // btnClear
             //
             this.btnClear.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.btnClear.Icon = DataClean.UI.IconKind.Trash;
-            this.btnClear.Kind = DataClean.UI.ButtonKind.Danger;
+            this.btnClear.Icon = DesktopClasses.Oberflaeche.IconKind.Trash;
+            this.btnClear.Kind = DesktopClasses.Oberflaeche.ButtonKind.Danger;
             this.btnClear.Location = new System.Drawing.Point(24, 448);
             this.btnClear.Name = "btnClear";
             this.btnClear.Size = new System.Drawing.Size(160, 32);
@@ -130,7 +130,7 @@ namespace DataClean {
             // btnClose
             //
             this.btnClose.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnClose.Kind = DataClean.UI.ButtonKind.Primary;
+            this.btnClose.Kind = DesktopClasses.Oberflaeche.ButtonKind.Primary;
             this.btnClose.Location = new System.Drawing.Point(626, 448);
             this.btnClose.Name = "btnClose";
             this.btnClose.Size = new System.Drawing.Size(110, 32);
@@ -163,8 +163,8 @@ namespace DataClean {
 
         private System.Windows.Forms.Label lblHeading;
         private System.Windows.Forms.Label lblSubheading;
-        private DataClean.UI.CardPanel cardHistory;
-        private DataClean.UI.ThemedListView lstHistory;
+        private DesktopClasses.Oberflaeche.CardPanel cardHistory;
+        private DesktopClasses.Oberflaeche.ThemedListView lstHistory;
         private System.Windows.Forms.ColumnHeader colStart;
         private System.Windows.Forms.ColumnHeader colDuration;
         private System.Windows.Forms.ColumnHeader colFreed;
@@ -172,7 +172,7 @@ namespace DataClean {
         private System.Windows.Forms.ColumnHeader colSkipped;
         private System.Windows.Forms.ColumnHeader colFailed;
         private System.Windows.Forms.ColumnHeader colStatus;
-        private DataClean.UI.ThemedButton btnClear;
-        private DataClean.UI.ThemedButton btnClose;
+        private DesktopClasses.Oberflaeche.ThemedButton btnClear;
+        private DesktopClasses.Oberflaeche.ThemedButton btnClose;
     }
 }

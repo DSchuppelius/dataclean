@@ -1,0 +1,3 @@
+[submodule "bibliotheken/netDesktopClasses"]
+	path = bibliotheken/netDesktopClasses
+	url = https://github.com/DSchuppelius/netDesktopClasses

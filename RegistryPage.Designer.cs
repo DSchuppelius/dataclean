@@ -14,30 +14,30 @@ namespace DataClean {
         private void InitializeComponent() {
             this.lblHeading = new System.Windows.Forms.Label();
             this.lblSubheading = new System.Windows.Forms.Label();
-            this.progressBar = new DataClean.UI.NeonProgressBar();
-            this.chkStartup = new DataClean.UI.ThemedCheckBox();
-            this.chkApplicationPaths = new DataClean.UI.ThemedCheckBox();
-            this.chkObsoleteSoftware = new DataClean.UI.ThemedCheckBox();
-            this.chkApplications = new DataClean.UI.ThemedCheckBox();
-            this.chkSharedDlls = new DataClean.UI.ThemedCheckBox();
-            this.chkFonts = new DataClean.UI.ThemedCheckBox();
-            this.chkHelpFiles = new DataClean.UI.ThemedCheckBox();
-            this.chkSoundEvents = new DataClean.UI.ThemedCheckBox();
-            this.chkMuiCache = new DataClean.UI.ThemedCheckBox();
+            this.progressBar = new DesktopClasses.Oberflaeche.NeonProgressBar();
+            this.chkStartup = new DesktopClasses.Oberflaeche.ThemedCheckBox();
+            this.chkApplicationPaths = new DesktopClasses.Oberflaeche.ThemedCheckBox();
+            this.chkObsoleteSoftware = new DesktopClasses.Oberflaeche.ThemedCheckBox();
+            this.chkApplications = new DesktopClasses.Oberflaeche.ThemedCheckBox();
+            this.chkSharedDlls = new DesktopClasses.Oberflaeche.ThemedCheckBox();
+            this.chkFonts = new DesktopClasses.Oberflaeche.ThemedCheckBox();
+            this.chkHelpFiles = new DesktopClasses.Oberflaeche.ThemedCheckBox();
+            this.chkSoundEvents = new DesktopClasses.Oberflaeche.ThemedCheckBox();
+            this.chkMuiCache = new DesktopClasses.Oberflaeche.ThemedCheckBox();
             this.lblCaution = new System.Windows.Forms.Label();
-            this.chkComClasses = new DataClean.UI.ThemedCheckBox();
-            this.chkTypeLibraries = new DataClean.UI.ThemedCheckBox();
+            this.chkComClasses = new DesktopClasses.Oberflaeche.ThemedCheckBox();
+            this.chkTypeLibraries = new DesktopClasses.Oberflaeche.ThemedCheckBox();
             this.lblCautionHint = new System.Windows.Forms.Label();
             this.columnDivider = new System.Windows.Forms.Panel();
-            this.issuesList = new DataClean.UI.ThemedListView();
+            this.issuesList = new DesktopClasses.Oberflaeche.ThemedListView();
             this.colIssueName = new System.Windows.Forms.ColumnHeader();
             this.colIssueCategory = new System.Windows.Forms.ColumnHeader();
             this.colIssuePath = new System.Windows.Forms.ColumnHeader();
-            this.selectAllCheck = new DataClean.UI.ThemedCheckBox();
+            this.selectAllCheck = new DesktopClasses.Oberflaeche.ThemedCheckBox();
             this.actionsPanel = new System.Windows.Forms.FlowLayoutPanel();
-            this.removeButton = new DataClean.UI.ThemedButton();
-            this.scanButton = new DataClean.UI.ThemedButton();
-            this.restoreButton = new DataClean.UI.ThemedButton();
+            this.removeButton = new DesktopClasses.Oberflaeche.ThemedButton();
+            this.scanButton = new DesktopClasses.Oberflaeche.ThemedButton();
+            this.restoreButton = new DesktopClasses.Oberflaeche.ThemedButton();
             this.actionsPanel.SuspendLayout();
             this.SuspendLayout();
             //
@@ -278,7 +278,7 @@ namespace DataClean {
             // removeButton
             //
             this.removeButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.removeButton.Kind = DataClean.UI.ButtonKind.Danger;
+            this.removeButton.Kind = DesktopClasses.Oberflaeche.ButtonKind.Danger;
             this.removeButton.Margin = new System.Windows.Forms.Padding(14, 0, 0, 0);
             this.removeButton.Name = "removeButton";
             this.removeButton.Size = new System.Drawing.Size(160, 32);
@@ -290,7 +290,7 @@ namespace DataClean {
             // scanButton
             //
             this.scanButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.scanButton.Kind = DataClean.UI.ButtonKind.Primary;
+            this.scanButton.Kind = DesktopClasses.Oberflaeche.ButtonKind.Primary;
             this.scanButton.Margin = new System.Windows.Forms.Padding(14, 0, 0, 0);
             this.scanButton.Name = "scanButton";
             this.scanButton.Size = new System.Drawing.Size(110, 32);
@@ -302,7 +302,7 @@ namespace DataClean {
             // restoreButton
             //
             this.restoreButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.restoreButton.Kind = DataClean.UI.ButtonKind.Secondary;
+            this.restoreButton.Kind = DesktopClasses.Oberflaeche.ButtonKind.Secondary;
             this.restoreButton.Margin = new System.Windows.Forms.Padding(14, 0, 0, 0);
             this.restoreButton.Name = "restoreButton";
             this.restoreButton.Size = new System.Drawing.Size(150, 32);
@@ -345,29 +345,29 @@ namespace DataClean {
 
         private System.Windows.Forms.Label lblHeading;
         private System.Windows.Forms.Label lblSubheading;
-        private DataClean.UI.NeonProgressBar progressBar;
-        private DataClean.UI.ThemedCheckBox chkStartup;
-        private DataClean.UI.ThemedCheckBox chkApplicationPaths;
-        private DataClean.UI.ThemedCheckBox chkObsoleteSoftware;
-        private DataClean.UI.ThemedCheckBox chkApplications;
-        private DataClean.UI.ThemedCheckBox chkSharedDlls;
-        private DataClean.UI.ThemedCheckBox chkFonts;
-        private DataClean.UI.ThemedCheckBox chkHelpFiles;
-        private DataClean.UI.ThemedCheckBox chkSoundEvents;
-        private DataClean.UI.ThemedCheckBox chkMuiCache;
+        private DesktopClasses.Oberflaeche.NeonProgressBar progressBar;
+        private DesktopClasses.Oberflaeche.ThemedCheckBox chkStartup;
+        private DesktopClasses.Oberflaeche.ThemedCheckBox chkApplicationPaths;
+        private DesktopClasses.Oberflaeche.ThemedCheckBox chkObsoleteSoftware;
+        private DesktopClasses.Oberflaeche.ThemedCheckBox chkApplications;
+        private DesktopClasses.Oberflaeche.ThemedCheckBox chkSharedDlls;
+        private DesktopClasses.Oberflaeche.ThemedCheckBox chkFonts;
+        private DesktopClasses.Oberflaeche.ThemedCheckBox chkHelpFiles;
+        private DesktopClasses.Oberflaeche.ThemedCheckBox chkSoundEvents;
+        private DesktopClasses.Oberflaeche.ThemedCheckBox chkMuiCache;
         private System.Windows.Forms.Label lblCaution;
-        private DataClean.UI.ThemedCheckBox chkComClasses;
-        private DataClean.UI.ThemedCheckBox chkTypeLibraries;
+        private DesktopClasses.Oberflaeche.ThemedCheckBox chkComClasses;
+        private DesktopClasses.Oberflaeche.ThemedCheckBox chkTypeLibraries;
         private System.Windows.Forms.Label lblCautionHint;
         private System.Windows.Forms.Panel columnDivider;
-        private DataClean.UI.ThemedListView issuesList;
+        private DesktopClasses.Oberflaeche.ThemedListView issuesList;
         private System.Windows.Forms.ColumnHeader colIssueName;
         private System.Windows.Forms.ColumnHeader colIssueCategory;
         private System.Windows.Forms.ColumnHeader colIssuePath;
-        private DataClean.UI.ThemedCheckBox selectAllCheck;
+        private DesktopClasses.Oberflaeche.ThemedCheckBox selectAllCheck;
         private System.Windows.Forms.FlowLayoutPanel actionsPanel;
-        private DataClean.UI.ThemedButton removeButton;
-        private DataClean.UI.ThemedButton scanButton;
-        private DataClean.UI.ThemedButton restoreButton;
+        private DesktopClasses.Oberflaeche.ThemedButton removeButton;
+        private DesktopClasses.Oberflaeche.ThemedButton scanButton;
+        private DesktopClasses.Oberflaeche.ThemedButton restoreButton;
     }
 }

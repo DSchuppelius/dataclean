@@ -7,7 +7,7 @@ namespace DataClean {
     /// Anwendungsweite Einstellungen (z. B. geschützte Verzeichnisse) werden hier bewusst nicht
     /// angeboten, da sie zur Laufzeit schreibgeschützt sind.
     /// </summary>
-    public partial class SettingsPage : UserControl, UI.IThemedControl {
+    public partial class SettingsPage : UserControl, IThemedControl {
         private bool loaded;
         private bool loading;
         private bool dirty;
@@ -21,11 +21,11 @@ namespace DataClean {
         public event EventHandler Saved;
 
         public void ApplyTheme() {
-            BackColor = UI.AppTheme.Background;
+            BackColor = AppTheme.Background;
         }
 
         protected override void WndProc(ref Message m) {
-            if (UI.EdgeTransparentPanel.HandleEdgeHitTest(this, ref m)) {
+            if (EdgeTransparentPanel.HandleEdgeHitTest(this, ref m)) {
                 return;
             }
             base.WndProc(ref m);
@@ -53,7 +53,7 @@ namespace DataClean {
                 return true;
             }
 
-            DialogResult answer = UI.AppDialog.Show(FindForm(),
+            DialogResult answer = AppDialog.Show(FindForm(),
                 $"Die Änderungen wurden noch nicht gespeichert.{Environment.NewLine}{Environment.NewLine}Möchten Sie sie jetzt speichern?",
                 "Einstellungen", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
 
@@ -90,7 +90,7 @@ namespace DataClean {
                     checkBox.CheckedChanged += Input_Changed;
                 } else if (control is NumericUpDown number) {
                     number.ValueChanged += Input_Changed;
-                } else if (control is UI.ThemedTimePicker time) {
+                } else if (control is ThemedTimePicker time) {
                     time.ValueChanged += Input_Changed;
                 } else if (control is ComboBox combo) {
                     combo.SelectedIndexChanged += Input_Changed;
@@ -302,7 +302,7 @@ namespace DataClean {
             string name = cmbProfile.SelectedItem as string ?? cmbProfile.Text;
             var profile = Services.CleanupProfileStore.Get(name);
             if (profile == null) {
-                UI.AppDialog.Show(FindForm(), "Bitte zuerst ein vorhandenes Profil auswählen.",
+                AppDialog.Show(FindForm(), "Bitte zuerst ein vorhandenes Profil auswählen.",
                     "Profil laden", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
@@ -315,7 +315,7 @@ namespace DataClean {
         private void btnSaveProfile_Click(object sender, EventArgs e) {
             string name = (cmbProfile.Text ?? string.Empty).Trim();
             if (string.IsNullOrWhiteSpace(name)) {
-                UI.AppDialog.Show(FindForm(), "Bitte einen Profilnamen eingeben oder auswählen.",
+                AppDialog.Show(FindForm(), "Bitte einen Profilnamen eingeben oder auswählen.",
                     "Profil speichern", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
@@ -325,7 +325,7 @@ namespace DataClean {
                 LoadProfiles();
                 cmbProfile.SelectedItem = name;
             } else {
-                UI.AppDialog.Show(FindForm(), "Das Profil konnte nicht gespeichert werden.",
+                AppDialog.Show(FindForm(), "Das Profil konnte nicht gespeichert werden.",
                     "Fehler", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
@@ -336,7 +336,7 @@ namespace DataClean {
                 return;
             }
 
-            if (UI.AppDialog.Show(FindForm(), $"Profil \"{name}\" wirklich löschen?",
+            if (AppDialog.Show(FindForm(), $"Profil \"{name}\" wirklich löschen?",
                 "Profil löschen", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) {
                 return;
             }
@@ -348,7 +348,7 @@ namespace DataClean {
         }
 
         private void btnBrowseReportPath_Click(object sender, EventArgs e) {
-            using (var dlg = new UI.FolderPickerDialog("Zielordner für Reports auswählen", txtReportPath.Text)) {
+            using (var dlg = new FolderPickerDialog("Zielordner für Reports auswählen", txtReportPath.Text)) {
                 if (dlg.ShowDialog(FindForm()) == DialogResult.OK) {
                     txtReportPath.Text = dlg.SelectedPath;
                 }
@@ -356,7 +356,7 @@ namespace DataClean {
         }
 
         private void btnAddFolder_Click(object sender, EventArgs e) {
-            using (var dlg = new UI.FolderPickerDialog("Ordner zum Bereinigen auswählen", string.Empty)) {
+            using (var dlg = new FolderPickerDialog("Ordner zum Bereinigen auswählen", string.Empty)) {
                 if (dlg.ShowDialog(FindForm()) != DialogResult.OK) {
                     return;
                 }
@@ -383,7 +383,7 @@ namespace DataClean {
                 Password = txtSmtpPassword.Text
             };
             if (!mail.IsComplete) {
-                UI.AppDialog.Show(FindForm(), "Bitte Server, Absender und Empfänger angeben.",
+                AppDialog.Show(FindForm(), "Bitte Server, Absender und Empfänger angeben.",
                     "Testmail", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
@@ -394,7 +394,7 @@ namespace DataClean {
             try {
                 await System.Threading.Tasks.Task.Run(() => Services.MailNotifier.Send(mail, subject, body));
                 if (!IsDisposed) {
-                    UI.AppDialog.Show(FindForm(), $"Die Testmail wurde an {mail.To.Trim()} gesendet.",
+                    AppDialog.Show(FindForm(), $"Die Testmail wurde an {mail.To.Trim()} gesendet.",
                         "Testmail", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
             } catch (Exception ex) {
@@ -402,7 +402,7 @@ namespace DataClean {
                 string reason = ex.InnerException == null ? ex.Message : ex.Message + Environment.NewLine + ex.InnerException.Message;
                 Services.Logger.Warn($"Testmail fehlgeschlagen: {reason}", "SettingsPage");
                 if (!IsDisposed) {
-                    UI.AppDialog.Show(FindForm(), $"Die Testmail konnte nicht gesendet werden:{Environment.NewLine}{reason}",
+                    AppDialog.Show(FindForm(), $"Die Testmail konnte nicht gesendet werden:{Environment.NewLine}{reason}",
                         "Testmail", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             } finally {
@@ -422,7 +422,7 @@ namespace DataClean {
                 ApplyScheduleState();
             } catch (Exception ex) {
                 Services.Logger.Error(ex, "SettingsPage");
-                UI.AppDialog.Show(FindForm(), $"Einstellungen konnten nicht gespeichert werden:{Environment.NewLine}{ex.Message}",
+                AppDialog.Show(FindForm(), $"Einstellungen konnten nicht gespeichert werden:{Environment.NewLine}{ex.Message}",
                     "Fehler", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }

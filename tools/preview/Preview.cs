@@ -12,6 +12,9 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using DataClean;
 
+// Die Titelzeile zeigt den Produktnamen des gestarteten Programms.
+[assembly: AssemblyProduct("DataClean")]
+
 static class R {
     public const BindingFlags Any = BindingFlags.Instance | BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public;
     public static void Set(object o, string name, object value) { typeof(DeleteForm).GetField(name, Any).SetValue(o, value); }
@@ -339,10 +342,10 @@ static class Program {
     static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, string lParam);
 
     static bool ThemeIsDark() {
-        return (bool)typeof(DeleteForm).Assembly.GetType("DataClean.UI.AppTheme").GetProperty("IsDark", BindingFlags.Static | BindingFlags.Public).GetValue(null, null);
+        return (bool)typeof(DeleteForm).Assembly.GetType("DesktopClasses.Oberflaeche.AppTheme").GetProperty("IsDark", BindingFlags.Static | BindingFlags.Public).GetValue(null, null);
     }
     static Color ThemeColor(string name) {
-        return (Color)typeof(DeleteForm).Assembly.GetType("DataClean.UI.AppTheme").GetProperty(name, BindingFlags.Static | BindingFlags.Public).GetValue(null, null);
+        return (Color)typeof(DeleteForm).Assembly.GetType("DesktopClasses.Oberflaeche.AppTheme").GetProperty(name, BindingFlags.Static | BindingFlags.Public).GetValue(null, null);
     }
 
     // Dieselbe Nachricht, die Windows beim Wechsel des App-Modus sendet, aber nur an das
@@ -693,7 +696,7 @@ static class Program {
             R.Set(f, "currentPhase", 1);
             R.Set(f, "directoriesDone", 8);
             R.Set(f, "directoriesTotal", 12);
-            var bar = (DataClean.UI.NeonProgressBar)R.Get(f, "progressBar1");
+            var bar = (DesktopClasses.Oberflaeche.NeonProgressBar)R.Get(f, "progressBar1");
             bar.Maximum = 100; bar.Value = 44;
             ((Label)R.Get(f, "phaseLabel")).Text = "Phase 1/3: Verzeichnisse bereinigen";
             ((Label)R.Get(f, "directoryValueLabel")).Text = @"C:\Users\Beispiel\AppData\Local\Temp";
@@ -762,7 +765,7 @@ static class Program {
                 ((Button)d.AcceptButton).PerformClick();
             };
             dialogTimer.Start();
-            DataClean.UI.AppDialog.Show(f, "Es werden ca. 1,24 GB in 7 Verzeichnis(sen) bereinigt.\r\n\r\nMöchten Sie fortfahren?", "Bereinigung bestätigen", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            DesktopClasses.Oberflaeche.AppDialog.Show(f, "Es werden ca. 1,24 GB in 7 Verzeichnis(sen) bereinigt.\r\n\r\nMöchten Sie fortfahren?", "Bereinigung bestätigen", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
             var history = new HistoryForm { StartPosition = FormStartPosition.CenterScreen, TopMost = true };
             history.Show();

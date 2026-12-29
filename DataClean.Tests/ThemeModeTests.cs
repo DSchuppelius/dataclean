@@ -1,4 +1,4 @@
-using DataClean.Services;
+using DesktopClasses.Oberflaeche;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace DataClean.Tests {

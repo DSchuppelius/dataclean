@@ -5,7 +5,7 @@ namespace DataClean {
     /// <summary>
     /// Zeigt die Historie abgeschlossener Bereinigungsläufe in einer Liste an.
     /// </summary>
-    public partial class HistoryForm : UI.FuturisticForm {
+    public partial class HistoryForm : FuturisticForm {
         public HistoryForm() {
             EnableMinimizeButton = false;
             AllowResize = true;
@@ -26,7 +26,7 @@ namespace DataClean {
                 item.SubItems.Add(entry.DeletedItems.ToString());
                 item.SubItems.Add(entry.SkippedItems.ToString());
                 item.SubItems.Add(entry.FailedItems.ToString());
-                item.SubItems.Add(BuildStatus(entry, out UI.StatusKind status));
+                item.SubItems.Add(BuildStatus(entry, out StatusKind status));
                 item.Tag = status;
                 item.ToolTipText = Services.L.List(entry.Tasks);
                 lstHistory.Items.Add(item);
@@ -39,25 +39,25 @@ namespace DataClean {
             lstHistory.EndUpdate();
         }
 
-        private static string BuildStatus(Services.RunHistoryEntry entry, out UI.StatusKind status) {
+        private static string BuildStatus(Services.RunHistoryEntry entry, out StatusKind status) {
             if (entry.Canceled) {
-                status = UI.StatusKind.Warning;
+                status = StatusKind.Warning;
                 return "Abgebrochen";
             }
             if (entry.DryRun) {
-                status = UI.StatusKind.Preview;
+                status = StatusKind.Preview;
                 return "Vorschau";
             }
             if (entry.FailedItems > 0) {
-                status = UI.StatusKind.Error;
+                status = StatusKind.Error;
                 return "Mit Fehlern";
             }
-            status = UI.StatusKind.Success;
+            status = StatusKind.Success;
             return entry.Unattended ? "Automatisch" : "Erfolgreich";
         }
 
         private void btnClear_Click(object sender, EventArgs e) {
-            if (UI.AppDialog.Show(this, "Gesamte Lauf-Historie löschen?", "Historie löschen",
+            if (AppDialog.Show(this, "Gesamte Lauf-Historie löschen?", "Historie löschen",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) {
                 return;
             }
